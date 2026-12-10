@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#242264">
+  <meta name="description" content="ตามข้อมูลจากการกดปุ่ม ผ่านเครือข่ายและฐานข้อมูล กลับสู่หน้าจอ ด้วยแผนภาพเคลื่อนไหวภาษาไทย 6 หัวข้อ 28 จังหวะ">
+  <title>kamphon · ห้องเรียนการทำงานของเว็บแอป</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./player.js"></script>
+</head>
+<body>
+  <a href="#lesson" class="skip-link">ข้ามไปที่บทเรียน</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-lockup">
+        <img class="brand-icon" src="./favicon.svg" alt="" width="35" height="35">
+        <span class="brand-name" lang="en">kamphon</span>
+      </div>
+      <p class="brand-description">work flow of Application</p>
+      <a class="source-link" id="workflow-link" href="./" hidden>
+        <span>ภาพรวม Workflow</span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="page-grid">
+    <aside class="course-rail" aria-label="สารบัญบทเรียน">
+      <header class="rail-heading"><h2>สารบัญบทเรียน</h2><p>6 หัวข้อ · 28 จังหวะ</p></header>
+      <nav id="curriculum" aria-label="เลือกหัวข้อ"></nav>
+    </aside>
+
+    <main id="lesson" class="lesson" tabindex="-1">
+      <div class="lesson-heading">
+        <div class="heading-copy">
+          <p class="breadcrumb"><span>สถาปัตยกรรมแอป</span><span class="breadcrumb-slash" aria-hidden="true">/</span><span id="topic-position">หัวข้อที่ 1 จาก 6</span></p>
+          <h1 id="lesson-title">จากการกดปุ่มสู่คำขอ</h1>
+          <p id="lesson-eng" class="lesson-eng" lang="en">Client &amp; Presentation</p>
+          <p id="topic-intro" class="topic-intro"></p>
+        </div>
+        <div class="level-choice">
+          <label for="level">ระดับเนื้อหา</label>
+          <span class="select-wrap"><select id="level" aria-describedby="level-note">
+            <option value="beginner">ผู้เริ่มต้น · Beginner</option>
+            <option value="intermediate">ระดับกลาง · Intermediate</option>
+            <option value="advanced">เชิงลึก · Advanced</option>
+          </select></span>
+          <p id="level-note">ตามเรื่องจากสิ่งที่ผู้ใช้เห็นบนหน้าจอ</p>
+        </div>
+        <label class="mobile-topics">
+          <span>เลือกหัวข้อ</span>
+          <span class="select-wrap"><select id="topic-picker" aria-label="เลือกหัวข้อบทเรียน"></select></span>
+        </label>
+      </div>
+
+      <div class="lesson-grid">
+        <section class="graph-panel" aria-label="แผนภาพการเดินทางของข้อมูล">
+          <div class="graph-heading"><strong>เส้นทางข้อมูล</strong><span id="route-label"></span></div>
+          <div id="diagram" class="diagram"></div>
+          <div class="graph-legend" aria-label="คำอธิบายสี">
+            <span><i class="legend-dot request"></i>คำขอหรือคำสั่ง</span>
+            <span><i class="legend-dot reply"></i>ผลตอบกลับหรืองานเบื้องหลัง</span>
+          </div>
+        </section>
+        <section class="beat-card" aria-labelledby="beat-title">
+          <p class="beat-counter"><span class="ticket-hole" aria-hidden="true"></span><span id="beat-count" class="beat-count">จังหวะ 1 / 4</span></p>
+          <h2 id="beat-title">การกดหนึ่งครั้งเริ่มงาน</h2>
+          <p id="beat-text" class="beat-text"></p>
+          <details class="glossary"><summary>คำศัพท์จังหวะนี้</summary><p><strong id="term-name"></strong> <span id="term-definition"></span></p></details>
+          <div class="beat-tag"><span class="tag-line" aria-hidden="true"></span><span id="beat-tag">UI event</span></div>
+        </section>
+
+        <section class="player-bar" aria-label="ตัวควบคุมการเล่น">
+          <div class="transport">
+            <button type="button" id="play" class="play-button">
+              <span id="play-icon" class="play-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 3 12 7-12 7z" fill="currentColor"/></svg></span>
+              <span id="play-label">เล่นต่อเนื่อง</span>
+            </button>
+            <button type="button" id="replay" class="replay-button" aria-label="เล่นจังหวะนี้ซ้ำ" title="เล่นจังหวะนี้ซ้ำ">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6v5h5M4.6 10a8 8 0 1 1 .7 6.4"/></svg>
+              <span>เล่นซ้ำ</span>
+            </button>
+          </div>
+          <div class="course-timeline">
+            <label for="scrub">เส้นทางทั้งบทเรียน</label><span id="elapsed">จังหวะที่ 1 จาก 28</span>
+            <input id="scrub" type="range" min="0" max="28" step="0.001" value="0" aria-label="เลื่อนตำแหน่งการเล่นในทั้ง 28 จังหวะ">
+          </div>
+          <div class="settings">
+            <label class="setting" for="mode"><span>โหมด</span><span class="select-wrap"><select id="mode"><option value="continuous">เล่นต่อเนื่อง</option><option value="step">ทีละจังหวะ</option></select></span></label>
+            <label class="setting" for="speed"><span>ความเร็ว</span><span class="select-wrap"><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></span></label>
+          </div>
+        </section>
+      </div>
+
+      <section class="data-section" aria-labelledby="data-heading">
+        <h2 id="data-heading">ข้อมูลที่กำลังส่ง</h2>
+        <div class="data-panel">
+          <div class="data-case">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 6.5h17v4a1.5 1.5 0 0 0 0 3v4h-17v-4a1.5 1.5 0 0 0 0-3zM14 7v2m0 2v2m0 2v2"/></svg>
+            <div><h3>ตัวอย่างจองที่นั่ง</h3><p id="booking-value"></p></div>
+          </div>
+          <div class="data-case">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10 8.5-4 8.5 4-8.5 4zM3.5 10v6l8.5 4 8.5-4v-6M12 14v6m-5-16 1.5 2m5.5-3 1 2"/></svg>
+            <div><h3>ตัวอย่างสั่งอาหาร</h3><p id="food-value"></p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="step-nav" aria-label="เลือกจังหวะ">
+        <button type="button" id="prev" class="step-button previous" aria-label="ย้อนกลับหนึ่งจังหวะ">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5.5-5.5L4 10l5.5 5.5"/></svg><span>ย้อนกลับ</span>
+        </button>
+        <div class="local-timeline">
+          <span>จังหวะในหัวข้อนี้</span>
+          <div id="beat-list" role="group" aria-label="จังหวะในหัวข้อนี้"></div>
+        </div>
+        <button type="button" id="next" class="step-button forward" aria-label="ไปจังหวะถัดไป">
+          <span>จังหวะถัดไป</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5.5-5.5L16 10l-5.5 5.5"/></svg>
+        </button>
+      </footer>
+      <details class="account-example" id="account">
+        <summary>ก่อนกดสั่ง ระบบรู้ได้อย่างไรว่าเราเป็นใคร?</summary>
+        <div class="account-content">
+          <p>สมมติว่ามินใช้ชื่อ <code>mint</code> สมัครแอปสั่งอาหาร ตัวอย่างนี้ใช้พาสคีย์สำหรับเข้าสู่ระบบ และใช้กุญแจอีกดอกสำหรับล็อกสมุดที่อยู่ส่วนตัว</p>
+          <ol>
+            <li><strong>สมัครสมาชิก</strong> อุปกรณ์สร้างคู่กุญแจพาสคีย์ แล้วส่งกุญแจสาธารณะให้ระบบยืนยันตัวตน เซิร์ฟเวอร์ตั้งรหัสผู้ใช้ <code>U017</code> และเพิ่มแถวโปรไฟล์ด้วย <code>INSERT INTO profiles (uid, username) VALUES ($1, $2)</code> โดยส่งค่า <code>U017</code> และ <code>mint</code> แยกจากคำสั่ง</li>
+            <li><strong>เก็บข้อมูลส่วนตัว</strong> เครื่องของมินเข้ารหัสสมุดที่อยู่ก่อนส่งไปเก็บ กุญแจถอดรหัสอยู่กับมิน ในตัวอย่างนี้ผู้ดูตารางโปรไฟล์อ่านได้เพียง <code>uid</code> กับ <code>username</code> ส่วนตารางสมุดที่อยู่เก็บข้อความเข้ารหัส</li>
+            <li><strong>เข้าสู่ระบบ</strong> เซิร์ฟเวอร์ส่งโจทย์สุ่มให้อุปกรณ์ มินปลดล็อกพาสคีย์ในเครื่อง อุปกรณ์ลงนามคำตอบ แล้วเซิร์ฟเวอร์ใช้กุญแจสาธารณะตรวจลายเซ็นก่อนออกคุกกี้เซสชัน</li>
+            <li><strong>กดสั่งอาหาร</strong> เบราว์เซอร์แนบคุกกี้ไปกับ <code>POST /orders</code> เซิร์ฟเวอร์ตรวจเซสชันเพื่อผูกออเดอร์กับ <code>U017</code> หากต้องจัดส่ง มินเลือกแบ่งปันที่อยู่สำหรับออเดอร์นั้น</li>
+          </ol>
+          <p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API">อ่านหลักการทำงานของพาสคีย์ใน MDN</a></p>
+        </div>
+      </details>
+      <p class="guide-link"><a href="./mood-tone.html">แนวทางภาพ สี และโมชั่นของบทเรียน <span aria-hidden="true">↗</span></a></p>
+    </main>
+  </div>
+  <noscript><p class="noscript">เปิด JavaScript เพื่อเล่นแผนภาพการเดินทางของข้อมูล หรือ <a href="./">กลับไปหน้าภาพรวม</a></p></noscript>
+<footer class="site-credit">พัฒนาโดย <a href="https://github.com/Safeiooi" rel="author">Safeiooi บน GitHub ↗</a></footer>
+</body>
+</html>

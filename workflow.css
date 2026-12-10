@@ -1,0 +1,107 @@
+.workflow-brand { text-decoration: none; }
+.workflow {
+  width: min(1180px, calc(100% - 48px));
+  margin: clamp(24px, 3.7vw, 55px) auto 40px;
+  min-width: 0;
+}
+.overview-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 13px 28px;
+  margin-bottom: 23px;
+}
+.overview-heading h1 { font-size: clamp(29px, 4.1vw, 54px); line-height: 1.22; letter-spacing: -.045em; }
+.overview-heading p, .map-head p { color: var(--muted); }
+.overview-heading p { margin-top: 8px; max-width: 65ch; }
+.workflow-level { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+.workflow-level select { padding: 8px 29px 8px 11px; background: white; min-height: 41px; font-size: 14px; }
+.route-sheet {
+  border: 1px solid #c7c4df;
+  background: linear-gradient(130deg, #fff 65%, #f3f2ff);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.map-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  padding: 14px clamp(15px, 2vw, 28px);
+  background: #302d77;
+  color: #fff;
+}
+.map-head h2 { font-size: clamp(18px, 2vw, 24px); line-height: 1.4; }
+.map-head p { color: #edecff; font-size: 13px; }
+.journey-count { white-space: nowrap; align-self: center; color: #f0edff; background: #47428a; border: 1px solid #7875b0; border-radius: 15px; padding: 2px 10px; font-size: 12px; }
+.flow-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; padding: 12px clamp(12px,2vw,28px); border-bottom: 1px solid #e4e1f0; }
+.flow-tools .play-button { min-height: 41px; }
+.hop-nav { display: flex; align-items: center; gap: 6px; }
+.hop-nav button { font: inherit; font-size: 13px; font-weight: 600; color: #42375e; background: #fff; border: 1px solid #d6d1e5; border-radius: 8px; min-height: 38px; padding: 5px 11px; }
+.hop-nav button:disabled { color: #726c81; background: #f4f2f7; }
+.hop-nav button:not(:disabled):hover { background: #f3f1fb; }
+.hop-nav span { font-family: system-ui,sans-serif; }
+#overview-map { background-color: #fbfaff; background-image: radial-gradient(#9590bb3e .8px,transparent .8px); background-size: 14px 14px; }
+#overview-map svg { margin: auto; display: block; height: auto; width: 100%; max-width: 1030px; overflow: visible; font-family: var(--type); }
+.station { cursor: pointer; outline: none; }
+.station rect { vector-effect: non-scaling-stroke; }
+.station.sending rect { stroke-width: 2; }
+.station.receiving rect { stroke-width: 2.8; fill: #fff; }
+.station:hover rect, .station:focus-visible rect { stroke: #30256f; stroke-width: 3.1; }
+.map-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 3px 14px; padding: 6px clamp(10px,2vw,28px); border-top: 1px solid #e4e1f0; }
+.map-key { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; color: #524b66; font-size: 12px; }
+#inspect-leg { padding: 4px 0; background: transparent; border: 0; color: #453a81; text-decoration: underline; text-underline-offset: 3px; font-size: 12px; }
+.map-key span { display: inline-flex; align-items: center; gap: 6px; }
+.map-key i { width: 10px; height: 8px; border-radius: 2px; background: #ff91da; border: 1px solid #ae2676; }
+.map-key span:nth-child(2) i { border-radius: 50%; background: #b8fa88; border-color: #08715d; }
+.map-key span:nth-child(3) i { width: 8px; height: 8px; transform: rotate(45deg); background: #c2b1ff; border-color: #5843b6; }
+@media(max-width:650px) {
+  #overview-map svg { max-width: 450px; }
+  .flow-tools { gap: 8px; padding: 8px; }
+  .flow-tools .play-button { min-width: 96px; font-size: 14px; }
+  .hop-nav { gap: 4px; }
+  .hop-nav button { padding: 5px 7px; font-size: 12px; }
+}
+.stage-detail {
+  margin: 19px 0 10px;
+  background: #fff;
+  display: grid;
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+  align-items: start;
+  gap: 18px clamp(20px, 3.3vw, 47px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(16px, 2.1vw, 28px);
+}
+.stage-count { color: #574995; font-size: 13px; font-weight: 600; }
+.stage-copy h2 { margin: 2px 0 6px; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.35; letter-spacing: -.035em; scroll-margin-block: 20px; }
+.stage-copy p, .stage-payloads dd { overflow-wrap: anywhere; }
+#stage-explanation { line-height: 1.7; }
+.lesson-deep-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 12px; background: #c2ff60; border: 1px solid #28243e; border-radius: 8px; padding: 7px 12px; color: #211d3a; text-decoration: none; font-weight: 600; }
+.lesson-deep-link:hover { background: #b1ec52; }
+.stage-payloads { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stage-payloads > div { padding: 9px 13px; background: #f6f7ff; }
+.stage-payloads > div + div { border-top: 1px solid var(--line); background: #f0fbf7; }
+.stage-payloads dt { color: #58516e; font-size: 12px; margin-bottom: 2px; }
+.stage-payloads dd { margin: 0; font-weight: 600; white-space: pre-line; }
+.workflow-account { font-size: 14px; margin-top: 14px; }
+.workflow-exceptions .account-content { max-width: 84ch; }
+.workflow-exceptions ul { margin: 0; padding-inline-start: 21px; }
+.workflow-account a { text-underline-offset: 3px; color: #514484; }
+@media(max-width:760px) {
+  .workflow { width: calc(100% - 28px); margin-top: 23px; }
+  .overview-heading { align-items: start; }
+  .stage-detail { grid-template-columns: 1fr; }
+}
+@media(max-width:520px) {
+  .overview-heading { margin-bottom: 14px; gap: 12px; }
+  .overview-heading p { font-size: 14px; }
+  .workflow-level { grid-template-columns: auto 1fr; align-items: center; gap: 8px; }
+  .map-head { align-items: start; gap: 5px; }
+}
+
+.workflow-level { padding:10px 14px; border:1px solid #a89fee; border-left:5px solid #5244b8; border-radius:12px; background:#eae7ff; color:#332575; font-size:15px; font-weight:650; }
+.workflow-level select { border:1.5px solid #7466c5; color:#29214c; font-weight:600; min-height:42px; }
+@media(max-width:520px) { .workflow-level { width:100%; } .workflow-level select { width:100%; } }
