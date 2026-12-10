@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "kae-roi-app.vercel.app" }],
+      "destination": "https://work-flow-of-application.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
+}
