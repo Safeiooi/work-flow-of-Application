@@ -348,3 +348,10 @@ select:hover { border-color: var(--strong-line); }
   .masthead-inner:has(.brand-description) .brand-description { display:block; grid-column:1; grid-row:2; border:0; padding:0; font-size:11px; }
   .masthead-inner:has(.brand-description) .source-link { grid-column:2; grid-row:1/3; padding-inline:9px; }
 }
+
+.practice { margin:18px 0; padding:16px 20px; border:1px solid #cec8e8; border-left:4px solid #6254b6; border-radius:12px; background:#fff; }
+.practice h3 { font-size:18px; }
+.practice p { max-width:85ch; line-height:1.65; margin:6px 0; }
+.practice button { margin:6px 7px 4px 0; padding:7px 12px; border:1px solid #a9a0ce; background:#f6f4ff; color:#382b67; border-radius:8px; font-weight:600; }
+.practice button[aria-pressed=true] { background:#413582; color:white; }
+.practice pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:12px; background:#f1f0f7; border-radius:8px; font:14px/1.6 var(--mono); }

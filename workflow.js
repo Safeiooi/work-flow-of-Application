@@ -1,3 +1,4 @@
+import { practice, autoplayOnEntry } from './practice.js';
 import { readLastStep, readLevel, writeLevel } from './learning-preferences.js';
 import { journey } from './overview-journey.js';
 import { mountOverviewMap } from './overview-map.js';
@@ -25,6 +26,7 @@ function positionFromUrl() {
 function showLeg() {
   const leg = journey[current];
   const copy = leg[level];
+  practice(byId("practice"),level,current,pause);
   byId('journey-count').textContent = 'ช่วงที่ ' + (current + 1) + ' จาก ' + journey.length;
   byId('stage-count').textContent = leg.from + ' → ' + leg.to;
   byId('stage-title').textContent = leg.title;
@@ -130,3 +132,5 @@ window.addEventListener('storage', syncPreferences);
 document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
 syncPreferences();
 showTransport();
+
+autoplayOnEntry(play);

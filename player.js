@@ -1,3 +1,4 @@
+import { practice, autoplayOnEntry } from './practice.js';
 import './motion-topics.js';
 import { drawDiagram } from './diagram.js';
 import { getBeatContent } from './lesson-levels.js';
@@ -78,6 +79,8 @@ function markCurrent(container, selected) {
 function renderReading() {
   const { beat, topic, topicIndex } = steps[index];
   const copy = getBeatContent(beat, level);
+  const lab = [0,1,2,3,5,7][topicIndex];
+  practice(byId("practice"),level,index===20 ? 4 : index===23 ? 6 : lab,stop);
   ui.level.value = level;
   ui['level-note'].textContent = levelNotes[level];
   ui['topic-intro'].textContent = topicIntros[level]?.[topicIndex] ?? topic.intro;
@@ -297,4 +300,4 @@ if (landing.searchParams.get('open') === 'account') {
   account.querySelector('summary').focus();
   landing.searchParams.delete('open');
   history.replaceState(null, '', landing);
-}
+} else { autoplayOnEntry(start); }
