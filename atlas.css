@@ -1,0 +1,14 @@
+.atlas{width:min(1140px,calc(100% - 32px));margin:0 auto;color:#22303e}
+.atlas-head{background:#213541;color:#fff;border-radius:18px;padding:clamp(20px,4vw,48px);margin-top:24px;border-left:8px solid #7bdbbf}
+.atlas-head h1{font-size:clamp(32px,5vw,60px);line-height:1.15}.atlas-head p{max-width:64ch;color:#e1efec;margin:12px 0 16px}
+.atlas-head nav,.picker{display:flex;flex-wrap:wrap;gap:7px}.atlas-head a,.atlas-entry a{font-weight:650;text-underline-offset:4px}
+.atlas-head nav{gap:22px}.atlas section{margin:32px 0}.atlas section>p{margin:5px 0 12px;max-width:80ch}
+.case-grid,.build-grid,.perspectives{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;margin-top:12px}
+.picker button,#chapters button{font:inherit;font-size:14px;font-weight:600;border:1px solid #bdc8cf;background:white;color:#233643;border-radius:9px;padding:7px 13px}
+.picker button[aria-pressed=true],#chapters button[aria-pressed=true]{background:#213541;color:white;border-color:#213541}
+.hops{margin-top:8px}.hops button{font-size:12px}.readout,#chapter,.perspectives article{background:white;border:1px solid #d2dadd;border-radius:14px;padding:clamp(14px,2vw,23px)}
+.readout pre{background:#ecf6f3;border-left:3px solid #398e77;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 var(--mono)}
+.readout summary{cursor:pointer;color:#35555b;font-weight:650}.readout p,#chapter p,.perspectives p{line-height:1.75;margin:6px 0 12px}
+.build-grid{grid-template-columns:minmax(190px,.65fr) minmax(0,2fr)}#chapters{display:grid;align-content:start;gap:5px}#chapters button{text-align:left}
+#chapter h3{font-size:25px}#chapter h4{color:#246955}.perspectives{grid-template-columns:1fr 1fr}.credits{padding:22px 0 40px;border-top:2px solid #b9ccc7;text-align:left}.credits ul{padding-inline-start:20px}.credits a{color:#384f70;overflow-wrap:anywhere}
+@media(max-width:760px){.case-grid,.build-grid,.perspectives{grid-template-columns:minmax(0,1fr)}#chapters{grid-template-columns:1fr 1fr}.atlas-head{margin-top:15px}}

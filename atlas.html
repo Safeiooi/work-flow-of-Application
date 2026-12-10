@@ -1,0 +1,24 @@
+<!doctype html><html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#203240"><title>ห้องทดลองแอปและการพัฒนา · kamphon</title>
+<link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./atlas.css">
+<script type="module" src="./atlas.js"></script><script defer src="./assets/simulator.js"></script>
+</head><body>
+<header class="masthead"><div class="masthead-inner"><a class="brand-lockup" href="./"><img src="./favicon.svg" alt="" width="35" height="35"><span class="brand-name">kamphon</span></a><p class="brand-description">work flow of Application</p><a class="source-link" href="./">กลับไปเส้นทางออเดอร์ ↗</a></div></header>
+<main class="atlas"><header class="atlas-head"><h1>ห้องทดลองแอป</h1><p>ตอนกดโอนเงิน เราต้องรอให้ทั้งสองบัญชีบันทึกครบ แต่ตอนเปิดไฟ เราต้องรอให้หลอดไฟตอบกลับ เลือกแอปเพื่อดูว่าอะไรคือหลักฐานว่างานสำเร็จ</p><nav><a href="#cases">สำรวจ 6 แอป ↓</a><a href="#development">เรียนวิธีพัฒนาแอป 8 ขั้น ↓</a></nav></header>
+<section id="cases"><h2>ข้อมูลเดินทางอย่างไรในแต่ละแอป</h2><p>ตัวเลขและรหัสเป็นข้อมูลจำลอง กดชื่อช่วงเพื่อหยุดโมเดลสามมิติและอ่านข้อมูลของช่วงนั้น</p><div id="simulator"></div></section>
+<section id="development"><h2>จากโจทย์ของผู้ใช้สู่แอปที่เปิดให้บริการ</h2><p>ลองรับบททีมสร้างระบบติดตามไรเดอร์ เลือกขั้นเพื่อดูว่าใครทำอะไร ต้องส่งมอบงานชิ้นไหน และใช้อะไรตัดสินใจว่าจะเดินหน้าหรือย้อนกลับไปแก้</p>
+<div class="build-grid"><nav id="chapters" aria-label="ขั้นตอนพัฒนาแอป"></nav><article id="chapter"></article></div></section>
+<section><h2>อ่านแนวทางของผู้เขียนแต่ละคน</h2><div class="perspectives">
+<article><h3>Anything · เริ่มจากรุ่นที่ทดลองได้</h3><p>บทความเจ็ดช่วงชวนตรวจปัญหาและขอบเขต MVP ก่อนลงทุนสร้างเต็มระบบ แล้วใช้ผลทดลองย้อนมาจัดลำดับฟีเจอร์ ในกรณีไรเดอร์ เราจึงทดลองว่าพิกัดล่าสุดช่วยลดการโทรได้จริงก่อนเพิ่มการทำนายเวลาถึง</p></article>
+<article><h3>Pichaya Srifar · จากต้นแบบถึงมือถือจริง</h3><p>มุมของแอปมือถือครอบคลุมคู่แข่ง รายได้ การออกแบบ UX/UI การส่งต่องานให้วิศวกร และการปล่อยทั้ง API กับตัวแอป หลังเปิดใช้ยังต้องติดตาม crash ประสิทธิภาพและเสียงจากผู้ใช้</p></article>
+<article><h3>FlowWright · ใครเป็นเจ้าของแต่ละงาน</h3><p>ทีมต้องรู้ว่าใครรับช่วงต่อและต้องมีข้อมูลอะไรจึงทำงานต่อได้ เลือกวิธีจัดงานตามข้อจำกัด แล้วใช้ผลย้อนหลังเพื่อค้นหาคอขวด เช่น รอผู้อนุมัติหรือรอข้อมูลสำหรับทดสอบ</p></article>
+<article><h3>Andrea Bizzotto · แปลงแบบเป็นชิ้นงาน</h3><p>แนวทางหกขั้นเริ่มจากหน้าจอ ตามด้วย backend และสถาปัตยกรรม ก่อนแตกงานลงบอร์ด ตั้ง CI แล้วทำงานผ่าน branch และ PR กรณีตัวอย่างของเราจึงเชื่อมเกณฑ์รับงานเข้ากับการทดสอบของแต่ละ PR</p></article>
+</div></section></main>
+<footer class="atlas credits" id="sources"><h2>เครดิตและแหล่งอ่านต่อ</h2><p>บทเรียนภาษาไทยและกรณีศึกษาจำลองเรียบเรียงโดย <a href="https://github.com/Safeiooi">Safeiooi</a></p><ul>
+<li><a href="https://www.anything.com/blog/app-development-workflow">Anything — The complete app development workflow explained in 7 stages</a></li>
+<li><a href="https://medium.com/@pichayas/5-ขั้นตอน-กระบวนการพัฒนา-mobile-application-ตั้งแต่ต้นจนจบ-5926634aeabf">Pichaya Srifar — 5 ขั้นตอน กระบวนการพัฒนา Mobile Application ตั้งแต่ต้นจนจบ</a></li>
+<li><a href="https://flowwright.com/blog/software-development-workflow-a-complete-guide">FlowWright — Software Development Workflow: A Complete Guide</a></li>
+<li><a href="https://github.com/bizz84/flutter-tips-and-tricks/blob/main/tips/0022-app-development-workflow-in-six-steps/index.md">Andrea Bizzotto (bizz84) — App Development workflow in 6 steps</a></li>
+<li><a href="https://dribbble.com/shots/15279257-Smart-Home-Dashboard">แรงบันดาลใจด้าน UI · Smart Home Dashboard โดย Rudi Tabuti / Plainthing Studio</a></li>
+<li><a href="https://www.remotion.dev/docs/player/player">ตัวเล่นโมชั่น · Remotion Player</a></li></ul></footer></body></html>

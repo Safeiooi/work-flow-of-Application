@@ -105,3 +105,8 @@
 .workflow-level { padding:10px 14px; border:1px solid #a89fee; border-left:5px solid #5244b8; border-radius:12px; background:#eae7ff; color:#332575; font-size:15px; font-weight:650; }
 .workflow-level select { border:1.5px solid #7466c5; color:#29214c; font-weight:600; min-height:42px; }
 @media(max-width:520px) { .workflow-level { width:100%; } .workflow-level select { width:100%; } }
+
+.atlas-entry{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+.atlas-entry a{display:block;padding:9px 15px;background:#eef6f4;border:1px solid #c2d9d2;border-left:4px solid #4e9284;border-radius:11px;text-decoration:none;color:#244943}
+.atlas-entry a:hover{background:#e0f0eb}.atlas-entry span{display:block;font-size:12px}.home-credit{text-align:left}
+@media(max-width:600px){.atlas-entry{gap:6px}.atlas-entry a{padding:7px;font-size:13px}.atlas-entry span{font-size:11px}}
