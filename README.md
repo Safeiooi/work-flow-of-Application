@@ -4,6 +4,8 @@
 
 [เปิดเว็บบน Vercel](https://work-flow-of-application.vercel.app/)
 
+[![ภาพจากเว็บจริง ข้อมูลออเดอร์วิ่งจากผู้ใช้ผ่าน API ไปฐานข้อมูล แล้วเลขยืนยัน A1042 กลับมาที่หน้าจอ](docs/workflow-demo.gif)](https://work-flow-of-application.vercel.app/)
+
 ## ลองเล่น
 
 1. กด **เล่นเส้นทาง** บนหน้าแรกเพื่อตามข้อมูลทั้ง 8 ช่วง
