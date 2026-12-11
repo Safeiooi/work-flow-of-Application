@@ -23,6 +23,10 @@
 
 ## ห้องทดลองสามมิติและวงจรพัฒนาแอป
 
+[ลองเล่นห้องทดลองแอป 3D](https://work-flow-of-application.vercel.app/atlas.html#cases) · จากการโอนเงินสู่การเปิดไฟ ดูคำสั่งที่ฮับส่งให้หลอดและสถานะจริงที่หลอดตอบกลับก่อนสวิตช์บนหน้าจอเปลี่ยน
+
+[![สลับจากธนาคารไปสมาร์ตโฮม แล้วหยุดอ่านข้อมูลทั้งสี่ช่วง](docs/atlas-demo.gif)](https://work-flow-of-application.vercel.app/atlas.html#cases)
+
 [เลือกกรณีศึกษา](https://work-flow-of-application.vercel.app/atlas.html#cases) เพื่อดูธนาคาร เดลิเวอรี่ เกม สมาร์ตโฮม จองตั๋ว และสตรีมเพลง แต่ละกรณีมี 4 ช่วงข้อมูลกับสถานการณ์ขัดข้องโดยใช้ข้อมูลจำลอง ส่วน [บทเรียนการพัฒนาแอป](https://work-flow-of-application.vercel.app/atlas.html#development) มี 8 ขั้นพร้อมตัวอย่างงานส่งมอบ เกณฑ์ตรวจรับ และเครดิตแหล่งอ่านทั้งสี่กับงานออกแบบอ้างอิงที่ท้ายหน้า
 
 ฉากสามมิติเขียนใน `studio/scene.jsx` ด้วย CSS 3D และ Remotion Player เมื่อแก้ฉากหรือข้อมูลใน `case-library.js` ให้รัน `npm ci` และ `npm run build` ในโฟลเดอร์ `studio` เพื่อสร้าง `assets/simulator.js` สำหรับเว็บ
