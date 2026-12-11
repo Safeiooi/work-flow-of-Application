@@ -7,7 +7,7 @@ class SiteNavigation extends HTMLElement {
       ['/order.html#krapao', 'การ์ตูน 9 ฉาก'],
       ['/lesson.html', 'บทเรียน 28 จังหวะ'],
       ['/atlas.html', 'ห้องทดลองแอป'],
-      ['/mood-tone.html', 'แนวทางการออกแบบ']
+      ['/mood-tone.html', 'ออกแบบ UX/UI']
     ]
     const nav = document.createElement('nav')
     nav.setAttribute('aria-label', 'หน้าต่าง ๆ ของเว็บไซต์')
