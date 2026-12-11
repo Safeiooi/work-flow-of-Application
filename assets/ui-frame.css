@@ -1,0 +1,44 @@
+/* Screen frames drawn from assets/mockup-screens.js. Used by /mockup.html and the print deck. */
+.ui-frame{position:relative;display:grid;gap:7px;align-content:start;padding:12px 12px 16px;border:1.5px solid var(--ds-line-strong);border-radius:22px;background:var(--ds-surface);color:var(--ds-ink);font:12.5px/1.5 var(--ds-font-body);min-height:430px;box-shadow:var(--ds-shadow);text-align:left}
+.ui-frame.wide{border-radius:12px;min-height:290px}
+.ui-id{position:absolute;top:-11px;right:14px;padding:0 8px;border-radius:6px;background:var(--ds-ink);color:var(--ds-surface);font:600 11px/1.7 var(--ds-font-head)}
+.ui-bar{margin:-12px -12px 2px;padding:10px 12px;border-bottom:1px solid var(--ds-line);border-radius:20px 20px 0 0;background:var(--ds-surface-2);font-weight:650}
+.ui-frame.wide .ui-bar{border-radius:10px 10px 0 0}
+.ui-note{margin:0;padding:3px 8px;border:1px dashed var(--ds-warn);border-radius:6px;background:var(--ds-warn-soft);color:var(--ds-warn);font-size:11.5px}
+.ui-h{margin:2px 0 0;font:650 14.5px/1.4 var(--ds-font-head)}
+.ui-p{margin:0;color:var(--ds-muted)}
+.ui-steps{display:flex;align-items:center;gap:4px}
+.ui-steps i{flex:1;height:4px;border-radius:2px;background:var(--ds-line)}
+.ui-steps i.on{background:var(--ds-accent)}
+.ui-steps small{margin-left:6px;color:var(--ds-muted);white-space:nowrap}
+.ui-field{display:grid;gap:2px}
+.ui-field span,.ui-choice>span{font-size:12px;font-weight:600}
+.ui-field em{min-height:28px;padding:4px 8px;border:1px solid var(--ds-line-strong);border-radius:7px;font-style:normal}
+.ui-field.err em{border-color:var(--ds-bad);box-shadow:0 0 0 1px var(--ds-bad)}
+.ui-field small{color:var(--ds-bad);font-size:11.5px}
+.ui-choice div{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.ui-choice em{padding:1px 8px;border:1px solid var(--ds-line-strong);border-radius:999px;font-size:11.5px;font-style:normal}
+.ui-choice em.on{border-color:var(--ds-accent);background:var(--ds-tint);color:var(--ds-accent);font-weight:650}
+.ui-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--ds-line)}
+.ui-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border:1px solid currentColor;border-radius:999px;font-size:11px;font-weight:650;white-space:nowrap}
+.ui-chip.good,.ui-alert.good{color:var(--ds-good);background:var(--ds-good-soft)}
+.ui-chip.bad,.ui-alert.bad{color:var(--ds-bad);background:var(--ds-bad-soft)}
+.ui-chip.warn,.ui-alert.warn{color:var(--ds-warn);background:var(--ds-warn-soft)}
+.ui-chip.info,.ui-alert.info{color:var(--ds-info);background:var(--ds-info-soft)}
+.ui-chip.neutral{color:var(--ds-muted);background:var(--ds-surface-2)}
+.ui-alert{margin:0;padding:6px 8px;border:1px solid currentColor;border-radius:7px;font-size:11.5px}
+.ui-btn{display:block;padding:7px;border:1px solid var(--ds-accent-bg);border-radius:8px;background:var(--ds-accent-bg);color:var(--ds-on-accent);font-weight:650;text-align:center}
+.ui-btn.secondary{background:transparent;border-color:var(--ds-accent);color:var(--ds-accent)}
+.ui-btn.danger{background:transparent;border-color:var(--ds-bad);color:var(--ds-bad)}
+.ui-frame.wide .ui-btn{display:inline-block;justify-self:start;padding:5px 14px}
+.ui-list{margin:0;padding-left:16px}
+.ui-table{margin:0;border:1px solid var(--ds-line);border-radius:7px}
+.ui-table div{display:flex;justify-content:space-between;gap:8px;padding:4px 8px}
+.ui-table div+div{border-top:1px solid var(--ds-line)}
+.ui-table dt{color:var(--ds-muted)}
+.ui-table dd{margin:0;font-weight:600;text-align:right}
+.ui-doc{position:relative;overflow:hidden;padding:10px;border:1px solid var(--ds-line-strong);border-radius:6px;background:var(--ds-surface-2)}
+.ui-doc dl{margin:6px 0 0;display:grid;gap:2px}
+.ui-doc dl div{display:flex;justify-content:space-between;gap:8px}
+.ui-doc dt{color:var(--ds-muted)}.ui-doc dd{margin:0}
+.ui-mark{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-14deg);color:var(--ds-bad);font-size:15px;font-weight:800;opacity:.38;text-align:center;pointer-events:none}

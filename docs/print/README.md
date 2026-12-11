@@ -1,10 +1,14 @@
-# PDF ของหน้า Mock up UI Screen
+# PDF เอกสารนำเสนอ · ระบบขอใบอนุญาตโรงแรม
 
-`mockup-a1042.html` คือหน้าต้นฉบับของ `assets/mockup/A1042-mock-up-ui-screen.pdf` (A4 แนวนอน 7 หน้า)
-แก้เนื้อหาในไฟล์นี้ให้ตรงกับ `mockup.html` แล้วสร้าง PDF ใหม่:
+`hotel-licensing-deck.html` คือหน้าต้นฉบับของ `assets/mockup/hotel-licensing-presentation.pdf` (16:9, 14 หน้า)
+หน้าจอในสไลด์ 9–10 วาดจาก `assets/mockup-screens.js` ซึ่งเป็นข้อมูลชุดเดียวกับหน้า `mockup.html`
+แก้หน้าจอที่ไฟล์นั้นครั้งเดียว แล้วสร้าง PDF ใหม่:
 
 1. เปิดเซิร์ฟเวอร์ที่โฟลเดอร์หลักของ repo เพื่อให้ path `/assets/...` และฟอนต์โหลดได้
    `python -m http.server 8765 --bind 127.0.0.1`
 2. พิมพ์เป็น PDF ด้วย Chrome แบบ headless
-   `chrome --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=assets/mockup/A1042-mock-up-ui-screen.pdf http://127.0.0.1:8765/docs/print/mockup-a1042.html`
-3. เปิด PDF ตรวจว่าทุกหน้าไม่ล้น และขนาดไฟล์บนปุ่มในหน้า `mockup.html` ยังถูกต้อง
+   `chrome --headless=new --no-pdf-header-footer --virtual-time-budget=10000 --run-all-compositor-stages-before-draw --print-to-pdf=assets/mockup/hotel-licensing-presentation.pdf http://127.0.0.1:8765/docs/print/hotel-licensing-deck.html`
+3. เปิด PDF ตรวจว่าครบ 14 หน้า ไม่มีเนื้อหาล้นแถบท้ายหน้า ตัวอักษรไทยถูกต้อง ลิงก์แหล่งอ้างอิง S1–S9 ในหน้าสุดท้ายกดได้
+   และขนาดไฟล์บนปุ่มในหน้า `mockup.html` ยังถูกต้อง
+
+เนื้อหาเป็นกรณีศึกษาเพื่อการนำเสนอ ไม่ใช่ระบบราชการจริง ห้ามใส่ข้อมูลจริงของบุคคล ตราราชการ QR หรือเลขบัญชีจริง

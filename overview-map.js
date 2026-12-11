@@ -1,16 +1,16 @@
 const ns = 'http://www.w3.org/2000/svg';
-const colors = ['#ae2676', '#08715d', '#5843b6'];
-const tints = ['#fff1f9', '#e9fbf5', '#f1edff'];
+const colors = ['#173B63', '#087F82', '#854D0E'];
+const tints = ['#E8F0FB', '#E0F2F1', '#FFF4D6'];
 const stations = [
-  ['user', 'ผู้ใช้', 'ผู้กดสั่ง', 'M-7 7q1-6 7-6t7 6 M3.5-5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0'],
-  ['client', 'หน้าเว็บ', 'เตรียมคำขอ', 'M-8-6h16v11H-8z M-3 8h6M0 5v3'],
-  ['network', 'เครือข่าย', 'ส่งต่อ', 'M-8 0a8 8 0 1 0 16 0 8 8 0 1 0-16 0 M-8 0H8 M0-8q-7 8 0 16 7-8 0-16'],
-  ['api', 'เซิร์ฟเวอร์ API', 'ตรวจคำขอ', 'M-8-6H8v5H-8z M-8 2H8v5H-8z M-5-3.5h1M-5 4.5h1'],
-  ['db', 'ฐานข้อมูล', 'บันทึกออเดอร์', 'M-7-5a7 3 0 1 0 14 0 7 3 0 1 0-14 0 M-7-5V5c0 4 14 4 14 0V-5 M-7 0c0 4 14 4 14 0'],
-  ['api-return', 'เซิร์ฟเวอร์ API', 'สร้างคำตอบ', 'M-8-6H8v5H-8z M-8 2H8v5H-8z M-5-3.5h1M-5 4.5h1'],
-  ['network-return', 'เครือข่าย', 'ส่งคำตอบ', 'M-8 0a8 8 0 1 0 16 0 8 8 0 1 0-16 0 M-8 0H8 M0-8q-7 8 0 16 7-8 0-16'],
-  ['screen', 'หน้าจอผู้ใช้', 'แสดงเลขยืนยัน', 'M-8-6h16v11H-8z M-4 0l3 2 5-5 M-3 8h6'],
-  ['worker', 'คิวและ Worker', 'ส่งข้อความยืนยัน', 'M-8-6h13M-8-2h10M-8 2h6 M2 5l3 3 5-7'],
+  ['applicant', 'ผู้ประกอบการ', 'ตอบแบบประเมิน', 'M-7 7q1-6 7-6t7 6 M3.5-5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0'],
+  ['assess', 'แบบประเมิน', 'ตรวจกฎ', 'M-6-8h12v16h-12z M-3-3l1.5 1.5L1-4.5 M-3 3l1.5 1.5L1 1.5 M3-3h1 M3 3h1'],
+  ['identity', 'ยืนยันตัวตน', 'Digital ID', 'M0-8l7 3v4c0 5-3 8-7 9-4-1-7-4-7-9v-4z M-3 0l2 2 4-4'],
+  ['hub', 'ระบบกลาง', 'สร้างคำขอย่อย', 'M-8-7h6v5h-6z M2-7h6v5H2z M-3 3h6v5h-6z M-5-2v2h10v-2 M0 0v3'],
+  ['agency', 'หน่วยงานอนุญาต', 'ตรวจและพิจารณา', 'M-8-3l8-5 8 5z M-7 7h14 M-5-1v6 M0-1v6 M5-1v6'],
+  ['hub-return', 'ระบบกลาง', 'บันทึกผลรายคำขอ', 'M-8-7h6v5h-6z M2-7h6v5H2z M-3 3h6v5h-6z M-5-2v2h10v-2 M0 0v3'],
+  ['notify', 'การแจ้งเตือน', 'บอกสิ่งที่ต้องทำ', 'M-6 4V-1a6 6 0 0 1 12 0v5l2 2h-16z M-2 8a2 2 0 0 0 4 0'],
+  ['dashboard', 'หน้าติดตาม', 'สถานะรายใบ', 'M-8-6h16v11H-8z M-5-2h4 M-5 1h7 M3-2h2 M-3 8h6'],
+  ['worker', 'งานเบื้องหลัง', 'นัดตรวจ · ต่ออายุ', 'M-7-5h14v12h-14z M-7-1h14 M-4-8v4 M4-8v4 M-3 3l2 2 4-4'],
 ];
 const links = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[5,8]];
 const compactLayout = [[56,44],[175,44],[294,44],[294,141],[175,141],[175,245],[56,245],[56,340],[294,340]];
@@ -43,7 +43,7 @@ export function mountOverviewMap(container, onSelect) {
     const svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', narrow ? '0 0 350 384' : '0 0 932 280');
     svg.setAttribute('role','group');
-    svg.setAttribute('aria-label','เส้นทางออเดอร์ เลือกสถานีเพื่อหยุดดูข้อมูล');
+    svg.setAttribute('aria-label','เส้นทางคำขอ เลือกสถานีเพื่อหยุดดูข้อมูล');
     const defs = el('defs',{},svg);
     colors.forEach((color,i) => {
       const marker = el('marker',{id:'tip-'+i,viewBox:'0 0 10 10',refX:8.5,refY:5,markerWidth:5,markerHeight:5,orient:'auto'},defs);

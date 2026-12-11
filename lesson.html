@@ -3,73 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#F7F4EF">
-  <meta name="description" content="ตามข้อมูลจากการกดปุ่ม ผ่านเครือข่ายและฐานข้อมูล กลับสู่หน้าจอ ด้วยแผนภาพเคลื่อนไหวภาษาไทย 6 หัวข้อ 28 จังหวะ">
-  <title>kamphon · ห้องเรียนการทำงานของเว็บแอป</title>
+  <meta name="theme-color" content="#F5F7FA">
+  <meta name="description" content="ข้อกำหนดและสถานะของระบบขอใบอนุญาตโรงแรม 28 เหตุการณ์ พร้อมข้อความบนหน้าจอ ข้อกำหนด การทดสอบ และสถานะถัดไป (กรณีศึกษา ไม่ใช่ระบบราชการจริง)">
+  <title>ข้อกำหนดและสถานะ · ระบบขอใบอนุญาตโรงแรม (กรณีศึกษา)</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('wf-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script><link rel="stylesheet" href="/assets/design-system.css"><link rel="stylesheet" href="./styles.css">
   <script type="module" src="./player.js"></script>
 <link rel="stylesheet" href="/assets/site-navigation.css"><script defer src="/assets/site-navigation.js"></script></head>
 <body><site-navigation></site-navigation>
-  <a href="#lesson" class="skip-link">ข้ามไปที่บทเรียน</a>
+  <a href="#lesson" class="skip-link">ข้ามไปที่เนื้อหา</a>
   <header class="masthead">
     <div class="masthead-inner">
       <div class="brand-lockup">
         <img class="brand-icon" src="./favicon.svg" alt="" width="35" height="35">
         <span class="brand-name" lang="en">kamphon</span>
       </div>
-      <p class="brand-description">work flow of Application</p>
+      <p class="brand-description">ระบบขอใบอนุญาตประกอบธุรกิจโรงแรม · กรณีศึกษาเพื่อการนำเสนอ — ไม่ใช่ระบบราชการจริง</p>
       <a class="source-link" id="workflow-link" href="./" hidden>
-        <span>ภาพรวม Workflow</span>
+        <span>ขั้นตอนการขออนุญาต</span>
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg>
       </a>
     </div>
   </header>
 
   <div class="page-grid">
-    <aside class="course-rail" aria-label="สารบัญบทเรียน">
-      <header class="rail-heading"><h2>สารบัญบทเรียน</h2><p>6 หัวข้อ · 28 จังหวะ</p></header>
+    <aside class="course-rail" aria-label="ลำดับเหตุการณ์">
+      <header class="rail-heading"><h2>ลำดับเหตุการณ์</h2><p>6 หัวข้อ · 28 เหตุการณ์</p></header>
       <nav id="curriculum" aria-label="เลือกหัวข้อ"></nav>
     </aside>
 
     <main id="lesson" class="lesson" tabindex="-1">
       <div class="lesson-heading">
         <div class="heading-copy">
-          <p class="breadcrumb"><span>สถาปัตยกรรมแอป</span><span class="breadcrumb-slash" aria-hidden="true">/</span><span id="topic-position">หัวข้อที่ 1 จาก 6</span></p>
-          <h1 id="lesson-title">จากการกดปุ่มสู่คำขอ</h1>
-          <p id="lesson-eng" class="lesson-eng" lang="en">Client &amp; Presentation</p>
-          <p id="topic-intro" class="topic-intro"></p><img class="workflow-visual" width="416" height="122" loading="lazy" src="/assets/visuals/scenes/lesson-1.webp" alt="มือถือ → รายการอาหาร → ส่งข้อมูล" id="topic-visual">
+          <p class="breadcrumb"><span>ข้อกำหนดและสถานะ</span><span class="breadcrumb-slash" aria-hidden="true">/</span><span id="topic-position">หัวข้อที่ 1 จาก 6</span></p>
+          <h1 id="lesson-title">ประเมินก่อนยื่นคำขอ</h1>
+          <p id="lesson-eng" class="lesson-eng" lang="en">Public assessment</p>
+          <p id="topic-intro" class="topic-intro"></p><img class="workflow-visual" width="800" height="480" loading="lazy" src="/assets/hotel/illustrations/hotel-campus.svg" alt="โครงการโรงแรม 60 ห้องที่มีห้องอาหารและสปา" id="topic-visual">
         </div>
         <div class="level-choice">
-          <label for="level">ระดับเนื้อหา</label>
+          <label for="level">มุมมอง</label>
           <span class="select-wrap"><select id="level" aria-describedby="level-note">
-            <option value="beginner">ผู้เริ่มต้น · Beginner</option>
-            <option value="intermediate">ระดับกลาง · Intermediate</option>
-            <option value="advanced">เชิงลึก · Advanced</option>
+            <option value="beginner">ผู้ประกอบการ · End user</option>
+            <option value="intermediate">นักวิเคราะห์ระบบ · BA</option>
+            <option value="advanced">นักพัฒนา · Developer</option>
           </select></span>
-          <p id="level-note">ตามเรื่องจากสิ่งที่ผู้ใช้เห็นบนหน้าจอ</p>
+          <p id="level-note">มุมมองผู้ประกอบการ: เห็นอะไรบนหน้าจอ และต้องทำอะไรต่อ</p>
         </div>
         <label class="mobile-topics">
           <span>เลือกหัวข้อ</span>
-          <span class="select-wrap"><select id="topic-picker" aria-label="เลือกหัวข้อบทเรียน"></select></span>
+          <span class="select-wrap"><select id="topic-picker" aria-label="เลือกหัวข้อ"></select></span>
         </label>
       </div>
 
       <div class="lesson-grid">
-        <section class="graph-panel" aria-label="แผนภาพการเดินทางของข้อมูล">
-          <div class="graph-heading"><strong>เส้นทางข้อมูล</strong><span id="route-label"></span></div>
+        <section class="graph-panel" aria-label="แผนภาพผู้กระทำและระบบ">
+          <div class="graph-heading"><strong>ผู้กระทำ → ผู้รับ</strong><span id="route-label"></span></div>
           <div id="diagram" class="diagram"></div>
           <div class="graph-legend" aria-label="คำอธิบายสี">
-            <span><i class="legend-dot request"></i>คำขอหรือคำสั่ง</span>
-            <span><i class="legend-dot reply"></i>ผลตอบกลับหรืองานเบื้องหลัง</span>
+            <span><i class="legend-dot request"></i>คำขอหรือการกระทำ</span>
+            <span><i class="legend-dot reply"></i>ผลที่ส่งกลับหรืองานเบื้องหลัง</span>
           </div>
         </section>
         <section class="beat-card" aria-labelledby="beat-title">
-          <p class="beat-counter"><span class="ticket-hole" aria-hidden="true"></span><span id="beat-count" class="beat-count">จังหวะ 1 / 4</span></p>
-          <h2 id="beat-title">การกดหนึ่งครั้งเริ่มงาน</h2>
+          <p class="beat-counter"><span class="ticket-hole" aria-hidden="true"></span><span id="beat-count" class="beat-count">เหตุการณ์ 1 / 4</span></p>
+          <h2 id="beat-title">เปิดหน้าข้อมูลบริการ</h2>
           <p id="beat-text" class="beat-text"></p>
-          <details class="glossary"><summary>คำศัพท์จังหวะนี้</summary><p><strong id="term-name"></strong> <span id="term-definition"></span></p></details>
-          <div class="beat-tag"><span class="tag-line" aria-hidden="true"></span><span id="beat-tag">UI event</span></div>
+          <details class="glossary"><summary>คำศัพท์เหตุการณ์นี้</summary><p><strong id="term-name"></strong> <span id="term-definition"></span></p></details>
+          <div class="beat-tag"><span class="tag-line" aria-hidden="true"></span><span id="beat-tag">project.viewed</span></div>
         </section>
 
         <section class="player-bar" aria-label="ตัวควบคุมการเล่น">
@@ -78,67 +78,77 @@
               <span id="play-icon" class="play-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 3 12 7-12 7z" fill="currentColor"/></svg></span>
               <span id="play-label">เล่นต่อเนื่อง</span>
             </button>
-            <button type="button" id="replay" class="replay-button" aria-label="เล่นจังหวะนี้ซ้ำ" title="เล่นจังหวะนี้ซ้ำ">
+            <button type="button" id="replay" class="replay-button" aria-label="เล่นเหตุการณ์นี้ซ้ำ" title="เล่นเหตุการณ์นี้ซ้ำ">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6v5h5M4.6 10a8 8 0 1 1 .7 6.4"/></svg>
               <span>เล่นซ้ำ</span>
             </button>
           </div>
           <div class="course-timeline">
-            <label for="scrub">เส้นทางทั้งบทเรียน</label><span id="elapsed">จังหวะที่ 1 จาก 28</span>
-            <input id="scrub" type="range" min="0" max="28" step="0.001" value="0" aria-label="เลื่อนตำแหน่งการเล่นในทั้ง 28 จังหวะ">
+            <label for="scrub">เส้นทางทั้งบทเรียน</label><span id="elapsed">เหตุการณ์ที่ 1 จาก 28</span>
+            <input id="scrub" type="range" min="0" max="28" step="0.001" value="0" aria-label="เลื่อนตำแหน่งการเล่นในทั้ง 28 เหตุการณ์">
           </div>
           <div class="settings">
-            <label class="setting" for="mode"><span>โหมด</span><span class="select-wrap"><select id="mode"><option value="continuous">เล่นต่อเนื่อง</option><option value="step">ทีละจังหวะ</option></select></span></label>
+            <label class="setting" for="mode"><span>โหมด</span><span class="select-wrap"><select id="mode"><option value="continuous">เล่นต่อเนื่อง</option><option value="step">ทีละเหตุการณ์</option></select></span></label>
             <label class="setting" for="speed"><span>ความเร็ว</span><span class="select-wrap"><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></span></label>
           </div>
         </section>
       </div>
 
       <section class="data-section" aria-labelledby="data-heading">
-        <h2 id="data-heading">ข้อมูลที่กำลังส่ง</h2>
+        <h2 id="data-heading">หน้าจอและข้อกำหนดของเหตุการณ์นี้</h2>
         <div class="data-panel">
           <div class="data-case">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 6.5h17v4a1.5 1.5 0 0 0 0 3v4h-17v-4a1.5 1.5 0 0 0 0-3zM14 7v2m0 2v2m0 2v2"/></svg>
-            <div><h3>ตัวอย่างจองที่นั่ง</h3><p id="booking-value"></p></div>
+            <div><h3>ผู้ใช้เห็น → ทำต่อ</h3><p id="booking-value"></p></div>
           </div>
           <div class="data-case">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10 8.5-4 8.5 4-8.5 4zM3.5 10v6l8.5 4 8.5-4v-6M12 14v6m-5-16 1.5 2m5.5-3 1 2"/></svg>
-            <div><h3>ตัวอย่างสั่งอาหาร</h3><p id="food-value"></p></div>
+            <div><h3>ข้อกำหนด · การทดสอบ · สถานะถัดไป</h3><p id="food-value"></p></div>
           </div>
         </div>
       </section>
 
-    <section class="practice" id="practice" aria-label="กิจกรรมตามระดับเนื้อหา"></section>
+    <section class="practice" id="practice" aria-label="กิจกรรมตามมุมมอง"></section>
     <div id="picture"></div>
-      <footer class="step-nav" aria-label="เลือกจังหวะ">
-        <button type="button" id="prev" class="step-button previous" aria-label="ย้อนกลับหนึ่งจังหวะ">
+      <footer class="step-nav" aria-label="เลือกเหตุการณ์">
+        <button type="button" id="prev" class="step-button previous" aria-label="ย้อนกลับหนึ่งเหตุการณ์">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5.5-5.5L4 10l5.5 5.5"/></svg><span>ย้อนกลับ</span>
         </button>
         <div class="local-timeline">
-          <span>จังหวะในหัวข้อนี้</span>
-          <div id="beat-list" role="group" aria-label="จังหวะในหัวข้อนี้"></div>
+          <span>เหตุการณ์ในหัวข้อนี้</span>
+          <div id="beat-list" role="group" aria-label="เหตุการณ์ในหัวข้อนี้"></div>
         </div>
-        <button type="button" id="next" class="step-button forward" aria-label="ไปจังหวะถัดไป">
-          <span>จังหวะถัดไป</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5.5-5.5L16 10l-5.5 5.5"/></svg>
+        <button type="button" id="next" class="step-button forward" aria-label="ไปเหตุการณ์ถัดไป">
+          <span>เหตุการณ์ถัดไป</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5.5-5.5L16 10l-5.5 5.5"/></svg>
         </button>
       </footer>
-      <details class="account-example" id="account">
-        <summary>ก่อนกดสั่ง ระบบรู้ได้อย่างไรว่าเราเป็นใคร?</summary>
+      <details class="account-example" id="account" open>
+        <summary>สถานะ 14 ค่า: ระบบบันทึกอะไร และผู้ใช้เห็นอะไร</summary>
         <div class="account-content">
-          <p>สมมติว่ามินใช้ชื่อ <code>mint</code> สมัครแอปสั่งอาหาร ตัวอย่างนี้ใช้พาสคีย์สำหรับเข้าสู่ระบบ และใช้กุญแจอีกดอกสำหรับล็อกสมุดที่อยู่ส่วนตัว</p>
-          <ol>
-            <li><strong>สมัครสมาชิก</strong> อุปกรณ์สร้างคู่กุญแจพาสคีย์ แล้วส่งกุญแจสาธารณะให้ระบบยืนยันตัวตน เซิร์ฟเวอร์ตั้งรหัสผู้ใช้ <code>U017</code> และเพิ่มแถวโปรไฟล์ด้วย <code>INSERT INTO profiles (uid, username) VALUES ($1, $2)</code> โดยส่งค่า <code>U017</code> และ <code>mint</code> แยกจากคำสั่ง</li>
-            <li><strong>เก็บข้อมูลส่วนตัว</strong> เครื่องของมินเข้ารหัสสมุดที่อยู่ก่อนส่งไปเก็บ กุญแจถอดรหัสอยู่กับมิน ในตัวอย่างนี้ผู้ดูตารางโปรไฟล์อ่านได้เพียง <code>uid</code> กับ <code>username</code> ส่วนตารางสมุดที่อยู่เก็บข้อความเข้ารหัส</li>
-            <li><strong>เข้าสู่ระบบ</strong> เซิร์ฟเวอร์ส่งโจทย์สุ่มให้อุปกรณ์ มินปลดล็อกพาสคีย์ในเครื่อง อุปกรณ์ลงนามคำตอบ แล้วเซิร์ฟเวอร์ใช้กุญแจสาธารณะตรวจลายเซ็นก่อนออกคุกกี้เซสชัน</li>
-            <li><strong>กดสั่งอาหาร</strong> เบราว์เซอร์แนบคุกกี้ไปกับ <code>POST /orders</code> เซิร์ฟเวอร์ตรวจเซสชันเพื่อผูกออเดอร์กับ <code>U017</code> หากต้องจัดส่ง มินเลือกแบ่งปันที่อยู่สำหรับออเดอร์นั้น</li>
-          </ol>
-          <p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API">อ่านหลักการทำงานของพาสคีย์ใน MDN</a></p>
+          <p>ทุกสถานะใช้ข้อความ สัญลักษณ์ และสี ไม่ใช้สีอย่างเดียว ความล้มเหลวทางเทคนิค เช่น เครือข่ายขัดข้อง ไม่ใช่การปฏิเสธตามกฎหมาย และผู้ยื่นเปลี่ยนสถานะเองจากปุ่มบนหน้าจอไม่ได้ ทุกการเปลี่ยนสถานะตรวจสิทธิ์ผู้กระทำและบันทึก audit</p>
+          <div class="status-table" role="table" aria-label="สถานะของคำขอและสิ่งที่หน้าจอแสดง">
+            <div role="row" class="status-row head"><span role="columnheader">รหัสในระบบ</span><span role="columnheader">ข้อความที่ผู้ใช้เห็น</span><span role="columnheader">หน้าจอแสดงและขั้นต่อไป</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>DRAFT</code></span><span role="cell"><b class="status-chip neutral">แบบร่าง</b></span><span role="cell">แก้ไขต่อ หรือบันทึกฉบับร่าง</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>SUBMITTED</code></span><span role="cell"><b class="status-chip info">ส่งคำขอแล้ว</b></span><span role="cell">เลขรับคำขอ วันเวลา และสรุปที่ส่ง</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>BLOCKED</code></span><span role="cell"><b class="status-chip warn">รอเงื่อนไขก่อนหน้า</b></span><span role="cell">ชี้เงื่อนไขที่ค้างและวิธีแก้</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>UNDER_REVIEW</code></span><span role="cell"><b class="status-chip info">กำลังพิจารณา</b></span><span role="cell">หน่วยงานที่รับผิดชอบ อัปเดตล่าสุด และขั้นต่อไป</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>ACTION_REQUIRED</code></span><span role="cell"><b class="status-chip warn">ต้องแก้ไขข้อมูล</b></span><span role="cell">รายการที่ขาด เหตุผล กำหนดส่ง และปุ่ม “แก้ไขเอกสาร”</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>INSPECTION_SCHEDULED</code></span><span role="cell"><b class="status-chip info">นัดหมายตรวจสถานที่</b></span><span role="cell">วัน เวลา สถานที่ ช่องทางติดต่อ และขอเลื่อนตามสิทธิ์</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>APPROVED</code></span><span role="cell"><b class="status-chip good">อนุมัติแล้ว</b></span><span role="cell">แยกจากการออกใบอนุญาต และบอกขั้นที่เหลือ</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>PAYMENT_REQUIRED</code></span><span role="cell"><b class="status-chip warn">รอชำระค่าธรรมเนียม</b></span><span role="cell">ยอดจากหน่วยงานที่ยืนยันแล้ว ต้นแบบไม่มี QR จริง</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>PAYMENT_REVIEW</code></span><span role="cell"><b class="status-chip warn">รอตรวจสอบการชำระ</b></span><span role="cell">ไม่ให้จ่ายซ้ำ ตรวจสถานะและเลขอ้างอิง</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>PAID</code></span><span role="cell"><b class="status-chip good">ยืนยันชำระแล้ว</b></span><span role="cell">หลักฐานจำลอง และรอออกเอกสารถ้าจำเป็น</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>REJECTED</code></span><span role="cell"><b class="status-chip bad">ไม่ได้รับอนุญาต</b></span><span role="cell">เหตุผลและช่องทางดำเนินการต่อหรืออุทธรณ์เมื่อใช้ได้</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>ISSUED</code></span><span role="cell"><b class="status-chip good">ออกใบอนุญาตแล้ว</b></span><span role="cell">เอกสารตัวอย่างที่มีลายน้ำ และวันหมดอายุถ้ามี</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>EXPIRED</code></span><span role="cell"><b class="status-chip bad">หมดอายุ</b></span><span role="cell">ขั้นตอนต่ออายุหรือยื่นใหม่ตามเงื่อนไข</span></div>
+            <div role="row" class="status-row"><span role="cell"><code>WITHDRAWN</code></span><span role="cell"><b class="status-chip neutral">ถอนคำขอแล้ว</b></span><span role="cell">ประวัติการถอน และสร้างคำขอใหม่ได้</span></div>
+          </div>
         </div>
       </details>
-      <p class="guide-link"><a href="./mood-tone.html">ขั้นตอนการออกแบบ UX/UI <span aria-hidden="true">↗</span></a></p>
+      <p class="guide-link"><a href="./atlas.html">ทดลองประเมินและแดชบอร์ด <span aria-hidden="true">↗</span></a> · <a href="./mood-tone.html">ออกแบบ UX/UI ภาครัฐ <span aria-hidden="true">↗</span></a></p>
     </main>
   </div>
-  <noscript><p class="noscript">เปิด JavaScript เพื่อเล่นแผนภาพการเดินทางของข้อมูล หรือ <a href="./">กลับไปหน้าภาพรวม</a></p></noscript>
-<footer class="site-credit">พัฒนาโดย <a href="https://github.com/Safeiooi" rel="author">Safeiooi บน GitHub ↗</a></footer>
+  <noscript><p class="noscript">เปิด JavaScript เพื่อเล่นลำดับเหตุการณ์ หรือ <a href="./">กลับไปหน้าใบอนุญาตและหน่วยงาน</a></p></noscript>
+<footer class="site-credit">กรณีศึกษาเพื่อการนำเสนอ ใช้ข้อมูลสมมติ · <a href="./#sources">แหล่งอ้างอิง S1–S9</a> · พัฒนาโดย <a href="https://github.com/Safeiooi" rel="author">Safeiooi บน GitHub ↗</a></footer>
 </body>
 </html>

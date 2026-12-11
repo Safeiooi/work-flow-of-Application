@@ -50,7 +50,7 @@ export const Reading = memo(function Reading({
         </div>
       </section>
       <section>
-        <h2>สถานะของออเดอร์</h2>
+        <h2>สถานะของคำขอ</h2>
         <div className="status-strip">
           {statuses.map((s) => (
             <button
@@ -73,7 +73,7 @@ export const Reading = memo(function Reading({
         </div>
       </section>
       <section>
-        <h2>ใครรับช่วงไหน</h2>
+        <h2>หน่วยงานไหนรับช่วงไหน</h2>
         {roles.map((role) => (
           <div className="role-row" key={role}>
             <strong>
@@ -110,7 +110,7 @@ export const Reading = memo(function Reading({
       </section>
       {faq.length > 0 && (
         <section id="faq">
-          <h2>คำถามระหว่างทาง</h2>
+          <h2>คำถามที่พบบ่อย</h2>
           {faq.map(([q, a]) => (
             <details key={q}>
               <summary>{q}</summary>

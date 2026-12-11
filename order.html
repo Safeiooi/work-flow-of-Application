@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#F7F4EF">
-  <meta name="description" content="เห็นภาพการทำงานทั้งระบบ ตั้งแต่ลูกค้ากดสั่ง แอปส่งคำขอ เซิร์ฟเวอร์บันทึกออเดอร์ จนหน้าจอแสดงคำตอบและร้านรับแจ้งเตือน">
-  <title>work flow of Application · kamphon</title>
+  <meta name="theme-color" content="#F5F7FA">
+  <meta name="description" content="ขั้นตอนการขอใบอนุญาตโรงแรม 60 ห้อง As-Is และ To-Be ปัญหาของผู้ประกอบการ ความสามารถของระบบที่เสนอ และเส้นทางผู้ประกอบการ 9 ฉาก (กรณีศึกษา ไม่ใช่ระบบราชการจริง)">
+  <title>ขั้นตอนการขออนุญาต · ระบบขอใบอนุญาตโรงแรม (กรณีศึกษา)</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('wf-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script><link rel="stylesheet" href="/assets/design-system.css"><link rel="stylesheet" href="./styles.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('wf-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="/assets/design-system.css">
+<link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./workflow.css">
   <script>
-    // Keep published lesson bookmarks, including the account example, working at their old URLs.
+    // Keep published lesson bookmarks working at their old URLs.
     function openBookmarkedLesson() {
       if (/^#step-\d+$/.test(location.hash) || new URLSearchParams(location.search).get('open') === 'account') {
         location.replace('./lesson.html' + location.search + location.hash);
@@ -21,36 +23,37 @@
   </script>
   <script type="module" src="./krapao.js"></script>
   <script type="module" src="./workflow.js"></script>
-<link rel="stylesheet" href="/assets/site-navigation.css"><script defer src="/assets/site-navigation.js"></script></head>
-<body><site-navigation></site-navigation>
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script defer src="/assets/site-navigation.js"></script>
+</head>
+<body>
+<site-navigation></site-navigation>
   <a href="#overview" class="skip-link">ข้ามไปยังภาพรวม</a>
   <header class="masthead"><div class="masthead-inner">
     <a class="brand-lockup workflow-brand" href="./"><img src="./favicon.svg" alt="" width="35" height="35"><span class="brand-name">kamphon</span></a>
-    <p class="brand-description">work flow of Application</p>
-    <a class="source-link" href="./lesson.html">บทเรียน 28 จังหวะ <span aria-hidden="true">↗</span></a>
+    <p class="brand-description">ระบบขอใบอนุญาตประกอบธุรกิจโรงแรม · กรณีศึกษาเพื่อการนำเสนอ — ไม่ใช่ระบบราชการจริง</p>
+    <a class="source-link" href="./lesson.html">ข้อกำหนดและสถานะ 28 เหตุการณ์ <span aria-hidden="true">↗</span></a>
   </div></header>
-
   <main id="overview" class="workflow" tabindex="-1">
     <header class="overview-heading">
       <div>
-        <h1>ภาพรวมการทำงานของแอป</h1>
-        <p>ตามออเดอร์อาหารหนึ่งรายการ ตั้งแต่กดสั่งจนได้เลขยืนยัน แล้วดูว่างานใดยังเดินต่อหลังบ้าน</p>
+        <h1>ขั้นตอนการขออนุญาต</h1>
+        <p>คำถามข้อ 2 และ 3 · ตามคำขอของโครงการ HTL-DEMO-0001 ตั้งแต่ตอบแบบประเมินจนติดตามผลรายใบอนุญาต แล้วดูว่างานใดเดินต่อเบื้องหลัง เลือกมุมมองเพื่ออ่านในภาษาของผู้ประกอบการ BA หรือ Developer</p>
       </div>
-      <label class="workflow-level" for="workflow-level">ระดับเนื้อหา
+      <label class="workflow-level" for="workflow-level">มุมมอง
         <span class="select-wrap"><select id="workflow-level">
-          <option value="beginner">ผู้เริ่มต้น · Beginner</option>
-          <option value="intermediate">ระดับกลาง · Intermediate</option>
-          <option value="advanced">เชิงลึก · Advanced</option>
+          <option value="beginner">ผู้ประกอบการ · End user</option>
+          <option value="intermediate">นักวิเคราะห์ระบบ · BA</option>
+          <option value="advanced">นักพัฒนา · Developer</option>
         </select></span>
       </label>
     </header>
-    <img class="workflow-visual" width="416" height="122" loading="lazy" src="/assets/visuals/scenes/order.webp" alt="รายการอาหาร → เซิร์ฟเวอร์ → ฐานข้อมูล">
-
-    <a class="comic-jump" href="#krapao">อ่านการ์ตูน · จากกะเพรา 1 กล่องถึงธนาคาร ↓</a>
-    <nav class="atlas-entry" aria-label="บทเรียนเพิ่มเติม"><a href="./atlas.html#cases"><strong>ห้องทดลองแอป 3D ↗</strong><span>ธนาคาร · เดลิเวอรี่ · เกม · สมาร์ตโฮม · ตั๋ว · เพลง</span></a><a href="./atlas.html#development"><strong>ทีมสร้างแอปอย่างไร ↗</strong><span>จากการหาโจทย์ สู่เบตา การปล่อยรุ่น และการวัดผล</span></a></nav>
+    <img class="workflow-visual hotel-visual" width="800" height="480" loading="lazy" src="/assets/hotel/illustrations/one-stop.svg" alt="ระบบกลางเชื่อมผู้ยื่นและเอกสาร กับช่องทางของโรงแรม ท้องถิ่น และสปา">
+    <a class="comic-jump" href="#krapao">อ่านเส้นทางผู้ประกอบการ 9 ฉาก ↓</a>
+    <nav class="atlas-entry" aria-label="หน้าที่เกี่ยวข้อง"><a href="./atlas.html#cases"><strong>ทดลองประเมินใบอนุญาต ↗</strong><span>กรอกจำนวนห้อง พื้นที่ และบริการ แล้วดูผลพร้อมเหตุผล</span></a><a href="./atlas.html#dashboard"><strong>แดชบอร์ดผู้ยื่นและเจ้าหน้าที่ ↗</strong><span>ขอแก้เอกสาร นัดตรวจ พิจารณา และบันทึก audit</span></a></nav>
     <section class="route-sheet" aria-labelledby="route-title" id="route-map">
       <header class="map-head">
-        <div><h2 id="route-title">เส้นทางของออเดอร์ · ตัวอย่างการสั่งอาหารผ่านแอป</h2><p>กดเล่นเพื่อตามข้อมูล หรือเลือกจุดบนแผนภาพเพื่อดูสิ่งที่จุดนั้นรับและส่ง</p></div>
+        <div><h2 id="route-title">เส้นทางของคำขอ · To-Be (แนวคิดระบบ)</h2><p>กดเล่นเพื่อตามข้อมูล หรือเลือกจุดบนแผนภาพเพื่อดูสิ่งที่จุดนั้นรับและส่ง</p></div>
         <span class="journey-count" id="journey-count">ช่วงที่ 1 จาก 8</span>
       </header>
       <div class="flow-tools" aria-label="ตัวควบคุมภาพรวม">
@@ -63,43 +66,95 @@
       </div>
       <div id="overview-map"></div>
       <div class="map-footer">
-        <div class="map-key" aria-label="ประเภทข้อมูล"><span><i></i>คำขอขาไป</span><span><i></i>คำตอบขากลับ</span><span><i></i>งานเบื้องหลัง</span></div>
+        <div class="map-key" aria-label="ประเภทข้อมูล"><span><i></i>คำขอขาไป</span><span><i></i>ผลขากลับ</span><span><i></i>งานเบื้องหลัง</span></div>
         <button type="button" id="inspect-leg" aria-controls="stage-detail">ดูข้อมูลจุดนี้ ↓</button>
       </div>
     </section>
-
     <section class="stage-detail" id="stage-detail" aria-labelledby="stage-title">
       <div class="stage-copy">
-        <p class="stage-count" id="stage-count">ผู้ใช้ → หน้าเว็บ</p>
-        <h2 id="stage-title" tabindex="-1">ลูกค้ากดสั่งอาหาร</h2>
-        <p id="stage-explanation">หน้าเว็บรับเมนูกับจำนวนที่เลือก ตรวจว่ากรอกครบ แล้วส่งรายการสั่งไปให้ร้านผ่านระบบ ระหว่างรอ หน้าจอแสดงว่ากำลังส่ง</p>
-        <a class="lesson-deep-link" id="stage-link" href="./lesson.html#step-1">ดูบทเรียนละเอียดช่วงนี้ <span aria-hidden="true">→</span></a>
+        <p class="stage-count" id="stage-count">ผู้ประกอบการ → แบบประเมิน</p>
+        <h2 id="stage-title" tabindex="-1">ตอบแบบประเมินโดยยังไม่เข้าสู่ระบบ</h2>
+        <p id="stage-explanation">ผู้ประกอบการตอบคำถามเรื่องจำนวนห้อง ห้องอาหาร และสปา ข้อที่ยังไม่รู้เลือก “ยังไม่ทราบ” ได้</p>
+        <a class="lesson-deep-link" id="stage-link" href="./lesson.html#step-2">ดูเหตุการณ์ละเอียดช่วงนี้ <span aria-hidden="true">→</span></a>
       </div>
       <dl class="stage-payloads">
-        <div><dt>ข้อมูลที่ปลายทางรับ</dt><dd id="stage-input">ลูกค้าเลือกผัดกะเพรา 1 กล่อง แล้วกดสั่ง</dd></div>
-        <div><dt>ผลที่ปลายทางส่งต่อหรือแสดง</dt><dd id="stage-output">ส่งรหัสเมนู M07 และจำนวน 1 กล่องไปให้ระบบ</dd></div>
+        <div><dt>ข้อมูลที่ปลายทางรับ</dt><dd id="stage-input">ห้องพัก 60 ห้อง · มีห้องอาหาร · มีสปาเพื่อสุขภาพ</dd></div>
+        <div><dt>ผลที่ปลายทางส่งต่อหรือแสดง</dt><dd id="stage-output">รายการเบื้องต้น 3 กลุ่มกิจการ และข้อมูลที่ยังขาด</dd></div>
       </dl>
     </section>
     <div id="picture"></div>
-    <section class="practice" id="practice" aria-label="กิจกรรมตามระดับเนื้อหา"></section>
-    <section id="krapao" aria-labelledby="comic-title"><h2 id="comic-title">กะเพรา 1 กล่อง เดินทางไปถึงธนาคารได้อย่างไร?</h2><p>อ่านตามมินตั้งแต่กดสั่งจนร้านรับผลชำระ ตัวอย่างนี้สมมติการจ่ายด้วยบัตรผ่าน Payment Gateway</p><img class="workflow-visual" width="416" height="122" loading="lazy" src="/assets/visuals/scenes/comic.webp" alt="มือถือ → ธนาคาร → ใบยืนยัน"><div id="comic-player">
-  <nav id="comic-scenes" aria-label="เลือกฉากการ์ตูน"></nav>
+    <section class="practice" id="practice" aria-label="กิจกรรมตามมุมมอง"></section>
+
+    <section class="process-compare" id="as-is" aria-labelledby="asis-title">
+      <h2 id="asis-title">จากวิธีเดิมสู่บริการที่เสนอ</h2>
+      <p>As-Is เป็นสมมติฐานเพื่อการวิเคราะห์ ไม่ได้ยืนยันว่าทุกหน่วยงานยังใช้กระดาษ บางบริการมีระบบออนไลน์อยู่แล้ว ข้อเสนอนี้ต่อยอดระบบเดิม เช่น Biz Portal และ GDX <a href="https://www.dga.or.th/bizportal-2/">[S8]</a> ไม่ได้สร้างทับทั้งหมด</p>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h3>As-Is · ผู้ประกอบการประสานเอง</h3>
+          <ol class="chain">
+            <li>ศึกษากฎหมายและช่องทางของแต่ละหน่วยงาน</li>
+            <li>ตรวจที่ตั้งและอาคาร</li>
+            <li>เตรียมเอกสารแยกตามใบอนุญาต</li>
+            <li>ยื่นคำขอทีละหน่วยงาน</li>
+            <li class="loop">แก้ไขเมื่อเอกสารไม่ครบ <span>วนกลับหลายรอบ</span></li>
+            <li>นัดตรวจสถานที่หลายแห่ง</li>
+            <li>รอผลและติดตามเองทีละช่องทาง</li>
+            <li>ชำระค่าธรรมเนียมเมื่อถึงขั้นที่กำหนด</li>
+            <li>รับผลหรือใบอนุญาต</li>
+            <li>จำวันต่ออายุเอง</li>
+          </ol>
+        </div>
+        <div class="compare-col to-be">
+          <h3>To-Be · คำขอเดียวในสายตาผู้ยื่น</h3>
+          <ol class="chain">
+            <li>ประเมินประเภทกิจการโดยไม่ต้องล็อกอิน</li>
+            <li>ยืนยันตัวตนเมื่อจะยื่นคำขอ</li>
+            <li>กรอกแฟ้มกิจการและข้อมูลสถานที่ครั้งเดียว</li>
+            <li class="loop">กฎตรวจว่าข้อมูลครบหรือไม่ <span>ถามเฉพาะข้อที่ขาด</span></li>
+            <li>รายการใบอนุญาต + checklist + แหล่งอ้างอิง</li>
+            <li>ตรวจเงื่อนไขอาคารและพื้นที่ก่อนส่ง</li>
+            <li>แยกคำขอย่อยถึงโรงแรม ห้องอาหาร สปา และหน่วยงานที่เข้าข่าย</li>
+            <li class="loop">ขอข้อมูลเพิ่มเฉพาะรายการ <span>แก้แล้วส่งกลับคำขอเดิม</span></li>
+            <li>ชำระค่าธรรมเนียมตามขั้นที่หน่วยงานกำหนด</li>
+            <li>หน่วยงานผู้มีอำนาจออกเอกสาร · ระบบเตือนต่ออายุ</li>
+          </ol>
+        </div>
+      </div>
+      <p class="compare-note">แต่ละใบอนุญาตเดินตามขั้นตอนของตนเอง ค่าธรรมเนียมอาจอยู่คนละขั้น แผนภาพนี้เป็นภาพรวมข้อเสนอ ไม่ใช่ข้อกำหนดตามกฎหมาย หน่วยงานยังเป็นผู้พิจารณาตามอำนาจ</p>
+
+      <h3 class="pain-title">ปัญหา → ความสามารถที่เสนอ → ตัวชี้วัด</h3>
+      <div class="pain-table" role="table" aria-label="ปัญหาของผู้ประกอบการและความสามารถของระบบ">
+        <div role="row" class="pain-row head"><span role="columnheader">ปัญหาที่ผู้ประกอบการพบ</span><span role="columnheader">สาเหตุและผลกระทบ</span><span role="columnheader">ความสามารถที่เสนอ</span><span role="columnheader">ตัวชี้วัดที่ควรเก็บ</span></div>
+        <div role="row" class="pain-row"><span role="cell"><b>ไม่รู้ว่าต้องขอใบอนุญาตอะไร</b></span><span role="cell">ข้อมูลอยู่หลายแห่ง เงื่อนไขต่างกัน</span><span role="cell">กฎคัดกรองพร้อมเหตุผล แหล่งอ้างอิง และเลขรุ่นของกฎ</span><span role="cell">อัตราเลือกคำขอผิด</span></div>
+        <div role="row" class="pain-row"><span role="cell"><b>กรอกและส่งเอกสารซ้ำ</b></span><span role="cell">หลายหน่วยงาน หลายรูปแบบเอกสาร</span><span role="cell">แฟ้มกิจการ + คลังเอกสาร ใช้ซ้ำตามสิทธิ์</span><span role="cell">จำนวนการกรอกและอัปโหลดซ้ำ</span></div>
+        <div role="row" class="pain-row"><span role="cell"><b>เอกสารไม่ครบ</b></span><span role="cell">ไม่มี checklist ที่ตรงเงื่อนไข</span><span role="cell">checklist ตามเงื่อนไข ตรวจทันทีในฟอร์ม</span><span role="cell">อัตราคำขอครบตั้งแต่ครั้งแรก</span></div>
+        <div role="row" class="pain-row"><span role="cell"><b>ขั้นตอนพึ่งพากัน</b></span><span role="cell">ผลตรวจอาคารส่งผลต่อคำขออื่น</span><span role="cell">กราฟเงื่อนไขก่อนหลัง เดินคู่ขนานเฉพาะที่ทำได้</span><span role="cell">เวลารอของแต่ละขั้น</span></div>
+        <div role="row" class="pain-row"><span role="cell"><b>ติดตามยาก</b></span><span role="cell">ต้องติดต่อหลายช่องทาง</span><span role="cell">หน้าติดตามรวม + สิ่งที่ต้องทำ + ประวัติ</span><span role="cell">จำนวนครั้งที่โทรถามสถานะ</span></div>
+        <div role="row" class="pain-row"><span role="cell"><b>นัดตรวจหลายแห่ง</b></span><span role="cell">ต้องประสานคนและสถานที่</span><span role="cell">ระบบนัดหมายและแจ้งเตือน</span><span role="cell">เวลารอคิวนัดตรวจ</span></div>
+        <div role="row" class="pain-row"><span role="cell"><b>เสี่ยงต่อข้อมูลรั่ว</b></span><span role="cell">มีเอกสารบุคคลและกิจการ</span><span role="cell">สิทธิ์ตามบทบาท เก็บข้อมูลเท่าที่จำเป็น บันทึก audit</span><span role="cell">เหตุเข้าถึงข้อมูลผิดสิทธิ์</span></div>
+        <div role="row" class="pain-row"><span role="cell"><b>เปิดกิจการช้าหรือลืมต่ออายุ</b></span><span role="cell">วันเปิดกับอายุเอกสารไม่ตรงกัน</span><span role="cell">แดชบอร์ดกำหนดส่ง + เตือนต่ออายุ</span><span role="cell">วันล่าช้า และอัตราต่ออายุทัน</span></div>
+      </div>
+      <p class="compare-note">ตัวชี้วัดเป็นข้อเสนอที่ต้องวัด baseline จริงก่อนตั้งเป้า ไม่ใช่ผลที่เกิดขึ้นแล้ว</p>
+    </section>
+
+    <section id="krapao" aria-labelledby="comic-title"><h2 id="comic-title">เส้นทางผู้ประกอบการ 9 ฉาก</h2><p>ตามผู้ประกอบการตั้งแต่วางแผนโรงแรมจนติดตามการต่ออายุ แต่ละฉากบอกปัญหาที่พบ สิ่งที่ระบบช่วย และผลที่คาดหวัง ภาพประกอบใช้สัญลักษณ์ ไม่ใช้ภาพบุคคลหรือตราหน่วยงาน</p><img class="workflow-visual hotel-visual" width="800" height="480" loading="lazy" src="/assets/hotel/illustrations/hotel-campus.svg" alt="โครงการโรงแรม 60 ห้องที่มีห้องอาหารและสปา"><div id="comic-player">
+  <nav id="comic-scenes" aria-label="เลือกฉาก"></nav>
   <div class="comic-layout">
     <div><div id="comic-art"></div><div class="comic-controls"><button id="comic-play" type="button">เล่น</button><button id="comic-prev" type="button">← ก่อนหน้า</button><button id="comic-next" type="button">ถัดไป →</button></div></div>
     <div class="comic-inspector"><small id="comic-count"></small><h3 id="comic-name"></h3><p id="comic-body"></p><dl><dt id="comic-in"></dt><dd id="comic-input"></dd><dt id="comic-out"></dt><dd id="comic-output"></dd></dl><p id="comic-status"></p></div>
   </div>
-</div><p>อ่านหลักการเพิ่มเติมจาก <a href="https://docs.stripe.com/payments/payment-intents">Stripe · สถานะของการชำระเงิน</a> และ <a href="https://docs.stripe.com/webhooks">การแจ้งผลผ่าน webhook</a></p></section>
+</div><p>อ้างอิงหลักการบริการภาครัฐดิจิทัลจาก <a href="https://www.dga.or.th/our-services/">สพร. · บริการรัฐบาลดิจิทัล</a> และเป้าหมายการเข้าถึงได้ <a href="https://www.w3.org/TR/WCAG22/">W3C WCAG 2.2</a></p></section>
     <details class="account-example workflow-exceptions">
-      <summary>ถ้างานไม่สำเร็จ คำขอหยุดตรงไหน?</summary>
+      <summary>ถ้าคำขอไม่ผ่าน คำขอหยุดตรงไหน?</summary>
       <div class="account-content"><ul>
-        <li><strong>จำนวนอาหารเป็นศูนย์</strong> หน้าเว็บชี้ช่องจำนวนให้แก้เป็นอย่างน้อย 1 กล่อง คำขอสร้างออเดอร์ยังอยู่ที่หน้าจอ ลูกค้าแก้จำนวนแล้วกดสั่งอีกครั้งได้</li>
-        <li><strong>เซสชันหมดอายุ</strong> คำขอถึงแอปแล้ว แต่ระบบยืนยันตัวตนส่งสถานะ <code>401 Unauthorized</code> กลับมาก่อนสร้างออเดอร์ หน้าจอจึงให้ลูกค้าเข้าสู่ระบบอีกครั้ง</li>
-        <li><strong>บันทึกแล้ว แต่คำตอบส่งกลับไม่ถึง</strong> ฐานข้อมูลอาจมีออเดอร์ A1042 แล้วขณะที่หน้าจอยังรอ ให้เช็กประวัติออเดอร์ก่อน หากต้องส่งคำสั่งเดิมซ้ำ แอปใช้รหัสการสั่งครั้งเดิมเพื่อตรวจผลก่อนสร้างรายการ</li>
+        <li><strong>ยังไม่ทราบพื้นที่ห้องอาหาร</strong> ระบบแสดงทั้งเส้นทางการแจ้งและใบอนุญาต และบันทึกเป็นแบบร่างได้ ข้อความบอกว่า “กรอกพื้นที่ หรือเลือกยังไม่ทราบเพื่อบันทึกแบบร่าง” ไม่ล้างฟอร์มทั้งหมด</li>
+        <li><strong>ผลตรวจอาคารยังไม่ผ่าน</strong> คำขอที่พึ่งพาขึ้น “รอเงื่อนไขก่อนหน้า” พร้อมเอกสารที่ขาดและหน่วยงานที่ต้องติดต่อ ระบบไม่ออกเอกสารใดข้ามขั้น</li>
+        <li><strong>หน่วยงานไม่อนุญาต</strong> ผู้ยื่นเห็นเหตุผลและช่องทางดำเนินการต่อหรืออุทธรณ์เมื่อใช้ได้ ส่วนเครือข่ายขัดข้องแสดงเป็นปัญหาทางเทคนิคพร้อมปุ่มลองใหม่ ไม่ใช่การปฏิเสธตามกฎหมาย</li>
       </ul></div>
     </details>
-    <p class="workflow-account"><a href="./lesson.html?open=account#step-1">ก่อนเริ่มสั่ง ระบบจดจำบัญชีลูกค้าได้อย่างไร? <span aria-hidden="true">↗</span></a></p>
-    <noscript><p>เปิด JavaScript เพื่อสำรวจแต่ละช่วง หรือ <a href="./lesson.html">ไปยังตัวเล่นบทเรียน</a></p></noscript>
+    <p class="workflow-account"><a href="./mood-tone.html">ออกแบบหน้าจอให้น่าเชื่อถือโดยไม่เพิ่มภาระอย่างไร? <span aria-hidden="true">↗</span></a></p>
+    <noscript><p>เปิด JavaScript เพื่อสำรวจแต่ละช่วง หรือ <a href="./lesson.html">ไปยังหน้าข้อกำหนดและสถานะ</a></p></noscript>
   </main>
-<footer class="site-credit home-credit"><a href="./atlas.html#sources">เครดิตบทความและงานออกแบบ</a> · พัฒนาโดย <a href="https://github.com/Safeiooi" rel="author">Safeiooi บน GitHub ↗</a></footer>
+<footer class="site-credit home-credit">กรณีศึกษาเพื่อการนำเสนอ ใช้ข้อมูลสมมติ · <a href="./#sources">แหล่งอ้างอิง S1–S9</a> · พัฒนาโดย <a href="https://github.com/Safeiooi" rel="author">Safeiooi บน GitHub ↗</a></footer>
 </body>
 </html>

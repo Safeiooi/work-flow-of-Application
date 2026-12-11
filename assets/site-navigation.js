@@ -2,26 +2,25 @@ class SiteNavigation extends HTMLElement {
   connectedCallback() {
     if (this.firstElementChild) return
     const destinations = [
-      ['/', 'แผนผังการชำระเงิน'],
-      ['/order.html#overview', 'เส้นทางออเดอร์'],
-      ['/order.html#krapao', 'การ์ตูน 9 ฉาก'],
-      ['/lesson.html', 'บทเรียน 28 จังหวะ'],
-      ['/atlas.html', 'ห้องทดลองแอป'],
-      ['/mood-tone.html', 'ออกแบบ UX/UI'],
-      ['/mockup.html', 'Mock up UI · Figma'],
-      ['/hotel-exercise.html', 'กรณีศึกษาโรงแรม']
+      ['/', 'ใบอนุญาตและหน่วยงาน', 'license'],
+      ['/order.html#overview', 'ขั้นตอนการขออนุญาต', 'workflow'],
+      ['/order.html#krapao', 'เส้นทางผู้ประกอบการ', 'journey'],
+      ['/lesson.html', 'ข้อกำหนดและสถานะ', 'book'],
+      ['/atlas.html', 'ทดลองระบบ', 'experiment'],
+      ['/mood-tone.html', 'ออกแบบ UX/UI ภาครัฐ', 'layout'],
+      ['/mockup.html', 'ต้นแบบ UI · Figma', 'prototype'],
+      ['/hotel-exercise.html', 'สรุปคำตอบ 4 ข้อ', 'hotel']
     ]
     const nav = document.createElement('nav')
     nav.setAttribute('aria-label', 'หน้าต่าง ๆ ของเว็บไซต์')
-    const icons = ['pay', 'order', 'comic', 'lesson', 'lab', 'design', 'phone', 'hotel'];
-    const links = destinations.map(([href, label], index) => {
+    const links = destinations.map(([href, label, icon]) => {
       const link = document.createElement('a')
       link.href = href
       link.textContent = label
-      const icon = new Image(19, 19)
-      icon.alt = ''
-      icon.src = icons[index] === 'hotel' ? '/assets/hotel-exercise/hotel.svg' : '/assets/visuals/icons/' + icons[index] + '.svg'
-      link.prepend(icon)
+      const image = new Image(19, 19)
+      image.alt = ''
+      image.src = '/assets/hotel/icons/' + icon + '.svg'
+      link.prepend(image)
       nav.append(link)
       return link
     })

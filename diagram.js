@@ -5,15 +5,12 @@ const quiet = "#77729a";
 const requestColor = "#A71A71";
 const responseColor = "#007261";
 const returnTags = new Set([
-  "DNS answer",
-  "Domain result",
-  "Cache miss",
-  "Query result",
-  "Commit / Invalidate",
-  "DTO",
-  "HTTP response",
-  "Render",
-  "Pending state",
+  "checklist.shown",
+  "validation.failed",
+  "correction.requested",
+  "inspection.scheduled",
+  "license.issued",
+  "renewal.tracked",
 ]);
 
 const palettes = {
@@ -376,12 +373,12 @@ const compactLayouts = {
   ],
 };
 const layoutByFirstNode = {
-  person: "client",
-  browser: "edge",
-  api: "logic",
-  repo: "data",
-  service: "render",
-  app: "worker",
+  owner: "client",
+  portal: "edge",
+  uploader: "logic",
+  hub: "data",
+  scheduler: "render",
+  decision: "worker",
 };
 
 function diagramLayout(topic, compact) {

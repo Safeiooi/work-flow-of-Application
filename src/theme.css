@@ -7,17 +7,17 @@
   --muted: var(--ds-muted, #5c596b);
   --line: var(--ds-line-strong, #b4aea3);
   --border: var(--ds-line, #e3ded5);
-  --accent: #c9431e;
-  --grid: #e3ded5;
-  --mask: #efeae2b8;
+  --accent: var(--ds-marker, #087f82);
+  --grid: #d9e0e8;
+  --mask: #eef2f6b8;
   --good: var(--ds-good, #1f7a55);
   --bad: var(--ds-bad, #c2373c);
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --accent: #ff7a50;
-  --grid: #303036;
-  --mask: #141416b8;
+  --accent: #5fd0cd;
+  --grid: #2a3a49;
+  --mask: #0f1720b8;
   color-scheme: dark;
 }
 * {
@@ -235,7 +235,8 @@ p {
   font-size: 14px;
 }
 .slip-total strong {
-  font-size: 21px;
+  font-size: 16px;
+  white-space: nowrap;
 }
 .mini-token {
   animation: mini 5s linear infinite;
@@ -691,4 +692,53 @@ footer a {
 }
 .settings label {
   min-height: 48px;
+}
+
+/* Hotel-licensing case: brand note, licence catalogue, sources */
+.brand > span { display: grid; line-height: 1.25; }
+.brand small { font: 400 12px Sarabun, sans-serif; color: var(--muted); }
+:root[data-theme='dark'] .brand img,
+:root[data-theme='dark'] .case-facts li img,
+:root[data-theme='dark'] .license-name img { filter: invert(.92) hue-rotate(180deg); }
+.order-slip .workflow-visual { display: block; width: 100%; height: auto; margin: 8px 0; border-radius: 8px; }
+.licenses .section-head p { max-width: 70ch; color: var(--muted); }
+.case-facts { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: center; margin: 18px 0 28px; }
+.case-facts > img { width: 100%; height: auto; border-radius: 12px; background: #f5f7fa; }
+.case-facts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.case-facts li { display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; align-items: start; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.case-facts li img { grid-row: span 2; margin-top: 2px; }
+.case-facts li strong { font-family: Prompt, sans-serif; font-weight: 600; }
+.case-facts li span { color: var(--muted); font-size: 15px; }
+.case-facts li.unknown { grid-template-columns: 1fr; border-style: dashed; background: transparent; }
+.license-group { margin: 28px 0 0; }
+.license-group h3 { margin: 0; font: 600 19px Prompt, sans-serif; display: flex; align-items: center; gap: 8px; }
+.license-group h3::before { content: ''; width: 10px; height: 10px; border-radius: 2px; background: var(--ink); }
+.license-group.verify h3::before { background: transparent; border: 2px solid var(--ink); }
+.license-group.conditional h3::before { background: transparent; border: 2px dashed var(--muted); }
+.license-group > p { margin: 2px 0 10px; color: var(--muted); font-size: 15px; }
+.license-table { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.license-row { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr; gap: 16px; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 15px; }
+.license-row.head { border-top: 0; background: var(--soft); font-weight: 700; font-size: 14px; }
+.license-name { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+.license-name img { flex: none; margin-top: 2px; }
+.license-name code { display: block; font: 600 12px 'IBM Plex Mono', Consolas, monospace; color: var(--muted); letter-spacing: .02em; }
+.license-row a { color: var(--ds-accent, inherit); font-size: 13px; margin-left: 2px; }
+.license-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+.license-notes > div { padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.license-notes h3 { margin: 0 0 8px; font: 600 18px Prompt, sans-serif; }
+.license-notes dl { margin: 0; display: grid; gap: 6px; }
+.license-notes dl > div { display: grid; grid-template-columns: 84px 1fr; gap: 10px; font-size: 15px; padding: 4px 6px; border-radius: 6px; }
+.license-notes dl > div.current { background: var(--ds-tint, var(--soft)); }
+.license-notes dt { font-weight: 700; }
+.license-notes dd { margin: 0; }
+.license-notes dt small { display: block; font-weight: 400; color: var(--muted); }
+.license-notes .note { font-size: 14px; color: var(--muted); border-left: 3px solid var(--ds-marker, var(--ink)); padding-left: 10px; }
+.sources ol { padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
+.sources a { color: var(--ds-accent, inherit); }
+.sources li:target { background: var(--ds-tint, var(--soft)); border-radius: 6px; }
+@media (max-width: 860px) {
+  .case-facts, .license-notes { grid-template-columns: 1fr; }
+  .license-row { grid-template-columns: 1fr; gap: 4px; }
+  .license-row.head { display: none; }
+  .license-row > span:nth-child(2) { color: var(--muted); }
 }

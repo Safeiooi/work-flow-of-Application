@@ -1,7 +1,7 @@
 /* Shared design layer for every page: fonts, colour tokens (light + dark), base type.
    Pages keep their own layout CSS; colours there point at these --ds-* tokens.
-   Palette follows the Figma mock-up board: warm paper, white cards, violet for actions,
-   orange-red only for the numbered step markers. */
+   Palette for the hotel-licensing case: cool slate page, white cards, navy for actions and links,
+   teal only for numbered step markers. A proposed direction, not any agency's identity. */
 
 @font-face{font-family:Prompt;font-style:normal;font-weight:500 800;font-display:swap;src:url(/assets/fonts/prompt-thai-600-normal.woff2) format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
 @font-face{font-family:Prompt;font-style:normal;font-weight:500 800;font-display:swap;src:url(/assets/fonts/prompt-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -16,89 +16,99 @@
   --ds-font-head:Prompt,Sarabun,"Leelawadee UI",Tahoma,sans-serif;
   --ds-font-mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;
 
-  --ds-bg:#F7F4EF;          /* page */
+  --ds-bg:#F5F7FA;          /* page */
   --ds-surface:#FFFFFF;     /* cards */
-  --ds-surface-2:#F2EEE7;   /* quiet fill inside cards */
-  --ds-surface-3:#E7E1D7;
-  --ds-tint:#EEEAFE;        /* violet wash: selected rows, info */
-  --ds-tint-strong:#DCD5FB;
-  --ds-band:#EAE5FB;        /* page heroes, one treatment everywhere */
-  --ds-on-band:#1F1D2B;
-  --ds-on-band-muted:#4E4A63;
+  --ds-surface-2:#EEF2F6;   /* quiet fill inside cards */
+  --ds-surface-3:#E2E8F0;
+  --ds-tint:#E8F0FB;        /* violet wash: selected rows, info */
+  --ds-tint-strong:#D3E2F5;
+  --ds-band:#E7EEF7;        /* page heroes, one treatment everywhere */
+  --ds-on-band:#172B42;
+  --ds-on-band-muted:#405468;
 
-  --ds-ink:#1F1D2B;
-  --ds-muted:#5C596B;
-  --ds-faint:#8A8798;
-  --ds-line:#E3DED5;
-  --ds-line-strong:#B4AEA3;
+  --ds-ink:#172B42;
+  --ds-muted:#526579;
+  --ds-faint:#6F7F90;
+  --ds-line:#D9E0E8;
+  --ds-line-strong:#8393A5;
 
-  --ds-accent:#5843D8;      /* links, active text */
-  --ds-accent-bg:#6E5AE6;   /* primary buttons, current state */
-  --ds-accent-bg-hover:#5843D8;
+  --ds-accent:#173B63;      /* links, active text */
+  --ds-accent-bg:#173B63;   /* primary buttons, current state */
+  --ds-accent-bg-hover:#102D4C;
   --ds-on-accent:#FFFFFF;
-  --ds-marker:#C9431E;      /* numbered step markers only */
+  --ds-marker:#087F82;      /* numbered step markers only */
   --ds-on-marker:#FFFFFF;
 
-  --ds-hl:#F9DE84;          /* highlight fill (was lime) */
-  --ds-hl-line:#D9B33F;
-  --ds-pink-soft:#FCE8F4;
-  --ds-pink:#F0A6D6;
-  --ds-pink-text:#9C2F72;
-  --ds-good:#1F7A55;
-  --ds-good-soft:#E4F4EB;
-  --ds-bad:#C2373C;
-  --ds-bad-soft:#FDECEC;
-  --ds-warm-soft:#FDF0E4;
+  --ds-hl:#FFF4D6;          /* highlight fill (was lime) */
+  --ds-hl-line:#C99A2E;
+  --ds-pink-soft:#FDE8ED;
+  --ds-pink:#E8A3B5;
+  --ds-pink-text:#9F1239;
+  --ds-good:#166534;
+  --ds-good-soft:#E7F4EB;
+  --ds-bad:#9F1239;
+  --ds-bad-soft:#FDE8ED;
+  --ds-warm-soft:#FFF4D6;
 
-  --ds-shadow-hard:#1F1D2B;
-  --ds-shadow:0 1px 2px rgb(31 29 43/.05),0 6px 18px rgb(31 29 43/.06);
+  --ds-shadow-hard:#172B42;
+  --ds-shadow:0 1px 2px rgb(23 43 66/.06),0 6px 18px rgb(23 43 66/.06);
+
+  --ds-warn:#854D0E;--ds-warn-soft:#FFF4D6;
+  --ds-info:#1D4E89;--ds-info-soft:#E8F0FB;
+  --ds-teal:#087F82;--ds-teal-soft:#E0F2F1;
+  --ds-focus:#2563EB;
   --ds-r-s:6px;
   --ds-r-m:12px;
   --ds-r-l:20px;
 }
 :root[data-theme=dark]{
   color-scheme:dark;
-  --ds-bg:#141416;
-  --ds-surface:#1E1E22;
-  --ds-surface-2:#26262B;
-  --ds-surface-3:#303036;
-  --ds-tint:#262236;
-  --ds-tint-strong:#342E52;
-  --ds-band:#211E2E;
-  --ds-on-band:#F3F2F7;
-  --ds-on-band-muted:#B8B5C6;
+  --ds-bg:#0F1720;
+  --ds-surface:#16212C;
+  --ds-surface-2:#1C2935;
+  --ds-surface-3:#253441;
+  --ds-tint:#18283A;
+  --ds-tint-strong:#21364D;
+  --ds-band:#152435;
+  --ds-on-band:#EEF3F8;
+  --ds-on-band-muted:#AFC0D0;
 
-  --ds-ink:#F3F2F7;
-  --ds-muted:#B0AEBB;
-  --ds-faint:#7E7C89;
-  --ds-line:#34343B;
-  --ds-line-strong:#5A5A63;
+  --ds-ink:#EEF3F8;
+  --ds-muted:#AAB8C6;
+  --ds-faint:#8494A4;
+  --ds-line:#2A3A49;
+  --ds-line-strong:#5D7084;
 
-  --ds-accent:#B3A8FF;
-  --ds-accent-bg:#6E5AE6;
-  --ds-accent-bg-hover:#7F6CF0;
+  --ds-accent:#8FC3FF;
+  --ds-accent-bg:#2B66A3;
+  --ds-accent-bg-hover:#3574B5;
   --ds-on-accent:#FFFFFF;
-  --ds-marker:#C9431E;
+  --ds-marker:#0B7A7D;
   --ds-on-marker:#FFFFFF;
 
-  --ds-hl:#3B3418;
-  --ds-hl-line:#8C7630;
-  --ds-pink-soft:#33202C;
-  --ds-pink:#6B3557;
-  --ds-pink-text:#F3A6D6;
+  --ds-hl:#3A3016;
+  --ds-hl-line:#9C7A2A;
+  --ds-pink-soft:#3A1C26;
+  --ds-pink:#7A3348;
+  --ds-pink-text:#F5A3B7;
   --ds-good:#7DD3A8;
-  --ds-good-soft:#1A2B22;
-  --ds-bad:#FF8A8C;
-  --ds-bad-soft:#351D20;
-  --ds-warm-soft:#2E241B;
+  --ds-good-soft:#15291F;
+  --ds-bad:#FF9AAE;
+  --ds-bad-soft:#3A1C26;
+  --ds-warm-soft:#33291A;
 
   --ds-shadow-hard:#000000;
   --ds-shadow:0 1px 2px rgb(0 0 0/.4);
+
+  --ds-warn:#F2C46B;--ds-warn-soft:#33291A;
+  --ds-info:#9CC3F5;--ds-info-soft:#18283A;
+  --ds-teal:#5FD0CD;--ds-teal-soft:#12302F;
+  --ds-focus:#7DB0FF;
 }
 
-/* Illustrations from /assets/visuals are drawn for light paper; keep them on a light card in dark mode. */
-:root[data-theme=dark] img[src*="/assets/visuals/"]:not([src*="/icons/"]){background:#F7F4EF;border-radius:var(--ds-r-m)}
-:root[data-theme=dark] img[src*="/assets/visuals/icons/"]{filter:invert(.92) hue-rotate(180deg)}
+/* Hotel illustrations are drawn for light paper; keep them on a light card in dark mode. */
+:root[data-theme=dark] img[src*="/assets/hotel/illustrations/"]{background:#F5F7FA;border-radius:var(--ds-r-m)}
+:root[data-theme=dark] img[src*="/assets/hotel/icons/"]{filter:invert(.92) hue-rotate(180deg)}
 
 /* Theme toggle that lives in the shared top navigation */
 .ds-theme-toggle{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;padding:0!important;border:1px solid var(--ds-line)!important;border-radius:var(--ds-r-s)!important;background:var(--ds-surface)!important;color:var(--ds-ink)!important;cursor:pointer}

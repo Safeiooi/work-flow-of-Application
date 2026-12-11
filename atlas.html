@@ -1,24 +1,136 @@
-<!doctype html><html lang="th"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F7F4EF"><title>ห้องทดลองแอปและการพัฒนา · kamphon</title>
-<link rel="icon" href="./favicon.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem('wf-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script><link rel="stylesheet" href="/assets/design-system.css"><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./atlas.css">
-<script type="module" src="./atlas.js"></script><script defer src="./assets/simulator.js"></script>
-<link rel="stylesheet" href="/assets/site-navigation.css"><script defer src="/assets/site-navigation.js"></script></head><body><site-navigation></site-navigation>
-<header class="masthead"><div class="masthead-inner"><a class="brand-lockup" href="./"><img src="./favicon.svg" alt="" width="35" height="35"><span class="brand-name">kamphon</span></a><p class="brand-description">work flow of Application</p><a class="source-link" href="./">กลับไปเส้นทางออเดอร์ ↗</a></div></header>
-<main class="atlas"><header class="atlas-head"><h1>ห้องทดลองแอป</h1><p>ตอนกดโอนเงิน เราต้องรอให้ทั้งสองบัญชีบันทึกครบ แต่ตอนเปิดไฟ เราต้องรอให้หลอดไฟตอบกลับ เลือกแอปเพื่อดูว่าอะไรคือหลักฐานว่างานสำเร็จ</p><img class="workflow-visual" width="416" height="122" loading="lazy" src="/assets/visuals/scenes/lab.webp" alt="ตัวอย่างแอปเกม สมาร์ตโฮม และเพลง"><nav><a href="#cases">สำรวจ 6 แอป ↓</a><a href="#development">เรียนวิธีพัฒนาแอป 8 ขั้น ↓</a></nav></header>
-<section id="cases"><h2>ข้อมูลเดินทางอย่างไรในแต่ละแอป</h2><p>ตัวเลขและรหัสเป็นข้อมูลจำลอง กดชื่อช่วงเพื่อหยุดโมเดลสามมิติและอ่านข้อมูลของช่วงนั้น</p><div id="simulator"></div></section>
-<section id="development"><h2>จากโจทย์ของผู้ใช้สู่แอปที่เปิดให้บริการ</h2><p>ลองรับบททีมสร้างระบบติดตามไรเดอร์ เลือกขั้นเพื่อดูว่าใครทำอะไร ต้องส่งมอบงานชิ้นไหน และใช้อะไรตัดสินใจว่าจะเดินหน้าหรือย้อนกลับไปแก้</p>
-<div class="build-grid"><nav id="chapters" aria-label="ขั้นตอนพัฒนาแอป"></nav><article id="chapter"></article></div></section>
-<section><h2>อ่านแนวทางของผู้เขียนแต่ละคน</h2><div class="perspectives">
-<article><h3>Anything · เริ่มจากรุ่นที่ทดลองได้</h3><p>บทความเจ็ดช่วงชวนตรวจปัญหาและขอบเขต MVP ก่อนลงทุนสร้างเต็มระบบ แล้วใช้ผลทดลองย้อนมาจัดลำดับฟีเจอร์ ในกรณีไรเดอร์ เราจึงทดลองว่าพิกัดล่าสุดช่วยลดการโทรได้จริงก่อนเพิ่มการทำนายเวลาถึง</p></article>
-<article><h3>Pichaya Srifar · จากต้นแบบถึงมือถือจริง</h3><p>มุมของแอปมือถือครอบคลุมคู่แข่ง รายได้ การออกแบบ UX/UI การส่งต่องานให้วิศวกร และการปล่อยทั้ง API กับตัวแอป หลังเปิดใช้ยังต้องติดตาม crash ประสิทธิภาพและเสียงจากผู้ใช้</p></article>
-<article><h3>FlowWright · ใครเป็นเจ้าของแต่ละงาน</h3><p>ทีมต้องรู้ว่าใครรับช่วงต่อและต้องมีข้อมูลอะไรจึงทำงานต่อได้ เลือกวิธีจัดงานตามข้อจำกัด แล้วใช้ผลย้อนหลังเพื่อค้นหาคอขวด เช่น รอผู้อนุมัติหรือรอข้อมูลสำหรับทดสอบ</p></article>
-<article><h3>Andrea Bizzotto · แปลงแบบเป็นชิ้นงาน</h3><p>แนวทางหกขั้นเริ่มจากหน้าจอ ตามด้วย backend และสถาปัตยกรรม ก่อนแตกงานลงบอร์ด ตั้ง CI แล้วทำงานผ่าน branch และ PR กรณีตัวอย่างของเราจึงเชื่อมเกณฑ์รับงานเข้ากับการทดสอบของแต่ละ PR</p></article>
-</div></section></main>
-<footer class="atlas credits" id="sources"><h2>เครดิตและแหล่งอ่านต่อ</h2><p>บทเรียนภาษาไทยและกรณีศึกษาจำลองเรียบเรียงโดย <a href="https://github.com/Safeiooi">Safeiooi</a></p><ul>
-<li><a href="https://www.anything.com/blog/app-development-workflow">Anything — The complete app development workflow explained in 7 stages</a></li>
-<li><a href="https://medium.com/@pichayas/5-ขั้นตอน-กระบวนการพัฒนา-mobile-application-ตั้งแต่ต้นจนจบ-5926634aeabf">Pichaya Srifar — 5 ขั้นตอน กระบวนการพัฒนา Mobile Application ตั้งแต่ต้นจนจบ</a></li>
-<li><a href="https://flowwright.com/blog/software-development-workflow-a-complete-guide">FlowWright — Software Development Workflow: A Complete Guide</a></li>
-<li><a href="https://github.com/bizz84/flutter-tips-and-tricks/blob/main/tips/0022-app-development-workflow-in-six-steps/index.md">Andrea Bizzotto (bizz84) — App Development workflow in 6 steps</a></li>
-<li><a href="https://dribbble.com/shots/15279257-Smart-Home-Dashboard">แรงบันดาลใจด้าน UI · Smart Home Dashboard โดย Rudi Tabuti / Plainthing Studio</a></li>
-<li><a href="https://www.remotion.dev/docs/player/player">ตัวเล่นโมชั่น · Remotion Player</a></li></ul></footer></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F5F7FA">
+<meta name="description" content="ทดลองประเมินใบอนุญาตโรงแรมจากข้อมูลกิจการ แดชบอร์ดผู้ยื่นและเจ้าหน้าที่ แนวทางพัฒนาระบบ และความเสี่ยงของโครงการ (กรณีศึกษา ข้อมูลสมมติ)">
+<title>ทดลองระบบ · ระบบขอใบอนุญาตโรงแรม (กรณีศึกษา)</title>
+<link rel="icon" href="./favicon.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('wf-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="/assets/design-system.css">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./atlas.css">
+<script type="module" src="./atlas.js"></script>
+<script type="module" src="./sandbox.js"></script>
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<script defer src="/assets/site-navigation.js"></script>
+</head>
+<body>
+<site-navigation></site-navigation>
+<header class="masthead"><div class="masthead-inner">
+<a class="brand-lockup" href="./"><img src="./favicon.svg" alt="" width="35" height="35"><span class="brand-name">kamphon</span></a>
+<p class="brand-description">ระบบขอใบอนุญาตประกอบธุรกิจโรงแรม · กรณีศึกษาเพื่อการนำเสนอ — ไม่ใช่ระบบราชการจริง</p>
+<a class="source-link" href="./lesson.html">ข้อกำหนดและสถานะ ↗</a>
+</div></header>
+<main class="atlas">
+<header class="atlas-head">
+<h1>ทดลองระบบ</h1>
+<p>ลองประเมินว่าโรงแรมต้องขอใบอนุญาตอะไร แล้วสลับดูหน้าจอของผู้ยื่นและเจ้าหน้าที่ ทุกอย่างเป็นข้อมูลสมมติ ไม่เชื่อมต่อระบบราชการ ไม่รับข้อมูลส่วนบุคคล ไฟล์ หรือการชำระเงินจริง และไม่เก็บข้อมูลไว้ในเครื่อง</p>
+<img class="workflow-visual" width="800" height="480" loading="lazy" src="/assets/hotel/illustrations/one-stop.svg" alt="ระบบกลางเชื่อมผู้ยื่นกับหน่วยงานโรงแรม ท้องถิ่น และสปา">
+<nav>
+<a href="#cases">ประเมินใบอนุญาต ↓</a>
+<a href="#dashboard">แดชบอร์ดผู้ยื่นและเจ้าหน้าที่ ↓</a>
+<a href="#development">แนวทางพัฒนา 8 ขั้น ↓</a>
+<a href="#risks">ความเสี่ยงและแผนรับมือ ↓</a>
+</nav>
+</header>
+
+<section id="cases" aria-labelledby="cases-title">
+<h2 id="cases-title">ประเมินใบอนุญาตจากข้อมูลกิจการ</h2>
+<p>ไม่ต้องเข้าสู่ระบบ ผลคำนวณใหม่ทุกครั้งที่เปลี่ยนคำตอบ ข้อที่ไม่ทราบให้เลือก “ยังไม่ทราบ” หรือเว้นช่องพื้นที่ว่างไว้ ระบบจะไม่ถือว่าเป็น 0 หรือ “ไม่มี” ผลเป็นคำแนะนำเบื้องต้น ต้องตรวจกับหน่วยงานก่อนยื่นจริง</p>
+<div class="assess-grid">
+<form id="assess-form" novalidate>
+  <div class="field">
+    <label for="roomCount">จำนวนห้องพัก</label>
+    <input id="roomCount" name="roomCount" inputmode="numeric" autocomplete="off" aria-describedby="err-roomCount">
+    <p class="field-error" id="err-roomCount" aria-live="polite"></p>
+  </div>
+  <fieldset class="field"><legend>มีห้องอาหารหรือบริการอาหาร</legend>
+    <label><input type="radio" name="hasFood" value="yes"> มี</label><label><input type="radio" name="hasFood" value="no"> ไม่มี</label><label><input type="radio" name="hasFood" value="unknown"> ยังไม่ทราบ</label>
+  </fieldset>
+  <div class="field" id="food-area-row">
+    <label for="foodAreaSqm">พื้นที่ห้องอาหาร (ตร.ม.) <span class="hint">เว้นว่างถ้ายังไม่ทราบ</span></label>
+    <input id="foodAreaSqm" name="foodAreaSqm" inputmode="decimal" autocomplete="off" aria-describedby="err-foodAreaSqm">
+    <p class="field-error" id="err-foodAreaSqm" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="spaType">บริการสปาหรือนวด</label>
+    <span class="select-wrap"><select id="spaType" name="spaType">
+      <option value="health_spa">สปาเพื่อสุขภาพ</option><option value="other">นวดหรือเสริมสวยแบบอื่น</option>
+      <option value="none">ไม่มี</option><option value="unknown">ยังไม่ทราบ</option></select></span>
+  </div>
+  <fieldset class="field"><legend>มีห้องประชุมสัมมนา</legend>
+    <label><input type="radio" name="hasMeetingRoom" value="yes"> มี</label><label><input type="radio" name="hasMeetingRoom" value="no"> ไม่มี</label><label><input type="radio" name="hasMeetingRoom" value="unknown"> ยังไม่ทราบ</label>
+  </fieldset>
+  <fieldset class="field"><legend>มีสถานบริการตามกฎหมายว่าด้วยสถานบริการ</legend>
+    <label><input type="radio" name="hasLegalEntertainment" value="yes"> มี</label><label><input type="radio" name="hasLegalEntertainment" value="no"> ไม่มี</label><label><input type="radio" name="hasLegalEntertainment" value="unknown"> ยังไม่ทราบ</label>
+  </fieldset>
+  <fieldset class="field"><legend>จำหน่ายสุรา</legend>
+    <label><input type="radio" name="sellsAlcohol" value="yes"> ใช่</label><label><input type="radio" name="sellsAlcohol" value="no"> ไม่ใช่</label><label><input type="radio" name="sellsAlcohol" value="unknown"> ยังไม่ทราบ</label>
+  </fieldset>
+  <div class="field">
+    <label for="totalFloorAreaSqm">พื้นที่ใช้สอยรวมของอาคาร (ตร.ม.) <span class="hint">เว้นว่างถ้ายังไม่ทราบ</span></label>
+    <input id="totalFloorAreaSqm" name="totalFloorAreaSqm" inputmode="decimal" autocomplete="off" aria-describedby="err-totalFloorAreaSqm">
+    <p class="field-error" id="err-totalFloorAreaSqm" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="location">ที่ตั้งอยู่ในพื้นที่ที่มีประกาศสิ่งแวดล้อมเฉพาะ</label>
+    <span class="select-wrap"><select id="location" name="location"><option value="unknown">ยังไม่ทราบ</option><option value="normal">ไม่อยู่ (ตรวจแล้ว)</option><option value="special_area">อยู่ในพื้นที่ประกาศเฉพาะ</option></select></span>
+  </div>
+  <div class="field">
+    <label for="buildingUseStatus">สถานะการใช้อาคาร</label>
+    <span class="select-wrap"><select id="buildingUseStatus" name="buildingUseStatus"><option value="unknown">ยังไม่ทราบ</option><option value="approved">มีหลักฐานใช้อาคารประเภทนี้แล้ว</option><option value="needs_change">ต้องก่อสร้าง ดัดแปลง หรือเปลี่ยนการใช้</option></select></span>
+  </div>
+  <div class="form-actions">
+    <button type="submit">ประเมินอีกครั้ง</button>
+    <button type="button" id="assess-demo" class="secondary">ใช้ข้อมูลตัวอย่าง</button>
+    <button type="button" id="assess-clear" class="secondary">ล้างข้อมูล</button>
+  </div>
+  <p id="assess-clear-note" class="assess-note" hidden>คำตอบทั้งหมดในแบบประเมินจะหายไป กด “ยืนยันล้างข้อมูล” อีกครั้งเพื่อดำเนินการ</p>
+</form>
+<div id="assess-results" class="assess-results" aria-live="polite" tabindex="-1"></div>
+</div>
+</section>
+
+<section id="dashboard" aria-labelledby="dash-title">
+<h2 id="dash-title">แดชบอร์ดผู้ยื่นและเจ้าหน้าที่</h2>
+<p>เริ่มจากสถานการณ์ตัวอย่างของโครงการ HTL-DEMO-0001 ลองแนบเอกสารแก้ไขในบทบาทผู้ยื่น แล้วสลับเป็นเจ้าหน้าที่เพื่อขอแก้ นัดตรวจ อนุมัติ หรือไม่อนุญาต ทุกการเปลี่ยนสถานะถูกบันทึกใน audit</p>
+<div class="dash-toolbar">
+  <fieldset class="role-switch"><legend>สลับบทบาทสำหรับสาธิตเท่านั้น</legend>
+    <label><input type="radio" name="demo-role" value="applicant" checked> ผู้ประกอบการ</label>
+    <label><input type="radio" name="demo-role" value="officer"> เจ้าหน้าที่</label>
+  </fieldset>
+  <button type="button" id="dash-reset" class="secondary">เริ่มข้อมูลจำลองใหม่</button>
+</div>
+<p id="dash-live" class="dash-live" role="status" aria-live="polite"></p>
+<div id="dash"></div>
+</section>
+<dialog id="sample-dialog" aria-labelledby="sample-title"><h3 id="sample-title">เอกสารตัวอย่าง</h3><div id="sample-body"></div><button type="button" id="sample-close">ปิด</button></dialog>
+
+<section id="development" aria-labelledby="dev-title">
+<h2 id="dev-title">แนวทางพัฒนาระบบ 8 ขั้น · คำถามข้อ 3</h2>
+<p>ในฐานะ Consultant/Developer ให้กรมการปกครอง: เริ่มจาก MVP ที่พิสูจน์คุณค่าได้ ใช้ modular monolith และแยกขอบเขตให้ชัดก่อน แล้วจึงต่อระบบยืนยันตัวตนและหน่วยงานจริงเมื่อได้รับอนุญาต</p>
+<div class="build-grid"><nav id="chapters" aria-label="ขั้นตอนพัฒนาระบบ"></nav><article id="chapter"></article></div>
+</section>
+
+<section id="risks" aria-labelledby="risk-title">
+<h2 id="risk-title">ความเสี่ยงโครงการและแผนรับมือ · คำถามข้อ 4</h2>
+<div class="risk-table" role="table" aria-label="ความเสี่ยงของโครงการ">
+  <div role="row" class="risk-row head"><span role="columnheader">ความเสี่ยง</span><span role="columnheader">เจ้าภาพที่เสนอ</span><span role="columnheader">มาตรการและทางสำรอง</span><span role="columnheader">สัญญาณติดตาม</span></div>
+  <div role="row" class="risk-row"><span role="cell"><b>ใช้เกณฑ์เก่าหรือผิดเขต</b></span><span role="cell">เจ้าของกฎของแต่ละหน่วยงาน + BA กรมการปกครอง</span><span role="cell">ผูกกฎกับประกาศ วันใช้บังคับ และที่ตั้ง ตั้งรอบทบทวน ย้อนรุ่นได้ ส่งเจ้าหน้าที่ตรวจเมื่อข้อมูลคลุมเครือ</span><span role="cell">กฎที่พ้นรอบยืนยัน · ผลที่เจ้าหน้าที่แก้หลังประเมิน</span></div>
+  <div role="row" class="risk-row"><span role="cell"><b>ข้อมูลข้ามหน่วยงานล่าช้าหรือไม่ตรงกัน</b></span><span role="cell">หัวหน้าทีม integration + ผู้ประสานแต่ละหน่วยงาน</span><span role="cell">รหัสอ้างอิงคงเดิม ส่งซ้ำได้ปลอดภัย กระทบยอดตามรอบ ใช้ทะเบียนส่งต่อเมื่อช่องทางอิเล็กทรอนิกส์ขัดข้อง</span><span role="cell">เคสรอผลและอายุเคส · เหตุการณ์ซ้ำหลังส่งซ้ำ</span></div>
+  <div role="row" class="risk-row"><span role="cell"><b>เอกสารส่วนบุคคลปรากฏข้ามเคส</b></span><span role="cell">เจ้าของข้อมูล ทีมความมั่นคงปลอดภัย และ DPO</span><span role="cell">แยกสิทธิ์ผู้ยื่น ผู้รับมอบอำนาจ และเจ้าหน้าที่ ปิดสิทธิ์ที่หมดอายุ จำกัดสิ่งที่บันทึกใน log ทดสอบการข้ามเคส</span><span role="cell">การเข้าถึงผิดสิทธิ์ · เอกสารเกินกำหนดจัดเก็บ</span></div>
+  <div role="row" class="risk-row"><span role="cell"><b>ระบบแสดงว่าพร้อมทั้งที่ยังมีเงื่อนไขค้าง</b></span><span role="cell">เจ้าของบริการ + หัวหน้า QA</span><span role="cell">ทดสอบสถานะขัดแย้ง คำขอค้าง และผลอาคาร/สิ่งแวดล้อม นำร่องในพื้นที่ที่ตกลงเจ้าภาพชัดเจน</span><span role="cell">เคสที่ผู้ใช้เข้าใจผิด · จำนวนครั้งที่ต้องแก้ผลสรุป</span></div>
+  <div role="row" class="risk-row"><span role="cell"><b>ผู้ใช้ทั้งสองฝั่งใช้งานลำบาก</b></span><span role="cell">ผู้จัดการผลิตภัณฑ์ + ทีม UX</span><span role="cell">ทดสอบกับงานจริงด้วยต้นแบบ มีช่องทางที่มีเจ้าหน้าที่ช่วยและคู่มือภาษาไทย อบรมเจ้าหน้าที่ก่อนเปิดใช้</span><span role="cell">อัตราทำภารกิจสำเร็จ · การติดต่อซ้ำเรื่องเดิม</span></div>
+  <div role="row" class="risk-row"><span role="cell"><b>ขอบเขตบานและหน่วยงานพร้อมไม่เท่ากัน</b></span><span role="cell">ผู้สนับสนุนโครงการฝั่งกรมการปกครอง</span><span role="cell">ล็อก MVP ไว้ที่การประเมิน checklist ติดตามสถานะ และวงแก้ไข เพิ่มการเชื่อมต่อทีละหน่วยงานตามข้อตกลงข้อมูล</span><span role="cell">งานนอกขอบเขตที่ถูกเพิ่ม · หน่วยงานที่ลงนามข้อตกลงแล้ว</span></div>
+</div>
+<p class="assess-note"><b>สถานะนโยบาย</b> ก.พ.ร. เผยแพร่ข่าววันที่ 3 ธ.ค. 2569 ว่าเห็นชอบหลักการร่างพระราชกฤษฎีกานำร่อง Super License สำหรับกิจการโรงแรม <a href="./#source-S7">[S7]</a> เป็นร่างหรือนโยบายที่เสนอ ต้นแบบจึงไม่แสดงว่าได้รับอนุญาตโดยปริยายหรือรวมอายุใบอนุญาต ต้องตรวจราชกิจจานุเบกษาฉบับล่าสุดก่อนอ้างว่ามีผลบังคับ</p>
+</section>
+</main>
+<footer class="atlas credits" id="sources">
+<h2>แหล่งอ้างอิง</h2>
+<p>รายการเต็ม S1–S9 อยู่ที่ <a href="./#sources">หน้าใบอนุญาตและหน่วยงาน</a> ข้อมูลอ้างอิง ณ 11 ธ.ค. 2569 ต้องตรวจกับหน่วยงานก่อนใช้งานจริง · พัฒนาโดย <a href="https://github.com/Safeiooi" rel="author">Safeiooi บน GitHub ↗</a></p>
+</footer>
+</body>
+</html>

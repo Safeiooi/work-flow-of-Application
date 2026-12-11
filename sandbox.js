@@ -1,0 +1,196 @@
+// Tab 5 sandbox: public licence assessment + demo applicant/officer dashboards.
+// State lives in memory only. Nothing is stored in localStorage or sent anywhere.
+import { assess, DEMO_INPUT, STATUS, RULE_VERSION } from './licensing-rules.js';
+import { initialCase, perform, availableActions, summary, STATUS_TH, TONE, ROLE_TH } from './licensing-workflow.js';
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const SOURCE_URL = id => './#source-' + id;
+const RESULT_ICON = { required: '●', conditional: '◐', needs_info: '?', not_applicable: '–', manual_review: '⚑' };
+
+/* ---------- 1. Rule-based assessment ---------- */
+const form = $('#assess-form');
+const out = $('#assess-results');
+const fields = ['roomCount', 'hasFood', 'foodAreaSqm', 'spaType', 'hasMeetingRoom', 'hasLegalEntertainment', 'sellsAlcohol', 'totalFloorAreaSqm', 'location', 'buildingUseStatus'];
+
+function readForm() {
+  const data = {};
+  for (const name of fields) {
+    const el = form.elements[name];
+    data[name] = el instanceof RadioNodeList ? el.value : el.value;
+  }
+  return data;
+}
+function fillForm(data) {
+  for (const name of fields) {
+    const el = form.elements[name];
+    if (el instanceof RadioNodeList) { for (const r of el) r.checked = r.value === data[name]; }
+    else el.value = data[name] ?? '';
+  }
+}
+function syncConditional() {
+  const food = form.elements.hasFood.value === 'yes';
+  $('#food-area-row').hidden = !food;
+}
+function renderAssessment() {
+  syncConditional();
+  const result = assess(readForm());
+  for (const name of fields) {
+    const err = $('#err-' + name);
+    if (!err) continue;
+    const message = result.errors[name] || '';
+    err.textContent = message;
+    const input = form.elements[name];
+    if (input && !(input instanceof RadioNodeList)) input.setAttribute('aria-invalid', String(Boolean(message)));
+  }
+  if (Object.keys(result.errors).length) {
+    out.innerHTML = '<p class="assess-empty">แก้ข้อมูลที่ไฮไลต์ไว้ก่อน ระบบจะไม่แสดงผลประเมินจากข้อมูลที่ไม่ถูกต้อง</p>';
+    return;
+  }
+  const counts = Object.fromEntries(Object.keys(STATUS).map(k => [k, result.results.filter(r => r.status === k).length]));
+  const order = ['required', 'needs_info', 'manual_review', 'conditional', 'not_applicable'];
+  const rows = [...result.results].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
+  out.innerHTML = `
+    <div class="assess-summary">
+      <p><b>ประเภทโรงแรม:</b> ${esc(result.type.label)}</p>
+      <p class="assess-counts">${order.filter(k => counts[k]).map(k => `<span class="result-chip ${k}">${RESULT_ICON[k]} ${STATUS[k]} ${counts[k]}</span>`).join('')}</p>
+      <p class="assess-note">ผลเบื้องต้นสำหรับ 3 กลุ่มกิจการ (โรงแรม ห้องอาหาร สปา) พร้อมเงื่อนไขอาคาร ไม่ใช่จำนวนใบอนุญาตที่ได้รับ · กฎ ${esc(RULE_VERSION)}</p>
+    </div>
+    <ul class="assess-list">${rows.map(r => `
+      <li class="assess-item ${r.status}">
+        <span class="result-chip ${r.status}">${RESULT_ICON[r.status]} ${STATUS[r.status]}</span>
+        <div><b>${esc(r.name)}</b> <code>${esc(r.id)}</code>
+          <p>${esc(r.reason)}</p>
+          <small>${esc(r.agency)} · ${r.sources.map(s => `<a href="${SOURCE_URL(s)}">[${s}]</a>`).join(' ')}</small></div>
+      </li>`).join('')}
+    </ul>`;
+}
+form.addEventListener('input', renderAssessment);
+form.addEventListener('change', renderAssessment);
+form.addEventListener('submit', e => { e.preventDefault(); renderAssessment(); out.focus(); });
+$('#assess-demo').addEventListener('click', () => { fillForm(DEMO_INPUT); renderAssessment(); resetArmed(false); });
+const clearBtn = $('#assess-clear');
+let armed = false;
+function resetArmed(on) {
+  armed = on;
+  clearBtn.textContent = on ? 'ยืนยันล้างข้อมูล' : 'ล้างข้อมูล';
+  $('#assess-clear-note').hidden = !on;
+}
+clearBtn.addEventListener('click', () => {
+  if (!armed) { resetArmed(true); return; }
+  fillForm({ roomCount: '', hasFood: 'unknown', foodAreaSqm: '', spaType: 'unknown', hasMeetingRoom: 'unknown', hasLegalEntertainment: 'unknown', sellsAlcohol: 'unknown', totalFloorAreaSqm: '', location: 'unknown', buildingUseStatus: 'unknown' });
+  resetArmed(false); renderAssessment(); form.elements.roomCount.focus();
+});
+fillForm(DEMO_INPUT);
+renderAssessment();
+
+/* ---------- 2. Dashboards ---------- */
+const dash = $('#dash');
+const live = $('#dash-live');
+let state = initialCase();
+let role = 'applicant';
+let selected = 'APP-S01';
+let filter = 'all';
+
+const chip = status => `<span class="status-chip ${TONE[status]}">${esc(STATUS_TH[status])}</span>`;
+
+function act(appId, action, payload) {
+  const result = perform(state, role, appId, action, payload);
+  if (!result.ok) { live.textContent = result.error; live.className = 'dash-live bad'; return; }
+  state = result.state;
+  live.textContent = result.message || `บันทึกแล้ว: ${state.audit[0].label} · ${STATUS_TH[state.audit[0].from]} → ${STATUS_TH[state.audit[0].to]}`;
+  live.className = 'dash-live';
+  renderDash();
+}
+
+function auditList() {
+  return `<section class="audit" aria-labelledby="audit-title"><h3 id="audit-title">บันทึก audit (จำลอง)</h3>
+    <ol>${state.audit.slice(0, 8).map(e => `<li><b>#${e.n}</b> ${esc(ROLE_TH[e.actor])} · ${esc(e.app)} · ${esc(e.label)} · ${esc(STATUS_TH[e.from] || e.from)} → ${esc(STATUS_TH[e.to] || e.to)}${e.reason ? ` · เหตุผล: ${esc(e.reason)}` : ''}</li>`).join('')}</ol>
+    <p class="assess-note">ลำดับเหตุการณ์เป็นเวลาจำลอง ระบบจริงเก็บผู้กระทำ เวลา และค่าก่อนหลังแบบแก้ไขย้อนหลังไม่ได้</p></section>`;
+}
+
+function applicantView() {
+  const s = summary(state);
+  const pre = state.prerequisite;
+  const cards = state.apps.map(a => {
+    const actions = availableActions(state, 'applicant', a.id).filter(x => x.name !== 'withdraw');
+    return `<article class="dash-card ${TONE[a.status]}">
+      <header><small>${esc(a.id)} · ${esc(a.agency)}</small><h4>${esc(a.name)}</h4>${chip(a.status)}</header>
+      <p><b>ขั้นต่อไป:</b> ${esc(a.next)}</p>
+      <p class="dash-docs"><b>เอกสาร:</b> ${a.docs.map(esc).join(' · ')}</p>
+      <div class="dash-actions">${actions.map(x => `<button type="button" data-app="${a.id}" data-act="${x.name}">${esc(x.label)}</button>`).join('')}
+      ${a.status === 'ISSUED' ? `<button type="button" data-sample="${a.id}">ดูเอกสารตัวอย่าง</button>` : ''}</div>
+    </article>`;
+  }).join('');
+  return `
+    <div class="dash-head"><div><h3>${esc(state.id)} · ${esc(state.title)}</h3><p><span class="demo-flag">ข้อมูลจำลอง</span> อัปเดตล่าสุด: เหตุการณ์ #${state.audit[0].n} (เวลาจำลอง)</p></div>
+      <dl class="dash-stats"><div><dt>คำขอที่สร้างจริง</dt><dd>${s.created}</dd></div><div><dt>ออกเอกสารแล้ว</dt><dd>${s.issued}</dd></div>
+      <div><dt>ต้องดำเนินการ</dt><dd>${s.actionNeeded}</dd></div><div><dt>รอข้อมูลก่อนประเมิน</dt><dd>${s.waitingInfo}</dd></div></dl></div>
+    <p class="dash-progress">สถานะที่เสร็จจริง ${s.done} จาก ${s.total} รายการ · ${s.ready ? 'พร้อมเปิดกิจการตามข้อมูลจำลอง' : 'ยังไม่พร้อมเปิดกิจการ'} <small>(นับจากสถานะที่เสร็จ ไม่ได้แปลว่าเวลาผ่านไปหรืออนุมัติครบ)</small></p>
+    <div class="dash-cards">${cards}
+      <article class="dash-card ${TONE[pre.status]}"><header><small>${esc(pre.id)} · ${esc(pre.agency)}</small><h4>เงื่อนไข${esc(pre.name)}</h4>${chip(pre.status)}</header>
+        <p><b>ขั้นต่อไป:</b> ${esc(pre.next)}</p><p class="dash-docs"><b>เอกสาร:</b> ${pre.docs.map(esc).join(' · ')}</p>
+        <p class="assess-note">เป็นเงื่อนไขก่อนหน้า ไม่นับเป็นคำขอที่สร้างแล้ว</p></article>
+    </div>${auditList()}`;
+}
+
+function officerView() {
+  const agencies = [...new Set(state.apps.map(a => a.agency))];
+  const rows = state.apps.filter(a => filter === 'all' || a.agency === filter);
+  if (!rows.some(a => a.id === selected)) selected = rows[0]?.id;
+  const app = state.apps.find(a => a.id === selected);
+  const actions = app ? availableActions(state, 'officer', app.id) : [];
+  const needsReason = actions.some(x => x.name === 'requestCorrection' || x.name === 'reject');
+  return `
+    <div class="officer-grid">
+      <section aria-labelledby="queue-title"><h3 id="queue-title">คิวงาน (ข้อมูลสมมติ)</h3>
+        <label class="dash-filter">หน่วยงาน <span class="select-wrap"><select id="queue-filter"><option value="all">ทั้งหมด</option>${agencies.map(a => `<option ${filter === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></span></label>
+        <ul class="queue">${rows.map(a => `<li><button type="button" data-select="${a.id}" aria-pressed="${a.id === selected}"><b>${esc(a.id)}</b> ${esc(a.name)}<br>${chip(a.status)}</button></li>`).join('')}</ul>
+        <div class="queue-pre"><b>${esc(state.prerequisite.id)}</b> เงื่อนไข${esc(state.prerequisite.name)} ${chip(state.prerequisite.status)}
+          ${state.prerequisite.status !== 'MET' ? '<button type="button" data-pre="1">บันทึกว่าเงื่อนไขอาคารผ่าน (จำลอง)</button>' : ''}</div>
+      </section>
+      <section aria-labelledby="review-title">${app ? `<h3 id="review-title">${esc(app.id)} · ${esc(app.name)}</h3>
+        <p>${chip(app.status)} · ${esc(app.agency)}</p>
+        <p><b>เอกสารในคำขอ:</b> ${app.docs.map(esc).join(' · ')}</p>
+        <p><b>ขั้นต่อไป:</b> ${esc(app.next)}</p>
+        ${needsReason ? `<label class="reason-field">รายการที่ต้องแก้ / เหตุผล <span class="req">(จำเป็นเมื่อขอแก้หรือไม่อนุญาต)</span><textarea id="officer-reason" rows="2" placeholder="เช่น แนบหลักฐานผู้ดำเนินการสปา"></textarea></label>` : ''}
+        <div class="dash-actions">${actions.length ? actions.map(x => `<button type="button" data-app="${app.id}" data-act="${x.name}" class="${x.name === 'reject' ? 'danger' : ''}">${esc(x.label)}</button>`).join('') : '<p class="assess-note">ไม่มีงานที่เจ้าหน้าที่ต้องทำในสถานะนี้</p>'}</div>
+        <p class="assess-note">ต้นแบบนี้ใช้การสลับบทบาทในหน้าเว็บเพื่อสาธิตเท่านั้น ระบบจริงตรวจสิทธิ์ตามบทบาทที่เซิร์ฟเวอร์ทุกครั้ง</p>` : '<p>ไม่มีคำขอในตัวกรองนี้</p>'}
+      </section>
+    </div>${auditList()}`;
+}
+
+function renderDash() {
+  dash.innerHTML = role === 'applicant' ? applicantView() : officerView();
+}
+
+dash.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.select) { selected = t.dataset.select; renderDash(); $(`[data-select="${selected}"]`, dash)?.focus(); return; }
+  if (t.dataset.pre) { act(null, 'prerequisiteMet'); return; }
+  if (t.dataset.sample) { openSample(state.apps.find(a => a.id === t.dataset.sample)); return; }
+  if (t.dataset.act) act(t.dataset.app, t.dataset.act, { reason: $('#officer-reason', dash)?.value });
+});
+dash.addEventListener('change', e => { if (e.target.id === 'queue-filter') { filter = e.target.value; renderDash(); } });
+for (const radio of document.querySelectorAll('input[name="demo-role"]')) {
+  radio.addEventListener('change', () => { role = radio.value; live.textContent = 'ตอนนี้ดูในบทบาท ' + ROLE_TH[role]; live.className = 'dash-live'; renderDash(); });
+}
+$('#dash-reset').addEventListener('click', () => { state = initialCase(); selected = 'APP-S01'; live.textContent = 'เริ่มข้อมูลจำลองใหม่แล้ว'; live.className = 'dash-live'; renderDash(); });
+renderDash();
+
+/* ---------- Sample document: watermark, no seal, no QR ---------- */
+const dialog = $('#sample-dialog');
+function openSample(app) {
+  $('#sample-body').innerHTML = `
+    <div class="sample-doc" role="img" aria-label="เอกสารตัวอย่าง ${esc(app.name)} มีลายน้ำ ไม่มีผลทางกฎหมาย">
+      <p class="sample-kicker">เอกสารตัวอย่างจากต้นแบบ</p>
+      <h4>${esc(app.name)}</h4>
+      <dl><dt>เลขอ้างอิงตัวอย่าง</dt><dd>LIC-SAMPLE-${esc(app.id.slice(-3))}</dd><dt>กิจการ</dt><dd>${esc(state.id)} · ข้อมูลสมมติ</dd>
+      <dt>หน่วยงาน</dt><dd>${esc(app.agency)} (ชื่อเพื่ออธิบายเท่านั้น)</dd><dt>วันหมดอายุ</dt><dd>ตามที่หน่วยงานผู้ออกกำหนด</dd></dl>
+      <p class="sample-foot">ไม่มีตราหน่วยงาน ลายเซ็น หรือ QR code · ใบอนุญาตจริงออกโดยหน่วยงานผู้มีอำนาจเท่านั้น</p>
+      <span class="sample-mark" aria-hidden="true">ตัวอย่าง — ไม่มีผลทางกฎหมาย</span>
+    </div>`;
+  dialog.showModal();
+}
+$('#sample-close').addEventListener('click', () => dialog.close());

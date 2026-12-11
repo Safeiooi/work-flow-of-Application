@@ -11,7 +11,6 @@ import {
   VolumeX,
   Settings,
   HelpCircle,
-  Route,
   ChevronDown
 } from 'lucide-react'
 import '@fontsource/prompt/thai-600.css'
@@ -35,6 +34,7 @@ const Modal = lazy(() =>
   import('./components/Modal').then((m) => ({ default: m.Modal }))
 )
 import { Reading } from './sections/Reading'
+import { Licenses, Sources } from './sections/Licenses'
 import { useSimulation } from './flow/useSimulation'
 import { useSound } from './lib/sound'
 import css from './page.module.css'
@@ -90,7 +90,7 @@ function Stats({ reduced }: { reduced: boolean }) {
     <dl className="stats">
       {[
         [steps.length, 'ขั้นตอน'],
-        [roles.length, 'ผู้เกี่ยวข้อง'],
+        [roles.length, 'ผู้ยื่นและหน่วยงาน'],
         [steps.filter((s) => s.type === 'decision').length, 'จุดตัดสินใจ'],
         [pathTime(), 'วินาทีจำลอง เส้นทางยาวสุด']
       ].map(([v, k]) => (
@@ -245,10 +245,14 @@ function App() {
     >
       <header className="bar">
         <a className="brand" href="#top">
-          <Route size={23} />
-          {app.name}
+          <img src="/assets/hotel/icons/license.svg" width="23" height="23" alt="" />
+          <span>
+            {app.name}
+            <small>{app.disclaimer}</small>
+          </span>
         </a>
         <nav>
+          <a href="#licenses">ใบอนุญาต</a>
           <a href="#diagram">แผนผัง</a>
           <a href="#walk">ทีละขั้น</a>
           {faq.length > 0 && <a href="#faq">คำถาม</a>}
@@ -281,21 +285,21 @@ function App() {
             </h1>
             <p>{app.intro}</p>
             <div className="actions">
-              <a className="primary" href="#diagram">
-                ดู flow ทั้งหมด <ChevronDown size={16} />
+              <a className="primary" href="#licenses">
+                ดูตารางใบอนุญาต <ChevronDown size={16} />
               </a>
               <button onClick={() => begin()}>
                 <Play size={16} />
-                จำลองตั้งแต่ขั้นแรก
+                จำลองเส้นทางคัดกรอง
               </button>
             </div>
           </div>
           <figure className="order-slip">
             <figcaption>
-              ใบติดตามออเดอร์ <b>{app.sample.order}</b>
+              แฟ้มโครงการ <b>{app.sample.order}</b>
             </figcaption>
             <Mini animate={!reduced} />
-            <img className="workflow-visual" width="416" height="122" loading="lazy" src="/assets/visuals/scenes/payment.webp" alt="ชำระเงิน → จุดรับคำขอ → ธนาคาร" />
+            <img className="workflow-visual" width="800" height="480" src="/assets/hotel/illustrations/one-stop.svg" alt="ระบบกลางเชื่อมผู้ยื่นและเอกสารกับช่องทางโรงแรม ท้องถิ่น และสปา" />
             <div className="slip-total">
               <span>{app.sample.item}</span>
               <strong>{app.sample.amount}</strong>
@@ -303,11 +307,12 @@ function App() {
           </figure>
         </section>
         <Stats reduced={reduced} />
+        <Licenses />
         <section id="diagram">
           <div className="section-head">
             <div>
-              <h2>เส้นทางของออเดอร์</h2>
-              <p>ตัวอย่างการสั่งอาหารผ่านแอป · เลือกจุดเพื่อดูว่าใครรับอะไรและส่งอะไรต่อ</p>
+              <h2>เส้นทางคัดกรองและส่งต่อคำขอ</h2>
+              <p>แต่ละเลนคือหน่วยงาน · เลือกจุดเพื่อดูว่าใครรับข้อมูลอะไรและส่งผลอะไรต่อ ในระบบจริงคำขอย่อยเดินคู่ขนาน แผนผังเรียงไว้ให้อ่านทีละเรื่อง</p>
             </div>
             <div className="actions">
               <button onClick={() => setList(!list)}>
@@ -399,7 +404,7 @@ function App() {
                   checked={auto}
                   onChange={(e) => setAuto(e.target.checked)}
                 />{' '}
-                สุ่มผลธนาคาร
+                สุ่มผลที่จุดตัดสินใจ
               </label>
             </div>
             <progress
@@ -428,7 +433,7 @@ function App() {
                 </ol>
               ) : (
                 <p>
-                  <Glyph type="start" /> กดจำลองเพื่อเริ่มติดตามออเดอร์
+                  <Glyph type="start" /> กดจำลองเพื่อเริ่มติดตามคำขอ
                 </p>
               )}
             </div>
@@ -436,16 +441,17 @@ function App() {
         </section>
         <Reading open={open} />
         <section>
-          <h2>บทเรียนที่เกี่ยวข้อง</h2>
+          <h2>อ่านต่อ</h2>
           <div className="actions">
-            <a href="/order.html#krapao">การ์ตูนกะเพรา 9 ฉาก</a>
-            <a href="/lesson.html">บทเรียน 28 จังหวะ</a>
-            <a href="/atlas.html">ห้องทดลองแอป</a>
+            <a href="/order.html#overview">ขั้นตอนการขออนุญาต As-Is / To-Be</a>
+            <a href="/lesson.html">ข้อกำหนดและสถานะ 28 เหตุการณ์</a>
+            <a href="/atlas.html">ทดลองประเมินใบอนุญาต</a>
           </div>
         </section>
+        <Sources />
       </main>
       <footer>
-        {app.name} · v{app.version} · <a href={app.repo}>GitHub / Safeiooi</a>
+        {app.name} · {app.disclaimer} · ข้อมูลอ้างอิง ณ 11 ธ.ค. 2569 · <a href={app.repo}>GitHub / Safeiooi</a>
       </footer>
       {modal && (
         <Suspense fallback={null}>
@@ -640,9 +646,9 @@ function App() {
                 <p>
                   {
                     [
-                      'แต่ละเลนคือผู้รับผิดชอบ แตะขั้นตอนเพื่ออ่านข้อมูลเข้าและออก',
+                      'แต่ละเลนคือผู้ยื่นหรือหน่วยงาน แตะขั้นตอนเพื่ออ่านข้อมูลเข้าและออก',
                       'กดจำลองเพื่อตามจุดสีไปตามเส้น กดหยุดหรือทีละขั้นเพื่ออ่านบันทึก',
-                      'ที่รูปข้าวหลามตัด เลือกผลอนุมัติหรือปฏิเสธ แล้วดูปลายทางของออเดอร์'
+                      'ที่รูปข้าวหลามตัด เลือกผลตรวจอาคารหรือขนาดห้องอาหาร แล้วดูว่าคำขอไปต่อทางใด'
                     ][tour]
                   }
                 </p>

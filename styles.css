@@ -54,7 +54,7 @@ button svg, .source-link svg, .data-case > svg { display: block; width: 20px; he
 .topic-number { grid-column: 1; grid-row: 1; }
 .topic-name { grid-row: 2; grid-column: 1 / -1; font-size: clamp(14px,1.1vw,17px); line-height: 1.45; }
 .topic-count { grid-column: 2; grid-row: 1; font-family: var(--type); font-size: 11px; }
-.topic-count::after { content: " จังหวะ"; }
+.topic-count::after { content: " เหตุการณ์"; }
 .topic-button:hover { background: var(--ds-tint); }
 .topic-button[aria-current="step"] { border-left-color: var(--red); background: var(--pale); }
 .topic-button[aria-current="step"] .topic-name { font-weight: 700; }
@@ -350,3 +350,19 @@ select:hover { border-color: var(--strong-line); }
 #chapter .teaching-figure { grid-template-columns:1fr; gap:4px; }
 #chapter .teaching-figure svg { max-width:420px; }
 @media(max-width:680px){ .teaching-figure {grid-template-columns:1fr; gap:4px; padding:9px 12px;} }
+
+/* Hotel licensing case: status mapping table on the requirements page */
+.status-table{margin-top:10px;border:1px solid var(--ds-line);border-radius:10px;overflow:hidden}
+.status-row{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(140px,.9fr) 2fr;gap:0 12px;padding:8px 12px;border-top:1px solid var(--ds-line);font-size:14px;line-height:1.5;align-items:center}
+.status-row:first-child{border-top:0}
+.status-row.head{background:var(--ds-tint);font-weight:700;font-size:13px}
+.status-row code{font-size:12px;overflow-wrap:anywhere}
+.status-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:13px;border:1px solid currentColor}
+.status-chip::before{font-weight:700}
+.status-chip.good{color:var(--ds-good);background:var(--ds-good-soft)}.status-chip.good::before{content:'✓'}
+.status-chip.bad{color:var(--ds-bad);background:var(--ds-bad-soft,var(--ds-surface))}.status-chip.bad::before{content:'✕'}
+.status-chip.warn{color:var(--ds-warn);background:var(--ds-warn-soft)}.status-chip.warn::before{content:'!'}
+.status-chip.info{color:var(--ds-info);background:var(--ds-info-soft)}.status-chip.info::before{content:'i'}
+.status-chip.neutral{color:var(--ds-muted);background:var(--ds-surface-2)}.status-chip.neutral::before{content:'•'}
+@media(max-width:640px){.status-row{grid-template-columns:1fr;gap:3px}.status-row.head{display:none}}
+#booking-value,#food-value{white-space:pre-line}

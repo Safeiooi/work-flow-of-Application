@@ -5,7 +5,7 @@ import { journey } from './overview-journey.js';
 import { mountOverviewMap } from './overview-map.js';
 
 const byId = id => document.getElementById(id);
-const beatLinks = [1, 5, 10, 17, 21, 23, 24, 25];
+const beatLinks = [2, 8, 11, 18, 19, 20, 24, 28];
 const duration = 4800;
 const playButton = byId('overview-play');
 const levelControl = byId('workflow-level');
@@ -37,7 +37,7 @@ function showLeg() {
   byId('stage-output').textContent = copy.output;
   const link = byId('stage-link');
   link.href = './lesson.html#step-' + beatLinks[current];
-  link.setAttribute('aria-label','ดูบทเรียนละเอียด ' + leg.title + ' จังหวะที่ ' + beatLinks[current]);
+  link.setAttribute('aria-label','ดูเหตุการณ์ละเอียด ' + leg.title + ' เหตุการณ์ที่ ' + beatLinks[current]);
   byId('overview-prev').disabled = current === 0;
   byId('overview-next').disabled = current === journey.length-1;
   map.update(current,progress);
@@ -123,7 +123,7 @@ function syncPreferences() {
   const step = readLastStep();
   const link = document.querySelector('.masthead .source-link');
   link.href = './lesson.html#step-' + step;
-  link.firstChild.textContent = step > 1 ? 'เรียนต่อจังหวะที่ ' + step + ' ' : 'บทเรียน 28 จังหวะ ';
+  link.firstChild.textContent = step > 1 ? 'อ่านต่อเหตุการณ์ที่ ' + step + ' ' : 'ข้อกำหนดและสถานะ 28 เหตุการณ์ ';
   showLeg();
 }
 window.addEventListener('hashchange', () => {

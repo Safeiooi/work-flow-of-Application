@@ -1,102 +1,74 @@
-// /mockup.html: switch between the Figma board, the clickable prototype and a still image.
-// The Figma page follows the site theme (Light page 0:1 / Dark page 9:157).
-;(() => {
-  const FILE = '05gU3iR0LIUjhtTnRwTpfU'
-  const NAME = 'A1042-Mock-up-UI-Screen'
-  const HOST = 'work-flow-of-application'
-  const NODES = {
-    light: { page: '0-1', start: '3-3' },
-    dark: { page: '9-157', start: '9-181' }
-  }
-  const panel = document.getElementById('panel-board')
-  const frame = document.getElementById('figma-embed')
-  const still = panel.querySelector('.mk-still')
-  const open = document.getElementById('open-figma')
-  const hint = document.getElementById('board-hint')
-  const tabs = [...document.querySelectorAll('.mk-tabs [role=tab]')]
-  let view = 'design'
+// /mockup.html: screen map, click-through prototype and the screen-by-screen list.
+// Screens come from mockup-screens.js, shared with the print deck.
+import { screens, byId, frameHTML } from './mockup-screens.js';
 
-  const theme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const badge = s => `<span class="mk-badge${s.group === 'officer' ? ' mk-badge-err' : ''}">${s.id}</span>`;
 
-  function urls(v) {
-    const n = NODES[theme()]
-    const start = n.start.replace('-', '%3A')
-    if (v === 'proto')
-      return {
-        embed: `https://embed.figma.com/proto/${FILE}/${NAME}?node-id=${n.start}&starting-point-node-id=${start}&embed-host=${HOST}&scaling=scale-down&content-scaling=fixed&hotspot-hints=true&footer=false`,
-        open: `https://www.figma.com/proto/${FILE}/${NAME}?node-id=${n.start}&starting-point-node-id=${start}`
-      }
-    return {
-      embed: `https://embed.figma.com/design/${FILE}/${NAME}?node-id=${n.page}&embed-host=${HOST}&theme=${theme()}&footer=false&page-selector=false`,
-      open: `https://www.figma.com/design/${FILE}/${NAME}?node-id=${n.page}`
-    }
-  }
+// Screen list
+for (const s of screens) {
+  const li = document.createElement('li');
+  li.className = 'mk-screen' + (s.wide ? ' wide' : '');
+  li.id = 'screen-' + s.id;
+  li.innerHTML = frameHTML(s) + `<div>
+    <h4>${badge(s)}${esc(s.title)}</h4>
+    <p>${esc(s.desc)}</p>
+    <dl class="mk-io">${s.io.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>ข้อกำหนด</dt><dd>${esc(s.ref)}</dd></div></dl>
+    <p class="mk-steps"><a href="./lesson.html#step-${s.step}"><span class="mk-num">${s.step}</span>เหตุการณ์ที่ ${s.step}</a></p>
+  </div>`;
+  document.getElementById(s.group === 'officer' ? 'list-officer' : 'list-applicant').append(li);
+}
 
-  const hints = {
-    design: 'ลากเพื่อเลื่อนดู ใช้ปุ่ม + และ − ของ Figma ซูม แผ่นงานเปลี่ยนเป็นภาพมืดเมื่อเปิดโหมดมืดของเว็บ ถ้ากรอบว่าง ให้ดูแท็บ “ภาพนิ่ง” หรือเปิดใน Figma',
-    proto: 'แตะปุ่มในหน้าจอเหมือนใช้แอปจริง เริ่มที่หน้าเมนู ในหน้ารอผลธนาคารมีปุ่มจำลองให้เลือกว่าอนุมัติหรือปฏิเสธ กด R เพื่อเริ่มใหม่',
-    image: 'ภาพนิ่งไม่ต้องโหลด Figma เหมาะกับเน็ตช้าหรือพิมพ์ แตะภาพเพื่อเปิดขนาดเต็มแล้วซูมดูรายละเอียด'
-  }
+// Map
+const lane = (group, label) => `<div class="mk-lane"><h3>${label}</h3><ol>${screens.filter(s => s.group === group)
+  .map(s => `<li><a href="#screen-${s.id}"><b>${s.id}</b>${esc(s.title)}</a></li>`).join('')}</ol></div>`;
+const map = document.getElementById('board-map');
+map.innerHTML = lane('applicant', 'ผู้ประกอบการ') + lane('officer', 'เจ้าหน้าที่')
+  + '<p class="mk-cross"><b>ทางเชื่อมสองฝั่ง</b> O02 ขอข้อมูลเพิ่ม → A08 · A08 ส่งกลับ → O02 ตรวจซ้ำ · O03 ผลพิจารณา → A10</p>';
 
-  function render() {
-    panel.dataset.view = view
-    panel.setAttribute('aria-labelledby', 'tab-' + view)
-    hint.textContent = hints[view]
-    if (view === 'image') {
-      frame.hidden = true
-      still.hidden = false
-      open.href = urls('design').open
-      return
-    }
-    still.hidden = true
-    frame.hidden = false
-    const u = urls(view)
-    frame.title = view === 'proto' ? 'Prototype ใน Figma: ลองกดตามหน้าจอ A1042' : 'แผ่นงาน Mock up UI Screen ใน Figma'
-    if (frame.getAttribute('src') !== u.embed) frame.setAttribute('src', u.embed)
-    open.href = u.open
-  }
+// Click-through prototype
+const proto = document.getElementById('board-proto');
+const trail = [];
+let current = 'A01';
+function showScreen(id, push, focus) {
+  if (push && current !== id) trail.push(current);
+  current = id;
+  const s = byId[id];
+  proto.innerHTML = `<div class="mk-proto-screen">${frameHTML(s)}</div>
+    <div class="mk-proto-side">
+      <p class="mk-proto-id" aria-live="polite">${badge(s)}${esc(s.title)}</p>
+      <p>${esc(s.desc)}</p>
+      <h3>กดเพื่อไปต่อ</h3>
+      <div class="mk-proto-next">${s.next.map(([label, to]) => `<button type="button" data-go="${to}">${esc(label)} <small>→ ${to}</small></button>`).join('')}</div>
+      <div class="mk-proto-nav"><button type="button" data-act="back"${trail.length ? '' : ' disabled'}>ย้อนกลับ</button><button type="button" data-act="reset">เริ่มใหม่ที่ A01</button><button type="button" data-act="officer">มุมมองเจ้าหน้าที่ (สาธิต)</button></div>
+    </div>`;
+  if (focus) proto.querySelector('.mk-proto-next button')?.focus();
+}
+proto.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.go) showScreen(b.dataset.go, true, true);
+  else if (b.dataset.act === 'back' && trail.length) showScreen(trail.pop(), false, true);
+  else if (b.dataset.act === 'reset') { trail.length = 0; showScreen('A01', false, true); }
+  else if (b.dataset.act === 'officer') showScreen('O01', true, true);
+});
+showScreen('A01', false, false);
 
-  function select(tab, focus) {
-    tabs.forEach((t) => {
-      const on = t === tab
-      t.setAttribute('aria-selected', on)
-      t.tabIndex = on ? 0 : -1
-    })
-    if (focus) tab.focus()
-    view = tab.dataset.view
-    render()
-  }
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab))
-    tab.addEventListener('keydown', (e) => {
-      const k = e.key
-      let j = null
-      if (k === 'ArrowRight') j = (i + 1) % tabs.length
-      if (k === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length
-      if (k === 'Home') j = 0
-      if (k === 'End') j = tabs.length - 1
-      if (j !== null) {
-        e.preventDefault()
-        select(tabs[j], true)
-      }
-    })
-  })
-
-  // Still image: open the full-size file in a new tab so it can be zoomed.
-  still.querySelectorAll('img').forEach((img) => {
-    const a = document.createElement('a')
-    a.href = img.getAttribute('src')
-    a.target = '_blank'
-    a.rel = 'noopener'
-    img.replaceWith(a)
-    a.append(img)
-    a.className = img.className
-    img.removeAttribute('class')
-  })
-
-  // Re-point the embed when the site theme changes (toggle in the top menu).
-  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-
-  render()
-})()
+// Tabs
+const panel = document.getElementById('panel-board');
+const tabs = [...document.querySelectorAll('.mk-tabs [role=tab]')];
+function select(tab, focus) {
+  tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+  panel.dataset.view = tab.dataset.view;
+  panel.setAttribute('aria-labelledby', tab.id);
+  map.hidden = tab.dataset.view !== 'map';
+  proto.hidden = tab.dataset.view !== 'proto';
+  if (focus) tab.focus();
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => select(tab));
+  tab.addEventListener('keydown', e => {
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
+  });
+});

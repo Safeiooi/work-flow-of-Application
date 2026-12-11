@@ -131,3 +131,30 @@
 .comic-inspector h3{margin:4px 0}.comic-inspector p,.comic-inspector dd{line-height:1.65}
 .comic-inspector dl{background:var(--ds-surface-2);border-radius:10px;padding:12px}.comic-inspector dt{font-weight:700;color:var(--ds-good)}.comic-inspector dd{margin:2px 0 8px}
 #comic-status{font-weight:650;color:var(--ds-accent)}@media(max-width:760px){.comic-layout{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* Hotel licensing case: illustrations, As-Is/To-Be and pain-point table */
+.hotel-visual{display:block;width:100%;max-width:560px;height:auto;margin:4px 0 14px;border:1px solid var(--ds-line);border-radius:14px;background:#fff}
+#krapao .hotel-visual{max-width:420px}
+.process-compare{margin:30px 0 8px}
+.process-compare>p{max-width:85ch;line-height:1.65}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 8px}
+.compare-col{padding:14px 16px;border:1px solid var(--ds-line);border-radius:12px;background:var(--ds-surface)}
+.compare-col.to-be{border-color:var(--ds-marker);background:var(--ds-teal-soft,var(--ds-surface))}
+.compare-col h3{font-size:16px;margin:0 0 8px}
+.chain{margin:0;padding-left:22px;line-height:1.55}
+.chain li{margin:4px 0}
+.chain li.loop span{display:inline-block;margin-left:6px;padding:0 8px;border:1px dashed var(--ds-line-strong);border-radius:999px;font-size:12px;color:var(--ds-muted)}
+.compare-note{font-size:13px;color:var(--ds-muted);max-width:85ch}
+.pain-title{margin:22px 0 8px;font-size:18px}
+.pain-table{border:1px solid var(--ds-line);border-radius:12px;overflow:hidden;background:var(--ds-surface)}
+.pain-row{display:grid;grid-template-columns:1.1fr 1fr 1.4fr 1fr;gap:0 14px;padding:10px 14px;border-top:1px solid var(--ds-line);font-size:14px;line-height:1.5}
+.pain-row:first-child{border-top:0}
+.pain-row.head{background:var(--ds-tint);font-weight:700;font-size:13px}
+@media(max-width:760px){
+  .compare-grid{grid-template-columns:1fr}
+  .pain-row.head{display:none}
+  .pain-row{grid-template-columns:1fr;gap:3px}
+  .pain-row span:nth-child(2)::before{content:'สาเหตุ: ';font-weight:600}
+  .pain-row span:nth-child(3)::before{content:'ระบบช่วย: ';font-weight:600}
+  .pain-row span:nth-child(4)::before{content:'ตัวชี้วัด: ';font-weight:600}
+}

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Hotel Business Licensing · Candidate Exercise</title>
+<!-- Print source for /assets/mockup/hotel-licensing-presentation.pdf (16:9, 14 slides).
+     Serve the repo root over HTTP so /assets paths and fonts resolve, then print with headless Chrome.
+     Screen frames come from /assets/mockup-screens.js, the same data as /mockup.html. See docs/print/README.md. -->
+<link rel="stylesheet" href="/assets/design-system.css">
+<link rel="stylesheet" href="/assets/ui-frame.css">
+<style>
+@page{size:13.333in 7.5in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{font:15px/1.55 var(--ds-font-body);color:var(--ds-ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:var(--ds-font-head);font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--ds-accent);text-decoration:none}
+code{font:12px/1.4 var(--ds-font-mono);background:var(--ds-surface-2);border-radius:4px;padding:0 4px}
+.slide{width:1280px;height:720px;padding:40px 56px 0;position:relative;overflow:hidden;break-after:page;display:flex;flex-direction:column}
+.slide:last-child{break-after:auto}
+.kicker{font:600 13px/1 var(--ds-font-head);color:var(--ds-accent);text-transform:none;margin-bottom:8px}
+.title{font-size:34px;line-height:1.2}
+.sub{color:var(--ds-muted);font-size:16px;margin-top:6px;max-width:980px}
+.body{flex:1;min-height:0;margin-top:22px;align-content:start;align-items:start}
+.foot{display:flex;justify-content:space-between;align-items:center;height:44px;border-top:1px solid var(--ds-line);margin:0 -56px;padding:0 56px;font-size:12px;color:var(--ds-muted)}
+.foot b{font-family:var(--ds-font-head);font-weight:600;color:var(--ds-ink)}
+.cols{display:grid;gap:22px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--ds-line);border-radius:12px;padding:16px 18px;background:#fff}
+.card h3{font-size:17px;margin-bottom:6px}
+.card ul{margin:0;padding-left:18px}.card li{margin:2px 0}
+.tint{background:var(--ds-tint)}
+.note{font-size:13px;color:var(--ds-muted)}
+.src{font:600 11px/1 var(--ds-font-head);color:var(--ds-accent);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45}
+th{text-align:left;font:600 12.5px/1.3 var(--ds-font-head);color:var(--ds-muted);padding:7px 10px;border-bottom:2px solid var(--ds-line-strong);background:var(--ds-surface-2)}
+td{padding:7px 10px;border-bottom:1px solid var(--ds-line);vertical-align:top}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid currentColor;white-space:nowrap}
+.tag.req{color:var(--ds-info);background:var(--ds-info-soft)}.tag.ver{color:var(--ds-warn);background:var(--ds-warn-soft)}.tag.con{color:var(--ds-teal);background:var(--ds-teal-soft)}
+/* cover */
+.cover{display:grid;grid-template-columns:1fr 520px;gap:40px;align-items:center;flex:1}
+.cover h1{font-size:52px;line-height:1.08}
+.cover h1 span{display:block;font-size:24px;color:var(--ds-muted);margin-top:10px}
+.cover .lead{font-size:18px;margin:22px 0;max-width:560px}
+.roles{display:grid;gap:8px;margin-top:8px}
+.roles div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:8px 12px;border:1px solid var(--ds-line);border-radius:10px}
+.roles b{font-family:var(--ds-font-head);font-weight:600}
+.disclaimer{margin-top:16px;padding:8px 12px;border:1.5px dashed var(--ds-warn);border-radius:8px;background:var(--ds-warn-soft);color:var(--ds-warn);font-weight:600;font-size:14px}
+.art{width:100%;height:auto}
+/* flows */
+.chain{display:flex;flex-wrap:wrap;gap:8px 4px;list-style:none;margin:0;padding:0;counter-reset:s}
+.chain li{counter-increment:s;padding:6px 10px;border:1px solid var(--ds-line-strong);border-radius:8px;background:#fff;font-size:13.5px}
+.chain li::before{content:counter(s) ". ";font-weight:700;color:var(--ds-accent)}
+.chain li+li{margin-left:14px;position:relative}
+.chain li+li::after{content:"→";position:absolute;left:-15px;top:6px;color:var(--ds-muted)}
+.chain.asis li::before{color:var(--ds-muted)}
+.chain li.loop{border-style:dashed;border-color:var(--ds-bad);color:var(--ds-bad)}
+.lane{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ds-line)}
+.lane>b{font-family:var(--ds-font-head);font-weight:600;font-size:14px}
+.pill{display:inline-block;margin:2px 4px 2px 0;padding:3px 9px;border-radius:7px;border:1px solid var(--ds-line-strong);font-size:13px;background:#fff}
+.pill.par{border-color:var(--ds-teal);background:var(--ds-teal-soft)}
+.pill.err{border-style:dashed;border-color:var(--ds-bad);color:var(--ds-bad)}
+.pill.blk{border-color:var(--ds-warn);background:var(--ds-warn-soft)}
+/* frames */
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:start}
+.frames .ui-frame{min-height:0;font-size:12px;box-shadow:none}
+.frames figcaption{margin-top:8px;font-size:12.5px;color:var(--ds-muted)}
+.frames figure{margin:0}
+.ofr{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}
+.ofr .ui-frame{min-height:0;box-shadow:none;zoom:.76}
+.ofr figure{margin:0}.ofr figcaption{margin-top:4px;font-size:12.5px;color:var(--ds-muted)}
+/* architecture */
+.arch{display:grid;grid-template-columns:200px 30px 200px 30px 1fr 30px 220px;align-items:center}
+.arch .col{display:grid;gap:8px}
+.box{padding:9px 12px;border:1.5px solid var(--ds-line-strong);border-radius:10px;background:#fff;font-size:13.5px;line-height:1.35}
+.box.k{border-color:var(--ds-accent);background:var(--ds-tint)}
+.box.d{border-style:dashed}
+.arr{text-align:center;font-size:22px;color:var(--ds-muted)}
+.risk td:first-child{font-weight:650;width:210px}
+.srcs{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:12.5px}
+.srcs b{display:inline-block;width:28px;color:var(--ds-accent)}
+</style>
+<script type="module">
+import { byId, frameHTML } from '/assets/mockup-screens.js';
+for (const el of document.querySelectorAll('[data-screen]')) {
+  const s = byId[el.dataset.screen];
+  el.innerHTML = frameHTML(s) + `<figcaption><b>${s.id}</b> ${s.title}</figcaption>`;
+}
+let n = 0;
+const slides = document.querySelectorAll('.slide');
+for (const slide of slides) {
+  n += 1;
+  slide.querySelector('.foot .pg').textContent = `${n} / ${slides.length}`;
+}
+</script>
+</head>
+<body>
+
+<section class="slide">
+  <div class="cover">
+    <div>
+      <p class="kicker">Candidate Exercise · Hotel Business Licensing</p>
+      <h1>ระบบขอใบอนุญาตประกอบธุรกิจโรงแรม<span>โรงแรม 60 ห้อง มีห้องอาหารและสปา ต้องขออะไร ติดต่อใคร และระบบควรช่วยอย่างไร</span></h1>
+      <div class="roles">
+        <div><b>ผู้ประกอบการ</b><span>End user ผู้ยื่นคำขอและติดตามผล</span></div>
+        <div><b>Candidate</b><span>Consultant / Developer ผู้ออกแบบและพัฒนาระบบ</span></div>
+        <div><b>กรมการปกครอง</b><span>Client เจ้าของบริการ</span></div>
+      </div>
+      <p class="disclaimer">กรณีศึกษาเพื่อการนำเสนอ — ไม่ใช่ระบบราชการจริง · ข้อมูลอ้างอิง ณ 11 ธ.ค. 2569</p>
+    </div>
+    <img class="art" src="/assets/hotel/illustrations/hotel-campus.svg" alt="ภาพประกอบโรงแรมที่มีห้องพัก ห้องอาหาร และสปา">
+  </div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>work-flow-of-application.vercel.app</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">โจทย์และสมมติฐาน</p>
+  <h2 class="title">Context &amp; Assumptions</h2>
+  <p class="sub">แยกสิ่งที่โจทย์บอกออกจากสิ่งที่ยังไม่ทราบ ข้อที่ไม่ทราบต้องถามเพิ่ม ไม่ถูกเดาเป็น “ไม่มี”</p>
+  <div class="body cols c3">
+    <div class="card"><h3>ข้อเท็จจริงจากโจทย์</h3><ul><li>โรงแรม 60 ห้อง</li><li>มีห้องอาหาร</li><li>มีบริการสปา</li><li>ผู้ประกอบการต้องติดต่อหลายหน่วยงาน</li></ul></div>
+    <div class="card"><h3>สิ่งที่ยังไม่ทราบ</h3><ul><li>พื้นที่ห้องอาหาร (ตัดสินแจ้งหรือขออนุญาต)</li><li>พื้นที่ใช้สอยรวมและที่ตั้ง (EIA)</li><li>สถานะการใช้อาคาร</li><li>ห้องประชุม สถานบริการ และการขายสุรา</li></ul></div>
+    <div class="card tint"><h3>Base case ของต้นแบบ</h3><ul><li>สปาเพื่อสุขภาพ ไม่มีห้องประชุม ไม่มีสถานบริการ ไม่ขายสุรา</li><li>ห้องอาหาร 150 ตร.ม. ในตัวอย่าง</li><li>พื้นที่รวมและที่ตั้ง = ยังไม่ทราบ</li><li>โรงแรมประเภท 2 (เบื้องต้น) <span class="src">S1</span></li></ul></div>
+  </div>
+  <div class="card" style="margin-bottom:18px"><h3>คำถาม 4 ข้อ</h3><p>1 ต้องขอใบอนุญาตอะไร จากหน่วยงานใด · 2 ผู้ประกอบการเจอปัญหาอะไร · 3 ในฐานะ Developer ระบบควรทำงานอย่างไร · 4 ความเสี่ยงของโครงการและแผนรับมือ</p></div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>แหล่งอ้างอิง S1</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">คำถามข้อ 1</p>
+  <h2 class="title">License &amp; Agency Map</h2>
+  <p class="sub">ใบอนุญาตหลักที่ต้องขอ หลักฐานที่ต้องตรวจ และใบอนุญาตตามเงื่อนไข สถานะสุดท้ายต้องยืนยันกับหน่วยงาน</p>
+  <div class="body"><table>
+    <tr><th>กลุ่ม</th><th>ใบอนุญาตหรือหลักฐาน</th><th>หน่วยงาน</th><th>เงื่อนไข</th><th>อ้างอิง</th></tr>
+    <tr><td><span class="tag req">ต้องขอ</span></td><td>ใบอนุญาตประกอบธุรกิจโรงแรม</td><td>นายทะเบียนโรงแรม · กรมการปกครอง</td><td>ประเภท 2 เบื้องต้น</td><td class="src">S1</td></tr>
+    <tr><td><span class="tag req">ต้องขอ</span></td><td>แจ้งหรือขออนุญาตจัดตั้งสถานที่จำหน่ายอาหาร</td><td>เจ้าพนักงานท้องถิ่น</td><td>ไม่เกิน 200 ตร.ม. แจ้ง · เกินขออนุญาต</td><td class="src">S2</td></tr>
+    <tr><td><span class="tag req">ต้องขอ</span></td><td>ใบอนุญาตสถานประกอบการเพื่อสุขภาพ (สปา)</td><td>สบส. · สสจ.</td><td>สปาเพื่อสุขภาพ</td><td class="src">S3</td></tr>
+    <tr><td><span class="tag req">ต้องขอ</span></td><td>ใบอนุญาตผู้ดำเนินการสปา · หลักฐานผู้ให้บริการ</td><td>สบส.</td><td>ตรวจคุณสมบัติบุคลากร</td><td class="src">S3</td></tr>
+    <tr><td><span class="tag ver">ต้องตรวจ</span></td><td>อนุญาตหรือหลักฐานการใช้อาคาร</td><td>ท้องถิ่น · ฝ่ายโยธา</td><td>ตามสถานะอาคารและระบบความปลอดภัย</td><td class="src">S4</td></tr>
+    <tr><td><span class="tag ver">ต้องตรวจ</span></td><td>การประเมินผลกระทบสิ่งแวดล้อม (ไม่ใช่ใบอนุญาต)</td><td>สผ.</td><td>80 ห้องขึ้นไป หรือ 4,000 ตร.ม. ขึ้นไป และประกาศเฉพาะพื้นที่</td><td class="src">S5</td></tr>
+    <tr><td><span class="tag con">ตามเงื่อนไข</span></td><td>ใบอนุญาตขายสุรา</td><td>กรมสรรพสามิต</td><td>เมื่อจำหน่ายสุรา</td><td class="src">S6</td></tr>
+    <tr><td><span class="tag con">ตามเงื่อนไข</span></td><td>ใบอนุญาตตั้งสถานบริการ</td><td>นายทะเบียนตามกฎหมายสถานบริการ</td><td>เฉพาะกิจการที่เข้าข่าย สปาเพื่อสุขภาพไม่นับโดยอัตโนมัติ</td><td class="note">—</td></tr>
+  </table></div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>แหล่งอ้างอิง S1–S6</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">กฎคัดกรอง</p>
+  <h2 class="title">Business Rules</h2>
+  <p class="sub">กฎเก็บเป็นข้อมูลที่มีรุ่น วันมีผล และแหล่งอ้างอิง ผลลัพธ์มี 5 ค่า: ต้องขอ · ตามเงื่อนไข · ต้องระบุเพิ่ม · ไม่เข้าข่าย · ส่งเจ้าหน้าที่ตรวจ</p>
+  <div class="body cols c2">
+    <div class="card"><h3>ประเภทโรงแรม <span class="src">S1</span></h3><table>
+      <tr><td><b>ประเภท 1</b></td><td>ห้องพักอย่างเดียว ไม่เกิน 50 ห้อง</td></tr>
+      <tr><td><b>ประเภท 2</b></td><td>ห้องพักเกิน 50 ห้อง หรือห้องพักกับห้องอาหาร</td></tr>
+      <tr><td><b>ประเภท 3</b></td><td>+ อาหาร + สถานบริการ หรือห้องประชุม (อย่างใดอย่างหนึ่ง)</td></tr>
+      <tr><td><b>ประเภท 4</b></td><td>+ อาหาร + สถานบริการ และห้องประชุม</td></tr></table></div>
+    <div class="cols" style="gap:14px">
+      <div class="card"><h3>ห้องอาหาร <span class="src">S2</span></h3><p>พื้นที่ ≤ 200 ตร.ม. → แจ้งจัดตั้ง · &gt; 200 ตร.ม. → ขอใบอนุญาต · เว้นว่าง → ต้องระบุเพิ่ม (ทดสอบ 200 และ 200.01)</p></div>
+      <div class="card"><h3>สิ่งแวดล้อม <span class="src">S5</span></h3><p>ห้อง ≥ 80 หรือพื้นที่ ≥ 4,000 ตร.ม. → ต้องทำ · พื้นที่ไม่ทราบ → ต้องระบุเพิ่ม · พื้นที่ประกาศเฉพาะ → ส่งเจ้าหน้าที่ตรวจ (ทดสอบ 79 และ 80 ห้อง)</p></div>
+      <div class="card tint"><h3>หลักสำคัญ</h3><p>“ยังไม่ทราบ” ไม่เท่ากับ “ไม่ใช่” · ใช้ Number() ไม่ใช้ parseInt · คำขอที่ยื่นแล้วอ้างอิงกฎรุ่นที่ใช้ตอนประเมิน</p></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>แหล่งอ้างอิง S1 · S2 · S5</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">คำถามข้อ 2</p>
+  <h2 class="title">As-Is &amp; Pain Points</h2>
+  <p class="sub">As-Is เป็นสมมติฐานเพื่อการวิเคราะห์ ไม่ได้อ้างว่าไม่มีระบบออนไลน์ บางบริการมีช่องทางออนไลน์อยู่แล้ว <span class="src">S8</span></p>
+  <div class="body">
+    <ol class="chain asis"><li>ศึกษากฎหมายแต่ละหน่วยงาน</li><li>ตรวจที่ตั้งและอาคาร</li><li>เตรียมเอกสารแยกตามใบอนุญาต</li><li>ยื่นทีละหน่วยงาน</li><li class="loop">แก้เอกสาร วนหลายรอบ</li><li>นัดตรวจหลายแห่ง</li><li>ติดตามเองทีละช่องทาง</li><li>ชำระค่าธรรมเนียม</li><li>รับผล</li><li>จำวันต่ออายุเอง</li></ol>
+    <table style="margin-top:18px"><tr><th>ปัญหาที่พบ</th><th>สาเหตุและผลกระทบ</th><th>ตัวชี้วัดที่ควรเก็บ</th></tr>
+      <tr><td>ไม่รู้ว่าต้องขอใบอนุญาตอะไร</td><td>ข้อมูลอยู่หลายแห่ง เงื่อนไขต่างกัน</td><td>อัตราเลือกคำขอผิด</td></tr>
+      <tr><td>กรอกและส่งเอกสารซ้ำ · เอกสารไม่ครบ</td><td>หลายหน่วยงาน หลายรูปแบบ ไม่มี checklist ตามเงื่อนไข</td><td>อัตราคำขอครบตั้งแต่ครั้งแรก</td></tr>
+      <tr><td>ขั้นตอนพึ่งพากัน</td><td>ผลตรวจอาคารส่งผลต่อคำขออื่น</td><td>เวลารอของแต่ละขั้น</td></tr>
+      <tr><td>ติดตามยาก · นัดตรวจหลายแห่ง</td><td>ต้องติดต่อหลายช่องทางและประสานหลายคน</td><td>จำนวนครั้งที่โทรถามสถานะ</td></tr>
+      <tr><td>เสี่ยงข้อมูลรั่ว · ลืมต่ออายุ</td><td>เอกสารบุคคลอยู่หลายที่ วันหมดอายุไม่ตรงกัน</td><td>เหตุเข้าถึงผิดสิทธิ์ · อัตราต่ออายุทัน</td></tr></table>
+  </div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>แหล่งอ้างอิง S8</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">ข้อเสนอ</p>
+  <h2 class="title">Proposed One-Stop Service</h2>
+  <p class="sub">คำขอเดียวในสายตาผู้ยื่น แต่ละหน่วยงานยังพิจารณาตามอำนาจของตน ระบบต่อยอด Biz Portal และ GDX เมื่อได้รับอนุญาต</p>
+  <div class="body" style="display:grid;grid-template-columns:1fr 470px;gap:32px;align-items:center">
+    <table><tr><th>ปัญหา</th><th>ความสามารถที่เสนอ</th></tr>
+      <tr><td>ไม่รู้ว่าต้องขออะไร</td><td>กฎคัดกรองพร้อมเหตุผล แหล่งอ้างอิง และเลขรุ่นกฎ</td></tr>
+      <tr><td>กรอกซ้ำ</td><td>แฟ้มกิจการและคลังเอกสาร ใช้ซ้ำตามสิทธิ์</td></tr>
+      <tr><td>เอกสารไม่ครบ</td><td>checklist ตามเงื่อนไข ตรวจทันทีในฟอร์ม</td></tr>
+      <tr><td>ขั้นตอนพึ่งพากัน</td><td>กราฟเงื่อนไขก่อนหลัง เดินคู่ขนานเฉพาะที่ทำได้</td></tr>
+      <tr><td>ติดตามยาก</td><td>หน้าติดตามรวม สิ่งที่ต้องทำ และประวัติ</td></tr>
+      <tr><td>นัดตรวจหลายแห่ง</td><td>ระบบนัดหมายและแจ้งเตือน</td></tr>
+      <tr><td>ข้อมูลรั่ว</td><td>สิทธิ์ตามบทบาท เก็บเท่าที่จำเป็น audit</td></tr>
+      <tr><td>ลืมต่ออายุ</td><td>แดชบอร์ดกำหนดส่งและเตือนต่ออายุ</td></tr></table>
+    <img class="art" src="/assets/hotel/illustrations/one-stop.svg" alt="ระบบกลางเชื่อมผู้ยื่นกับหน่วยงาน">
+  </div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>แหล่งอ้างอิง S8</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">คำถามข้อ 3 · กระบวนการ</p>
+  <h2 class="title">To-Be Workflow</h2>
+  <p class="sub">แต่ละใบอนุญาตเดินตามขั้นตอนของตนเอง บางขั้นทำคู่ขนาน บางขั้นต้องรอเงื่อนไขก่อนหน้า แผนภาพเป็นภาพรวมข้อเสนอ ไม่ใช่ข้อกำหนดตามกฎหมาย</p>
+  <div class="body">
+    <div class="lane"><b>ผู้ประกอบการ</b><div><span class="pill">ประเมินโดยไม่ต้องล็อกอิน</span><span class="pill">ยืนยันตัวตนเมื่อจะยื่น</span><span class="pill">แฟ้มกิจการครั้งเดียว</span><span class="pill">checklist + แหล่งอ้างอิง</span><span class="pill">ตรวจสอบก่อนส่ง</span></div></div>
+    <div class="lane"><b>ระบบกลาง</b><div><span class="pill">ตรวจกฎและความครบถ้วน</span><span class="pill blk">ตรวจเงื่อนไขอาคารและพื้นที่ → BLOCKED ถ้ายังไม่ผ่าน</span><span class="pill">แยกคำขอย่อยต่อหน่วยงาน</span><span class="pill">audit ทุกการเปลี่ยนสถานะ</span></div></div>
+    <div class="lane"><b>หน่วยงาน (คู่ขนาน)</b><div><span class="pill par">โรงแรม · นายทะเบียน</span><span class="pill par">ห้องอาหาร · ท้องถิ่น</span><span class="pill par">สปา · สบส.</span><span class="pill err">ขอข้อมูลเพิ่ม → แก้เฉพาะรายการ → ส่งกลับคำขอเดิม</span></div></div>
+    <div class="lane"><b>ปิดงาน</b><div><span class="pill">นัดตรวจ</span><span class="pill">พิจารณา</span><span class="pill">ค่าธรรมเนียมตามขั้นของหน่วยงาน</span><span class="pill">ออกเอกสาร</span><span class="pill">เตือนต่ออายุ</span></div></div>
+    <p class="note" style="margin-top:14px"><b>14 สถานะ:</b> DRAFT · SUBMITTED · BLOCKED · UNDER_REVIEW · ACTION_REQUIRED · INSPECTION_SCHEDULED · APPROVED · PAYMENT_REQUIRED · PAYMENT_REVIEW · PAID · REJECTED · ISSUED · EXPIRED · WITHDRAWN · ความล้มเหลวของระบบภายนอกแยกจากผลการอนุญาต</p>
+  </div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>ข้อกำหนด FR-04 – FR-07</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">ประสบการณ์ผู้ใช้</p>
+  <h2 class="title">UX/UI for Government</h2>
+  <p class="sub">ความปลอดภัยไม่ได้แปลว่าเพิ่มขั้นตอนทุกครั้ง แต่คือใช้มาตรการที่เหมาะกับความเสี่ยงและสิทธิ์เข้าถึง</p>
+  <div class="body" style="display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center">
+    <div class="cols c2" style="gap:12px">
+      <div class="card"><h3>ความน่าเชื่อถือ</h3><p>แสดงหน่วยงาน แหล่งอ้างอิง วันทบทวน บอกว่าผลประเมินยังไม่ใช่การอนุญาต ไม่ใช้ตราราชการ</p></div>
+      <div class="card"><h3>ลดภาระ</h3><p>ประเมินได้โดยไม่ล็อกอิน บันทึกแบบร่าง ถามเฉพาะข้อที่เกี่ยวข้อง</p></div>
+      <div class="card"><h3>ความเป็นส่วนตัว</h3><p>บอกวัตถุประสงค์และความจำเป็นของข้อมูล ปิดบังข้อมูลบุคคล ไม่บันทึก PII ใน log</p></div>
+      <div class="card"><h3>กู้คืนจากข้อผิดพลาด</h3><p>บอกปัญหาและวิธีแก้ ย้าย focus ไม่ล้างฟอร์ม ส่งซ้ำไม่สร้างคำขอใหม่</p></div>
+      <div class="card"><h3>การเข้าถึง <span class="src">S9</span></h3><p>เป้าหมาย WCAG 2.2 AA ตัวอักษร 16px คอนทราสต์ 4.5:1 พื้นที่แตะ 44px</p></div>
+      <div class="card"><h3>สถานะชัดเจน</h3><p>คำ สัญลักษณ์ และสีพร้อมกัน “อนุมัติแล้ว” แยกจาก “ออกใบอนุญาตแล้ว”</p></div>
+    </div>
+    <img class="art" src="/assets/hotel/illustrations/secure-documents.svg" alt="แฟ้มเอกสารที่ส่งผ่านช่องทางที่ตรวจสิทธิ์">
+  </div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>แหล่งอ้างอิง S9</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">ต้นแบบ · ผู้ประกอบการ</p>
+  <h2 class="title">Applicant Prototype</h2>
+  <p class="sub">หน้าจอแนวคิดจากต้นแบบบนเว็บ ทั้งหมด 11 หน้าจอ (A01–A11) ข้อมูลสมมติทั้งหมด</p>
+  <div class="body frames">
+    <figure data-screen="A02"></figure><figure data-screen="A03"></figure><figure data-screen="A07"></figure><figure data-screen="A08"></figure>
+  </div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>ดูครบทุกหน้าจอที่ /mockup.html</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">ต้นแบบ · เจ้าหน้าที่</p>
+  <h2 class="title">Officer Prototype</h2>
+  <p class="sub">คิวงาน ตรวจเอกสาร ผลพิจารณา และประวัติ การขอแก้และการไม่อนุญาตต้องมีเหตุผลเสมอ บทบาทในต้นแบบเป็นการสาธิต</p>
+  <div class="body ofr">
+    <figure data-screen="O01"></figure><figure data-screen="O02"></figure><figure data-screen="O03"></figure><figure data-screen="O04"></figure>
+  </div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>ดูครบทุกหน้าจอที่ /mockup.html</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">คำถามข้อ 3 · สถาปัตยกรรม</p>
+  <h2 class="title">Architecture &amp; Security</h2>
+  <p class="sub">Modular monolith แยกขอบเขตโมดูลชัดเจนก่อน ไม่ต้องสร้าง microservices ทั้งหมดในรุ่นแรก</p>
+  <div class="body">
+    <div class="arch">
+      <div class="col"><div class="box">Applicant Web / Mobile</div><div class="box">Officer Portal</div></div>
+      <div class="arr">→</div>
+      <div class="col"><div class="box k">API Gateway / Auth<br><small>ตรวจสิทธิ์ทุกคำขอ</small></div></div>
+      <div class="arr">→</div>
+      <div class="col"><div class="box">Business Profile + Rule Engine</div><div class="box k">Workflow &amp; Application</div><div class="box">Document · Notification / Appointment · Fee / License</div></div>
+      <div class="arr">→</div>
+      <div class="col"><div class="box">Database + Versioned Rules</div><div class="box">Secure Object Storage</div><div class="box">Audit Events (append-only)</div><div class="box d">Integration Adapters ⇢ Biz Portal / GDX / หน่วยงาน (เมื่อได้รับอนุญาต)</div></div>
+    </div>
+    <div class="cols c4" style="margin-top:22px;gap:12px">
+      <div class="card"><h3>ตัวตนและสิทธิ์</h3><p>Digital ID/SSO ที่ได้รับอนุญาต RBAC/ABAC แยกขอบเขตหน่วยงาน</p></div>
+      <div class="card"><h3>ข้อมูล</h3><p>TLS เข้ารหัสขณะเก็บ ลิงก์เอกสารอายุสั้น เก็บเท่าที่จำเป็น</p></div>
+      <div class="card"><h3>ขั้นตอน</h3><p>กฎเปลี่ยนสถานะฝั่งเซิร์ฟเวอร์ idempotency optimistic locking</p></div>
+      <div class="card"><h3>ขอบเขตต้นแบบ</h3><p>จำลองฝั่งหน้าเว็บ ไม่รับข้อมูลจริง ไม่เชื่อมระบบราชการ</p></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>แหล่งอ้างอิง S8 · NFR-01 – NFR-04</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">คำถามข้อ 3 · ส่งมอบ</p>
+  <h2 class="title">Testing / MVP / KPI</h2>
+  <p class="sub">ขอบเขตแบ่งเป็นระยะ ทุกข้อกำหนดมีการทดสอบ ตัวชี้วัดเป็นข้อเสนอที่ต้องวัด baseline จริงก่อนตั้งเป้า</p>
+  <div class="body cols c3">
+    <div class="card"><h3>ขอบเขต</h3><ul><li><b>MVP</b> แบบประเมิน checklist แบบร่าง ส่งคำขอจำลอง สถานะรายคำขอ วงแก้ไข มุมมองเจ้าหน้าที่</li><li><b>Phase 2</b> ยืนยันตัวตนจริง เชื่อมหน่วยงาน คลังเอกสาร นัดหมาย ค่าธรรมเนียม</li><li><b>Phase 3</b> ต่ออายุ วิเคราะห์คอขวด ผู้ช่วย AI</li></ul></div>
+    <div class="card"><h3>การทดสอบ</h3><ul><li>กฎคัดกรอง T01–T11 อัตโนมัติ ผ่านครบในต้นแบบ</li><li>สถานะและสิทธิ์ T13–T17 อัตโนมัติ ผ่านครบในต้นแบบ</li><li>การเข้าถึง: แป้นพิมพ์ focus คอนทราสต์ จอ 320px</li><li>UAT กับผู้ประกอบการและเจ้าหน้าที่จริงก่อนเปิดใช้</li></ul></div>
+    <div class="card"><h3>ตัวชี้วัดที่เสนอ</h3><ul><li>อัตราคำขอครบตั้งแต่ครั้งแรก</li><li>เวลารอของแต่ละขั้น</li><li>จำนวนครั้งที่โทรถามสถานะ</li><li>อัตราทำภารกิจสำเร็จในการทดสอบผู้ใช้</li><li>เหตุเข้าถึงข้อมูลผิดสิทธิ์</li></ul><p class="note" style="margin-top:6px">ยังไม่มีตัวเลขจริง ต้องเก็บ baseline ในพื้นที่นำร่อง</p></div>
+  </div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>ข้อกำหนด FR-01 – FR-10 · T01–T22</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">คำถามข้อ 4</p>
+  <h2 class="title">Risks &amp; Mitigation</h2>
+  <p class="sub">เจ้าภาพเป็นข้อเสนอ ต้องตกลงร่วมกับกรมการปกครองและหน่วยงานก่อนเริ่มโครงการ</p>
+  <div class="body"><table class="risk">
+    <tr><th>ความเสี่ยง</th><th>เจ้าภาพที่เสนอ</th><th>มาตรการและทางสำรอง</th><th>สัญญาณติดตาม</th></tr>
+    <tr><td>ใช้เกณฑ์เก่าหรือผิดเขต</td><td>เจ้าของกฎแต่ละหน่วยงาน + BA</td><td>ผูกกฎกับประกาศ วันมีผล และที่ตั้ง ย้อนรุ่นได้ ส่งเจ้าหน้าที่ตรวจเมื่อคลุมเครือ</td><td>กฎที่พ้นรอบยืนยัน</td></tr>
+    <tr><td>ข้อมูลข้ามหน่วยงานล่าช้าหรือไม่ตรงกัน</td><td>หัวหน้าทีม integration</td><td>รหัสอ้างอิงคงเดิม ส่งซ้ำได้ปลอดภัย กระทบยอดตามรอบ มีช่องทาง manual</td><td>อายุเคสที่รอผล</td></tr>
+    <tr><td>เอกสารส่วนบุคคลปรากฏข้ามเคส</td><td>ทีมความมั่นคงปลอดภัย + DPO</td><td>แยกสิทธิ์ ปิดสิทธิ์ที่หมดอายุ จำกัดสิ่งที่บันทึกใน log ทดสอบการข้ามเคส</td><td>การเข้าถึงผิดสิทธิ์</td></tr>
+    <tr><td>ระบบแสดงว่าพร้อมทั้งที่ยังมีเงื่อนไขค้าง</td><td>เจ้าของบริการ + QA</td><td>ทดสอบสถานะขัดแย้ง BLOCKED และผลอาคาร นำร่องในพื้นที่ที่มีเจ้าภาพชัด</td><td>ผลสรุปที่ต้องแก้</td></tr>
+    <tr><td>ผู้ใช้ทั้งสองฝั่งใช้งานลำบาก</td><td>ผู้จัดการผลิตภัณฑ์ + UX</td><td>ทดสอบด้วยงานจริง มีช่องทางที่มีเจ้าหน้าที่ช่วย อบรมก่อนเปิดใช้</td><td>อัตราทำภารกิจสำเร็จ</td></tr>
+    <tr><td>ขอบเขตบานและหน่วยงานพร้อมไม่เท่ากัน</td><td>ผู้สนับสนุนโครงการ</td><td>ล็อก MVP เพิ่มการเชื่อมต่อทีละหน่วยงานตามข้อตกลงข้อมูล</td><td>หน่วยงานที่ลงนามแล้ว</td></tr>
+  </table>
+  <p class="note" style="margin-top:12px"><b>Super License</b> ก.พ.ร. เห็นชอบหลักการร่างพระราชกฤษฎีกานำร่องสำหรับโรงแรม (ข่าว 3 ธ.ค. 2569) <span class="src">S7</span> เป็นร่างหรือนโยบาย ต้นแบบไม่ถือว่าได้รับอนุญาตโดยปริยาย</p></div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>แหล่งอ้างอิง S7</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">สรุป</p>
+  <h2 class="title">Conclusion &amp; Sources</h2>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+    <div class="cols" style="gap:10px;align-content:start">
+      <div class="card"><h3>1 ใบอนุญาต</h3><p>โรงแรม (ประเภท 2 เบื้องต้น) ห้องอาหาร สปาพร้อมผู้ดำเนินการ ตรวจอาคารและ EIA ส่วนสุราและสถานบริการตามเงื่อนไข</p></div>
+      <div class="card"><h3>2 ปัญหา</h3><p>ไม่รู้ว่าต้องขออะไร กรอกซ้ำ เอกสารไม่ครบ ขั้นตอนพึ่งพากัน และติดตามยาก</p></div>
+      <div class="card"><h3>3 ระบบ</h3><p>คำขอเดียวในสายตาผู้ยื่น กฎมีรุ่นและแหล่งอ้างอิง workflow แยกตามหน่วยงาน เชื่อมระบบเดิมเมื่อได้รับอนุญาต</p></div>
+      <div class="card"><h3>4 ความเสี่ยง</h3><p>กฎล้าสมัย ข้อมูลไม่ตรงกัน ข้อมูลรั่ว สถานะผิด ใช้งานยาก และขอบเขตบาน มีเจ้าภาพและสัญญาณติดตาม</p></div>
+    </div>
+    <div>
+      <h3 style="font-size:17px;margin-bottom:8px">แหล่งอ้างอิง (ข้อมูล ณ 11 ธ.ค. 2569)</h3>
+      <ul class="srcs">
+        <li><b>S1</b><a href="https://ratchakitcha.soc.go.th/documents/140A052N0000000001200.pdf">กฎกระทรวงประเภทและหลักเกณฑ์ธุรกิจโรงแรม (ฉบับที่ 2) พ.ศ. 2566</a></li>
+        <li><b>S2</b><a href="https://gov.bangkok.go.th/ServiceDetail?id=8e02a846-0fb9-438a-a35a-60c458937e2b">กทม. คู่มือสถานที่จำหน่ายอาหาร</a></li>
+        <li><b>S3</b><a href="https://hemd.hss.moph.go.th/services/e-service">สบส. e-Service สถานประกอบการเพื่อสุขภาพ</a></li>
+        <li><b>S4</b><a href="https://sciinfo.dss.go.th/rules/show/401">กฎกระทรวงระบบความปลอดภัยอาคารโรงแรม พ.ศ. 2566</a></li>
+        <li><b>S5</b><a href="https://www.onep.go.th/faq/">สผ. คำถามที่พบบ่อย เกณฑ์ EIA โรงแรม</a></li>
+        <li><b>S6</b><a href="https://webdev.excise.go.th/act2560/form-act-2560/procedure-8/1132-2024-02-19-08-47-54">กรมสรรพสามิต แบบคำขอขายสุรา ภส.08-05</a></li>
+        <li><b>S7</b><a href="https://www.opdc.go.th/53373/">ก.พ.ร. ร่าง Super License กิจการโรงแรม (ร่าง)</a></li>
+        <li><b>S8</b><a href="https://www.dga.or.th/bizportal-2/">สพร. Biz Portal และ GDX</a></li>
+        <li><b>S9</b><a href="https://www.w3.org/TR/WCAG22/">W3C WCAG 2.2</a></li>
+      </ul>
+      <p class="disclaimer">กรณีศึกษาเพื่อการนำเสนอ — ไม่ใช่ระบบราชการจริง ต้องตรวจกับหน่วยงานก่อนใช้งานจริง</p>
+    </div>
+  </div>
+  <div class="foot"><span><b>Candidate Exercise · Concept Prototype</b></span><span>แหล่งอ้างอิง S1–S9</span><span class="pg"></span></div>
+</section>
+
+</body>
+</html>
