@@ -110,3 +110,13 @@
 .atlas-entry a{display:block;padding:9px 15px;background:#eef6f4;border:1px solid #c2d9d2;border-left:4px solid #4e9284;border-radius:11px;text-decoration:none;color:#244943}
 .atlas-entry a:hover{background:#e0f0eb}.atlas-entry span{display:block;font-size:12px}.home-credit{text-align:left}
 @media(max-width:600px){.atlas-entry{gap:6px}.atlas-entry a{padding:7px;font-size:13px}.atlas-entry span{font-size:11px}}
+
+.comic-jump{display:inline-block;margin:0 0 12px;font-weight:650;color:#573887;text-underline-offset:4px}
+#krapao{margin:24px 0;scroll-margin:14px}#krapao>p{margin:8px 0 14px}
+#comic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#comic-grid article{background:#fff;border:1px solid #dccfdf;border-radius:16px;padding:12px;color:#30283a}
+#comic-grid svg{width:100%;height:auto;display:block}
+#comic-grid h3{font-size:17px;margin:10px 0 4px}#comic-grid p{font-size:14px;line-height:1.65}
+#comic-grid .comic-state{margin:9px 0 0;padding:6px 8px;border-left:3px solid #9c81af;background:#f5f0f7;font-weight:600}
+@media(max-width:850px){#comic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){#comic-grid{grid-template-columns:minmax(0,1fr)}}

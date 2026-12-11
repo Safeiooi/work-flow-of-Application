@@ -19,6 +19,7 @@
     openBookmarkedLesson();
     window.addEventListener('hashchange', openBookmarkedLesson);
   </script>
+  <script type="module" src="./krapao.js"></script>
   <script type="module" src="./workflow.js"></script>
 </head>
 <body>
@@ -44,6 +45,7 @@
       </label>
     </header>
 
+    <a class="comic-jump" href="#krapao">อ่านการ์ตูน · จากกะเพรา 1 กล่องถึงธนาคาร ↓</a>
     <nav class="atlas-entry" aria-label="บทเรียนเพิ่มเติม"><a href="./atlas.html#cases"><strong>ห้องทดลองแอป 3D ↗</strong><span>ธนาคาร · เดลิเวอรี่ · เกม · สมาร์ตโฮม · ตั๋ว · เพลง</span></a><a href="./atlas.html#development"><strong>ทีมสร้างแอปอย่างไร ↗</strong><span>จากการหาโจทย์ สู่เบตา การปล่อยรุ่น และการวัดผล</span></a></nav>
     <section class="route-sheet" aria-labelledby="route-title" id="route-map">
       <header class="map-head">
@@ -79,6 +81,7 @@
     </section>
     <div id="picture"></div>
     <section class="practice" id="practice" aria-label="กิจกรรมตามระดับเนื้อหา"></section>
+    <section id="krapao" aria-labelledby="comic-title"><h2 id="comic-title">กะเพรา 1 กล่อง เดินทางไปถึงธนาคารได้อย่างไร?</h2><p>อ่านตามมินตั้งแต่กดสั่งจนร้านรับผลชำระ ตัวอย่างนี้สมมติการจ่ายด้วยบัตรผ่าน Payment Gateway</p><div id="comic-grid"></div><p>อ่านหลักการเพิ่มเติมจาก <a href="https://docs.stripe.com/payments/payment-intents">Stripe · สถานะของการชำระเงิน</a> และ <a href="https://docs.stripe.com/webhooks">การแจ้งผลผ่าน webhook</a></p></section>
     <details class="account-example workflow-exceptions">
       <summary>ถ้างานไม่สำเร็จ คำขอหยุดตรงไหน?</summary>
       <div class="account-content"><ul>
