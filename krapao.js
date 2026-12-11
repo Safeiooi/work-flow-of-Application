@@ -10,10 +10,81 @@ const scenes=[
   ['มินได้ใบยืนยัน ร้านเริ่มทำอาหาร','slip','dish','รับชำระแล้วค่ะ','มือถืออ่านสถานะจากร้านแล้วแสดงใบยืนยัน A1042 ครัวจึงเริ่มทำผัดกะเพราหนึ่งกล่อง หากเน็ตมินหลุดหลังจ่าย ให้เปิดประวัติแล้วตรวจรายการเดิม การโอนยอดสุทธิเข้าบัญชีธนาคารของร้านเกิดตามรอบจ่ายของผู้ให้บริการ','มินเห็นใบยืนยัน · ร้านเห็นยอดที่ชำระ · ครัวรับ M07 × 1']
 ];
 const captions={mint:'มิน · ลูกค้า',dish:'ผัดกะเพรา',phone:'มือถือของมิน',shop:'ร้านอาหาร',gate:'Payment Gateway',bank:'ธนาคารผู้ออกบัตร',slip:'ใบยืนยัน'};
-function draw(el,i){
-  const [title,left,right,speech,body,status]=scenes[i];
-  const art=(id,x)=>`<g transform="translate(${x} 33) scale(.75)"><use href="./assets/krapao-comic.svg#${id}"/></g>`;
-  el.innerHTML=`<svg role="img" viewBox="0 0 300 135"><title>${captions[left]} กับ ${captions[right]} · ${speech}</title><rect width="300" height="135" rx="12" fill="${['#fff1d7','#f1eafd','#e3f4ee'][i%3]}"/><path d="M88 6H279Q287 6 287 14V34Q287 40 279 40H117L102 50L103 40H88Q81 40 81 32V15Q81 6 88 6Z" fill="white" stroke="#57495b"/><text x="184" y="28" text-anchor="middle" font-family="inherit" font-size="13">${speech}</text>${art(left,18)}${art(right,186)}<path d="M109 82h53m-7-5 7 5-7 5" fill="none" stroke="#756381" stroke-width="2"/><g font-family="inherit" font-size="11" text-anchor="middle" fill="#43354b"><text x="56" y="126">${captions[left]}</text><text x="231" y="126">${captions[right]}</text></g></svg><h3>${i+1}. ${title}</h3><p>${body}</p><p class="comic-state">${status}</p>`;
+const hops = [
+  ['mint','phone','เมนู M07 × 1','การแตะเลือกกะเพรา 1 กล่อง','รายการในตะกร้า M07 × 1 ให้มินตรวจ'],
+  ['phone','shop','POST /orders','รหัสเมนู M07 และจำนวน 1 กล่อง','คำสั่งบันทึกออเดอร์ A1042 พร้อมราคาจากฐานข้อมูล 65 บาท'],
+  ['shop','phone','A1042 · unpaid','เลขออเดอร์ A1042 ยอด 65 บาท และสถานะรอชำระ','ปุ่ม “จ่าย 65 บาท” ให้มินยืนยัน'],
+  ['mint','shop','จ่าย A1042','คำขอจากมือถือให้จ่ายออเดอร์ A1042','คำขอสร้างรายการชำระ 65 THB ไปที่ Gateway เพื่อรับรหัส P81'],
+  ['phone','gate','ยืนยัน P81','ข้อมูลจากฟอร์มชำระเงินของ Gateway และรหัสรายการ P81','คำขอชำระด้วยวิธีชำระที่ผูกกับ P81 ไปยังผู้ประมวลผล'],
+  ['gate','bank','ขออนุมัติ 65 THB','คำขออนุมัติ 65 บาท ผ่านธนาคารผู้รับบัตรและเครือข่ายบัตร','ผลอนุมัติหรือปฏิเสธ ย้อนกลับทางเครือข่ายบัตร'],
+  ['bank','gate','อนุมัติ 65 THB','ผลอนุมัติวงเงินจากธนาคารผู้ออกบัตร','คำขอเรียกเก็บยอดที่อนุมัติ แล้วรอผลการเรียกเก็บ'],
+  ['gate','shop','webhook · P81','เหตุการณ์ชำระสำเร็จของ P81 พร้อมลายเซ็นของ Gateway','สถานะ paid ลงฐานข้อมูลของ A1042 และรายการ M07 × 1 ให้ครัว'],
+  ['shop','phone','A1042 · paid','ผลอ่านสถานะ A1042 จากร้าน ยอดชำระแล้ว 65 บาท','ใบยืนยันบนจอให้มินเห็นว่าออเดอร์เข้าสู่ครัวแล้ว']
+];
+const $ = id => document.getElementById(id);
+const tabs = $('comic-scenes');
+let index = 0, elapsed = 0, last = null, frame = 0, playing = false;
+const duration = 6500;
+const buttons = scenes.map(([title], i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = String(i + 1);
+  button.setAttribute('aria-label', 'ฉาก ' + (i+1) + ' ' + title);
+  button.title = title;
+  button.onclick = () => select(i);
+  tabs.append(button);
+  return button;
+});
+function renderScene() {
+  const [title,,,speech,body,status] = scenes[index];
+  const [from,to,label,input,output] = hops[index];
+  const art = (id,x) => `<g transform="translate(${x} 38) scale(.9)"><use href="./assets/krapao-comic.svg#${id}"/></g>`;
+  $('comic-art').innerHTML = `<svg viewBox="0 0 400 162" role="img"><title>${captions[from]} ส่ง ${label} ไปที่ ${captions[to]}</title><rect width="400" height="162" rx="14" fill="${['#fff1d7','#f1eafd','#e3f4ee'][index%3]}"/><g text-anchor="middle" fill="#392d43" font-family="inherit"><text x="200" y="29" font-size="15">${speech}</text>${art(from,11)}${art(to,302)}<path d="M111 89H286l-8-5m8 5-8 5" stroke="#806780" fill="none"/><g id="comic-packet"><rect x="-9" y="-7" width="18" height="14" rx="3" fill="#682a86"/><path d="m-7-4 7 5 7-5" fill="none" stroke="white"/></g><text x="200" y="115" font-size="13">${label}</text><text x="57" y="148" font-size="12">${captions[from]}</text><text x="347" y="148" font-size="12">${captions[to]}</text></g></svg>`;
+  $('comic-count').textContent = 'ฉาก ' + (index+1) + ' จาก 9';
+  $('comic-name').textContent = title;
+  $('comic-body').textContent = body;
+  $('comic-in').textContent = captions[to] + ' รับอะไร';
+  $('comic-input').textContent = input;
+  $('comic-out').textContent = captions[to] + ' ส่งอะไรต่อ';
+  $('comic-output').textContent = output;
+  $('comic-status').textContent = status;
+  buttons.forEach((b,i) => b.setAttribute('aria-current',String(i===index)));
+  $('comic-prev').disabled = index === 0;
+  $('comic-next').disabled = index === scenes.length-1;
+  paint();
 }
-const grid=document.querySelector('#comic-grid');
-scenes.forEach((scene,i)=>{const card=document.createElement('article');draw(card,i);grid.append(card);});
+function paint() {
+  $('comic-packet').setAttribute('transform', 'translate(' + (112+166*Math.min(1,elapsed/(duration*.8))) + ' 89)');
+}
+function tick(now) {
+  if (last !== null) elapsed += now-last;
+  last = now;
+  if (elapsed >= duration) {
+    if (index === scenes.length-1) {elapsed=duration; paint(); setPlaying(false); return;}
+    index++; elapsed=0; renderScene();
+  } else paint();
+  frame=requestAnimationFrame(tick);
+}
+function setPlaying(on) {
+  cancelAnimationFrame(frame);
+  playing=on; last=null;
+  $('comic-play').textContent=on?'Ⅱ หยุดดูข้อมูล':elapsed>=duration?'↺ เล่นอีกครั้ง':'▶ เล่นต่อ';
+  if(on) frame=requestAnimationFrame(tick);
+}
+function select(i) {
+  index=i; elapsed=0; setPlaying(false); renderScene();
+}
+$('comic-prev').onclick=()=>select(index-1);
+$('comic-next').onclick=()=>select(index+1);
+$('comic-play').onclick=()=>{
+  if (!playing && elapsed>=duration) select(0);
+  setPlaying(!playing);
+};
+renderScene();
+const observer = new IntersectionObserver(entries=>{
+  if (!entries.some(entry=>entry.isIntersecting)) return;
+  observer.disconnect();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
+});
+observer.observe($('comic-art'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden) last=null;});

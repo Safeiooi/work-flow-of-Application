@@ -120,3 +120,14 @@
 #comic-grid .comic-state{margin:9px 0 0;padding:6px 8px;border-left:3px solid #9c81af;background:#f5f0f7;font-weight:600}
 @media(max-width:850px){#comic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){#comic-grid{grid-template-columns:minmax(0,1fr)}}
+#comic-player{border:1px solid #c9bbdb;border-radius:18px;overflow:hidden;background:#fff}
+#comic-scenes,.comic-controls{display:flex;flex-wrap:wrap;gap:6px;padding:12px}
+#comic-scenes{background:#f4f0fa;border-bottom:1px solid #ddcfe7}
+#comic-player button{font:inherit;font-weight:650;cursor:pointer;border:1px solid #baaccd;border-radius:9px;padding:6px 11px;color:#402c55;background:white}
+#comic-player button[aria-current=true],#comic-player #comic-play{color:white;background:#503274}
+#comic-player button:disabled{opacity:.42;cursor:default}
+.comic-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:16px}
+#comic-art svg{display:block;width:100%}.comic-controls{padding:12px 0}
+.comic-inspector h3{margin:4px 0}.comic-inspector p,.comic-inspector dd{line-height:1.65}
+.comic-inspector dl{background:#f4f7f5;border-radius:10px;padding:12px}.comic-inspector dt{font-weight:700;color:#22564c}.comic-inspector dd{margin:2px 0 8px}
+#comic-status{font-weight:650;color:#513471}@media(max-width:760px){.comic-layout{grid-template-columns:minmax(0,1fr);gap:4px}}
