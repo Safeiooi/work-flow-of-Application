@@ -11,10 +11,15 @@ class SiteNavigation extends HTMLElement {
     ]
     const nav = document.createElement('nav')
     nav.setAttribute('aria-label', 'หน้าต่าง ๆ ของเว็บไซต์')
-    const links = destinations.map(([href, label]) => {
+    const icons = ['pay', 'order', 'comic', 'lesson', 'lab', 'design'];
+    const links = destinations.map(([href, label], index) => {
       const link = document.createElement('a')
       link.href = href
       link.textContent = label
+      const icon = new Image(19, 19)
+      icon.alt = ''
+      icon.src = '/assets/visuals/icons/' + icons[index] + '.svg'
+      link.prepend(icon)
       nav.append(link)
       return link
     })

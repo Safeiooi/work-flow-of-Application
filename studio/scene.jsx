@@ -48,6 +48,7 @@ function Simulator(){
   useEffect(()=>{const p=ref.current;const update=e=>setStep(Math.min(3,Math.floor(e.detail.frame/duration)));p.addEventListener('frameupdate',update);return()=>p.removeEventListener('frameupdate',update);},[]);
   const leg=example.legs[step];
   return <><div className="picker" aria-label="เลือกกรณีศึกษา">{cases.map(c=><button key={c.id} aria-pressed={example.id===c.id} onClick={()=>choose(c)}>{c.name}</button>)}</div>
+    <img className="workflow-visual" width="416" height="122" src={'/assets/visuals/scenes/case-'+example.id+'.webp'} alt={example.nodes.join(' → ')} />
     <div className="case-grid"><div><Player ref={ref} component={Scene} inputProps={{example}} compositionWidth={700} compositionHeight={309} durationInFrames={duration*4} fps={fps} controls autoPlay={!reduced} style={{width:'100%',borderRadius:14,overflow:'hidden'}}/>
     <div className="picker hops" aria-label="หยุดดูแต่ละช่วง">{example.legs.map((l,i)=><button key={i} aria-pressed={step===i} onClick={()=>inspect(i)}>{i+1} · {l[0]}</button>)}</div></div>
     <article className="readout"><small>{example.name} · ช่วง {step+1} จาก 4</small><h2>{leg[0]}</h2><p>{leg[1]}</p><pre>{leg[2]}</pre><details key={example.id} onToggle={e=>{if(e.currentTarget.open)ref.current.pause()}}><summary>ถ้า{example.fault}</summary><p>{example.recovery}</p></details></article></div></>;

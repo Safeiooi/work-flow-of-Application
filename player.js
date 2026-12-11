@@ -113,6 +113,9 @@ function renderStep() {
   byId('route-label').textContent = stationName(beat.from) + ' → ' + stationName(beat.to);
   if (drawnTopic !== topicIndex) {
     ui['lesson-title'].textContent = topic.title;
+    const visual = byId('topic-visual');
+    visual.src = '/assets/visuals/scenes/lesson-' + (topicIndex + 1) + '.webp';
+    visual.alt = ["มือถือ → รายการอาหาร → ส่งข้อมูล","ส่งข้อมูล → จุดรับคำขอ → ตรวจสิทธิ์","จุดรับคำขอ → โค้ด → เซิร์ฟเวอร์","เซิร์ฟเวอร์ → ฐานข้อมูล → ใบยืนยัน","เซิร์ฟเวอร์ → ใบยืนยัน → มือถือ","ใบยืนยัน → คิวงาน → วัดผล"][topicIndex];
     ui['lesson-eng'].textContent = topic.eng;
     if (ui['topic-position']) ui['topic-position'].textContent = 'หัวข้อที่ ' + (topicIndex + 1) + ' จาก ' + topics.length;
     if (ui['topic-picker']) ui['topic-picker'].value = String(topicIndex);

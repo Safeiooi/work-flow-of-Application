@@ -20,3 +20,8 @@ site-navigation dialog a[aria-current]{border-left-color:currentColor;background
 html:has(#site-menu-panel[open]){overflow:hidden}
 @media(max-width:700px){site-navigation .site-menu-bar{display:flex;padding:3px 12px;justify-content:flex-start}.site-menu-bar span{font-size:15px;font-weight:600}}
 @media(prefers-reduced-motion:no-preference){site-navigation dialog[open]{animation:site-menu-in .17s ease-out}@keyframes site-menu-in{from{transform:translateX(-100%)}to{transform:translateX(0)}}}
+
+.workflow-visual{display:block;width:min(100%,416px);height:auto;border-radius:10px;margin:12px 0;object-fit:contain}
+.ux-art>.workflow-visual{margin:0 0 16px}
+site-navigation nav a{gap:7px}
+site-navigation nav a img{flex:none;background:#faf8f0;border-radius:4px}

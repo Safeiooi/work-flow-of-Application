@@ -295,6 +295,7 @@ function App() {
               ใบติดตามออเดอร์ <b>{app.sample.order}</b>
             </figcaption>
             <Mini animate={!reduced} />
+            <img className="workflow-visual" width="416" height="122" loading="lazy" src="/assets/visuals/scenes/payment.webp" alt="ชำระเงิน → จุดรับคำขอ → ธนาคาร" />
             <div className="slip-total">
               <span>{app.sample.item}</span>
               <strong>{app.sample.amount}</strong>
