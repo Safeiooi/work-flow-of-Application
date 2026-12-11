@@ -8,18 +8,19 @@ class SiteNavigation extends HTMLElement {
       ['/lesson.html', 'บทเรียน 28 จังหวะ'],
       ['/atlas.html', 'ห้องทดลองแอป'],
       ['/mood-tone.html', 'ออกแบบ UX/UI'],
-      ['/mockup.html', 'Mock up UI · Figma']
+      ['/mockup.html', 'Mock up UI · Figma'],
+      ['/hotel-exercise.html', 'กรณีศึกษาโรงแรม']
     ]
     const nav = document.createElement('nav')
     nav.setAttribute('aria-label', 'หน้าต่าง ๆ ของเว็บไซต์')
-    const icons = ['pay', 'order', 'comic', 'lesson', 'lab', 'design', 'phone'];
+    const icons = ['pay', 'order', 'comic', 'lesson', 'lab', 'design', 'phone', 'hotel'];
     const links = destinations.map(([href, label], index) => {
       const link = document.createElement('a')
       link.href = href
       link.textContent = label
       const icon = new Image(19, 19)
       icon.alt = ''
-      icon.src = '/assets/visuals/icons/' + icons[index] + '.svg'
+      icon.src = icons[index] === 'hotel' ? '/assets/hotel-exercise/hotel.svg' : '/assets/visuals/icons/' + icons[index] + '.svg'
       link.prepend(icon)
       nav.append(link)
       return link
