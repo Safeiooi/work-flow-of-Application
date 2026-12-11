@@ -1,0 +1,30 @@
+{
+  "name": "workflow-of-application",
+  "version": "2.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@dagrejs/dagre": "^1.1.8",
+    "@fontsource/prompt": "^5.3.1",
+    "@fontsource/sarabun": "^5.3.1",
+    "@xyflow/react": "^13.1.0",
+    "html-to-image": "^1.11.13",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}
