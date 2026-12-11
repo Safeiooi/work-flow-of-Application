@@ -1,3 +1,4 @@
+import {drawPicture,buildPictures} from './illustrations.js';
 import {stages} from './build-stages.js';
 const panel=document.querySelector('#chapter'), list=document.querySelector('#chapters');
 const buttons=stages.map(([n,title],i)=>{
@@ -10,6 +11,7 @@ function show(i){
   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));panel.replaceChildren();
   for(const [tag,value] of [['small',n+' / 08 · '+owner],['h3',title],['p',intro],['h4','ลงมือทำ'],['p',work],['h4','สิ่งที่ส่งมอบ'],['p',artifact],['h4','เกณฑ์ตรวจรับ'],['p',check],['h4','คำถามสำหรับทีม'],['p',task],['small','แนวคิดจาก '+sources]]){
     const el=document.createElement(tag);el.textContent=value;panel.append(el);
+    if(value===intro){const image=document.createElement('div');panel.append(image);drawPicture(image,buildPictures[i]);}
   }
 }
 show(0);

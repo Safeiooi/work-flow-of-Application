@@ -1,3 +1,4 @@
+import {drawPicture,routePictures} from './illustrations.js';
 import { practice, autoplayOnEntry } from './practice.js';
 import { readLastStep, readLevel, writeLevel } from './learning-preferences.js';
 import { journey } from './overview-journey.js';
@@ -26,6 +27,7 @@ function positionFromUrl() {
 function showLeg() {
   const leg = journey[current];
   const copy = leg[level];
+  drawPicture(byId('picture'),routePictures[current]);
   practice(byId("practice"),level,current,pause);
   byId('journey-count').textContent = 'ช่วงที่ ' + (current + 1) + ' จาก ' + journey.length;
   byId('stage-count').textContent = leg.from + ' → ' + leg.to;

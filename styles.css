@@ -355,3 +355,11 @@ select:hover { border-color: var(--strong-line); }
 .practice button { margin:6px 7px 4px 0; padding:7px 12px; border:1px solid #a9a0ce; background:#f6f4ff; color:#382b67; border-radius:8px; font-weight:600; }
 .practice button[aria-pressed=true] { background:#413582; color:white; }
 .practice pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:12px; background:#f1f0f7; border-radius:8px; font:14px/1.6 var(--mono); }
+
+.teaching-figure { display:grid; grid-template-columns:minmax(240px,360px) minmax(0,1fr); align-items:center; gap:16px; margin:12px 0; padding:10px 16px; background:#f3f8fb; border:1px solid #c9d7dc; border-radius:13px; color:#263347; }
+.teaching-figure svg { display:block; width:100%; height:auto; }
+.teaching-figure figcaption { line-height:1.65; font-size:14px; max-width:60ch; }
+.teaching-figure figcaption strong { display:block; font-size:16px; }
+#chapter .teaching-figure { grid-template-columns:1fr; gap:4px; }
+#chapter .teaching-figure svg { max-width:420px; }
+@media(max-width:680px){ .teaching-figure {grid-template-columns:1fr; gap:4px; padding:9px 12px;} }

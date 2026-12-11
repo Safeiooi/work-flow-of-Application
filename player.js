@@ -1,3 +1,4 @@
+import {drawPicture} from './illustrations.js';
 import { practice, autoplayOnEntry } from './practice.js';
 import './motion-topics.js';
 import { drawDiagram } from './diagram.js';
@@ -79,6 +80,9 @@ function markCurrent(container, selected) {
 function renderReading() {
   const { beat, topic, topicIndex } = steps[index];
   const copy = getBeatContent(beat, level);
+  const picture = ['order','net','api','sql','response','queue'][topicIndex];
+  const detail = { 'Routing / Auth':'api','Cache lookup':'cache','Cache miss':'cache','Cache fill':'cache','Transaction':'commit','Commit / Invalidate':'commit','Render':'screen' };
+  drawPicture(byId('picture'),detail[beat.tag] || picture);
   const lab = [0,1,2,3,5,7][topicIndex];
   practice(byId("practice"),level,index===20 ? 4 : index===23 ? 6 : lab,stop);
   ui.level.value = level;
