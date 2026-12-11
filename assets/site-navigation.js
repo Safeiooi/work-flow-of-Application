@@ -7,11 +7,12 @@ class SiteNavigation extends HTMLElement {
       ['/order.html#krapao', 'การ์ตูน 9 ฉาก'],
       ['/lesson.html', 'บทเรียน 28 จังหวะ'],
       ['/atlas.html', 'ห้องทดลองแอป'],
-      ['/mood-tone.html', 'ออกแบบ UX/UI']
+      ['/mood-tone.html', 'ออกแบบ UX/UI'],
+      ['/mockup.html', 'Mock up UI · Figma']
     ]
     const nav = document.createElement('nav')
     nav.setAttribute('aria-label', 'หน้าต่าง ๆ ของเว็บไซต์')
-    const icons = ['pay', 'order', 'comic', 'lesson', 'lab', 'design'];
+    const icons = ['pay', 'order', 'comic', 'lesson', 'lab', 'design', 'phone'];
     const links = destinations.map(([href, label], index) => {
       const link = document.createElement('a')
       link.href = href
@@ -46,6 +47,29 @@ class SiteNavigation extends HTMLElement {
     head.append(title, close)
     panel.append(head)
     this.append(bar, nav, panel)
+
+    // The home page (React app, #root) has its own theme button in its toolbar.
+    if (!document.getElementById('root')) {
+      const toggle = document.createElement('button')
+      toggle.type = 'button'
+      toggle.className = 'ds-theme-toggle'
+      toggle.innerHTML = '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+      const label = () => {
+        const dark = document.documentElement.dataset.theme === 'dark'
+        toggle.setAttribute('aria-label', dark ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด')
+        toggle.title = toggle.getAttribute('aria-label')
+      }
+      toggle.onclick = () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+        document.documentElement.dataset.theme = next
+        try { localStorage.setItem('wf-theme', next) } catch {}
+        label()
+        window.dispatchEvent(new CustomEvent('wf-theme', { detail: next }))
+      }
+      label()
+      this.classList.add('has-theme-toggle')
+      this.append(toggle)
+    }
 
     const mobile = matchMedia('(max-width: 700px)')
     function arrange() {

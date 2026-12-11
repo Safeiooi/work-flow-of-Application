@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F4EF">
+<meta name="description" content="Mock up UI Screen ของออเดอร์กะเพรา A1042 จาก Figma พร้อมเส้นโยงว่าแต่ละปุ่มพาไปหน้าไหน และส่งข้อมูลอะไรไปหลังบ้าน">
+<title>Mock up UI Screen · ออเดอร์ A1042 · kamphon</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('wf-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="/assets/design-system.css">
+<link rel="stylesheet" href="/assets/site-navigation.css">
+<link rel="stylesheet" href="/assets/mockup.css">
+<script defer src="/assets/site-navigation.js"></script>
+<script defer src="/assets/mockup.js"></script>
+</head>
+<body>
+<a class="mk-skip" href="#main">ข้ามไปเนื้อหา</a>
+<site-navigation></site-navigation>
+<main id="main" class="mk">
+
+<header class="mk-head">
+  <div class="mk-head-copy">
+    <h1>Mock up UI Screen<span>ออเดอร์ A1042 · กะเพรา 1 กล่อง 65 บาท</span></h1>
+    <p class="mk-lead">หน้าจอแอปสั่งอาหาร 8 หน้าจอ และจอของร้านอีก 1 จอ ออกแบบใน Figma เส้นสีบอกว่ากดปุ่มไหนแล้วไปหน้าไหน และข้อมูลอะไรถูกส่งไปหลังบ้าน เลขในวงกลมสีส้มตรงกับ 11 ขั้นใน<a href="/">แผนผังการชำระเงิน</a></p>
+    <p class="mk-actions">
+      <a class="mk-btn mk-btn-primary" href="#board">ดูแผ่นงาน Figma</a>
+      <a class="mk-btn" href="#screens">อ่านทีละหน้าจอ</a>
+    </p>
+  </div>
+  <ol class="mk-paths" aria-label="สองเส้นทางในแผ่นงาน">
+    <li><strong>ทางหลัก · ธนาคารอนุมัติ</strong><span>① เมนู → ② ตะกร้า → ③ ชำระเงิน → ④ รอผล → ⑤A สำเร็จ → ⑥A ติดตามออเดอร์</span></li>
+    <li class="mk-paths-err"><strong>ทางที่ธนาคารปฏิเสธ</strong><span>④ รอผล → ⑤B จ่ายไม่สำเร็จ → ⑥B เลือกวิธีจ่ายใหม่ → กลับไป ④ ด้วยออเดอร์เดิม</span></li>
+  </ol>
+</header>
+
+<section id="board" class="mk-board" aria-labelledby="board-title">
+  <div class="mk-board-bar">
+    <h2 id="board-title">แผ่นงาน Figma</h2>
+    <div class="mk-tabs" role="tablist" aria-label="รูปแบบการดู">
+      <button role="tab" id="tab-design" aria-controls="panel-board" aria-selected="true" data-view="design">แผ่นงาน<span class="mk-tab-more">พร้อมเส้นโยง</span></button>
+      <button role="tab" id="tab-proto" aria-controls="panel-board" aria-selected="false" tabindex="-1" data-view="proto">ลองกดตาม<span class="mk-tab-more"> (prototype)</span></button>
+      <button role="tab" id="tab-image" aria-controls="panel-board" aria-selected="false" tabindex="-1" data-view="image">ภาพนิ่ง</button>
+    </div>
+    <a class="mk-open" id="open-figma" href="https://www.figma.com/design/05gU3iR0LIUjhtTnRwTpfU/A1042-Mock-up-UI-Screen?node-id=0-1" target="_blank" rel="noopener">เปิดใน Figma <span aria-hidden="true">↗</span></a>
+  </div>
+  <div id="panel-board" class="mk-frame" role="tabpanel" aria-labelledby="tab-design" data-view="design">
+    <iframe id="figma-embed" title="แผ่นงาน Mock up UI Screen ใน Figma" loading="lazy" allowfullscreen></iframe>
+    <figure class="mk-still" hidden>
+      <img class="mk-only-light" src="/assets/mockup/board-light.webp" width="3200" height="2236" loading="lazy" alt="แผ่นงานภาพรวม: หน้าจอมือถือ 8 หน้าจอเรียงซ้ายไปขวา เส้นสีส้มโยงปุ่มไปหน้าถัดไป แถบหลังบ้านด้านล่างแสดง API ร้าน Payment Gateway ธนาคาร และ webhook จอร้านอยู่มุมซ้ายล่าง ตารางขั้น 11 ขั้นอยู่ด้านขวา">
+      <img class="mk-only-dark" src="/assets/mockup/board-dark.webp" width="3200" height="2236" loading="lazy" alt="แผ่นงานภาพรวมแบบโหมดมืด เนื้อหาเหมือนภาพสว่าง">
+      <figcaption>ภาพนิ่งของแผ่นงาน แตะภาพเพื่อเปิดขนาดเต็ม</figcaption>
+    </figure>
+  </div>
+  <p class="mk-hint" id="board-hint">ลากเพื่อเลื่อนดู ใช้ปุ่ม + และ − ของ Figma ซูม แผ่นงานเปลี่ยนเป็นภาพมืดเมื่อเปิดโหมดมืดของเว็บ ถ้ากรอบว่าง ให้ดูแท็บ “ภาพนิ่ง” หรือเปิดใน Figma</p>
+</section>
+
+<section class="mk-legend" aria-labelledby="legend-title">
+  <h2 id="legend-title">อ่านเส้นและเลขยังไง</h2>
+  <dl>
+    <div><dt><svg viewBox="0 0 64 16" aria-hidden="true"><path class="ln-flow" d="M2 8h52"/><path class="ln-flow" d="M50 3l6 5-6 5"/></svg>เส้นส้ม</dt><dd>กดปุ่มนี้แล้วไปหน้าถัดไป ป้ายบนเส้นบอกชื่อปุ่ม</dd></div>
+    <div><dt><svg viewBox="0 0 64 16" aria-hidden="true"><path class="ln-req" d="M2 8h52"/><path class="ln-req" d="M50 3l6 5-6 5"/></svg>เส้นน้ำเงิน</dt><dd>ข้อมูลที่ส่งไปหลังบ้าน เช่น <code>POST /orders</code></dd></div>
+    <div><dt><svg viewBox="0 0 64 16" aria-hidden="true"><path class="ln-res" d="M2 8h52"/><path class="ln-res" d="M50 3l6 5-6 5"/></svg>เส้นเขียว</dt><dd>ผลที่ตอบกลับมา และสิ่งที่หน้าจออ่านไปแสดง</dd></div>
+    <div><dt><svg viewBox="0 0 64 16" aria-hidden="true"><path class="ln-err" d="M2 8h52"/><path class="ln-err" d="M50 3l6 5-6 5"/></svg>เส้นแดงประ</dt><dd>ทางที่ธนาคารปฏิเสธ จ่ายไม่สำเร็จ</dd></div>
+    <div><dt><span class="mk-num">5</span>วงกลมส้ม</dt><dd>เลขขั้นเดียวกับแผนผัง 11 ขั้นบนหน้าแรก</dd></div>
+    <div><dt><span class="mk-sim">ปุ่ม</span>กรอบเส้นประ</dt><dd>ปุ่มจำลองคำตอบธนาคารไว้ลองทั้งสองทาง ไม่ใช่ปุ่มในแอปจริง</dd></div>
+  </dl>
+</section>
+
+<section id="screens" class="mk-screens" aria-labelledby="screens-title">
+  <h2 id="screens-title">แต่ละหน้าจอ กดแล้วไปไหน ส่งอะไรไปหลังบ้าน</h2>
+  <p class="mk-sub">ทุกหน้าจออยู่ในไฟล์ Figma เดียวกัน อ่านจากบนลงล่างตามลำดับที่ผู้ใช้เจอ</p>
+
+  <h3 class="mk-group">ทางหลัก · ธนาคารอนุมัติ</h3>
+  <ol class="mk-list">
+    <li class="mk-screen">
+      <img src="/assets/mockup/screen-1.webp" width="390" height="844" loading="lazy" alt="หน้าจอเมนูร้านครัวลุงชัย รายการกะเพราหมูสับไข่ดาว 65 บาท มีปุ่มบวก และปุ่มดูตะกร้าด้านล่าง">
+      <div>
+        <h4><span class="mk-badge">①</span>เมนูร้าน</h4>
+        <p>เลือกกะเพราหมูสับไข่ดาว รหัสเมนู M07 ตอนนี้ตะกร้ายังเก็บอยู่ในมือถือ ยังไม่มีอะไรส่งออกไป</p>
+        <dl class="mk-io">
+          <div><dt>ผู้ใช้กด</dt><dd>“ดูตะกร้า · 1 รายการ · ฿65”</dd></div>
+          <div><dt>ข้อมูล</dt><dd><code>cart = [ M07 × 1 ]</code> เก็บในเครื่อง</dd></div>
+          <div><dt>ไปที่</dt><dd>② ตะกร้า</dd></div>
+        </dl>
+        <p class="mk-steps"><a href="/#step=cart"><span class="mk-num">1</span>เลือกกะเพรา</a></p>
+      </div>
+    </li>
+    <li class="mk-screen">
+      <img src="/assets/mockup/screen-2.webp" width="390" height="844" loading="lazy" alt="หน้าจอตะกร้า ที่อยู่ส่ง กะเพรา 1 รายการ สรุปยอด 65 บาท และปุ่มยืนยันออเดอร์">
+      <div>
+        <h4><span class="mk-badge">②</span>ตะกร้า</h4>
+        <p>ตรวจที่อยู่และจำนวน แล้วยืนยัน มือถือส่งแค่รหัสเมนูกับจำนวน ราคาให้ร้านอ่านจากฐานข้อมูลเอง คนที่แก้ราคาในเครื่องจึงจ่ายถูกลงไม่ได้</p>
+        <dl class="mk-io">
+          <div><dt>ผู้ใช้กด</dt><dd>“ยืนยันออเดอร์ · ฿65”</dd></div>
+          <div><dt>ส่งไป</dt><dd>API ร้าน <code>POST /orders { menu: "M07", qty: 1 }</code></dd></div>
+          <div><dt>ตอบกลับ</dt><dd>ร้านบันทึก <code>A1042 · รอชำระ 65 บาท</code></dd></div>
+          <div><dt>ไปที่</dt><dd>③ ชำระเงิน</dd></div>
+        </dl>
+        <p class="mk-steps"><a href="/#step=order"><span class="mk-num">2</span>ยืนยันออเดอร์</a><a href="/#step=save"><span class="mk-num">3</span>บันทึกออเดอร์</a></p>
+      </div>
+    </li>
+    <li class="mk-screen">
+      <img src="/assets/mockup/screen-3.webp" width="390" height="844" loading="lazy" alt="หน้าจอชำระเงิน การ์ดออเดอร์ A1042 สถานะรอชำระ 65 บาท เลือกบัตร Visa และปุ่มจ่าย 65 บาท">
+      <div>
+        <h4><span class="mk-badge">③</span>ชำระเงิน</h4>
+        <p>การ์ดด้านบนแสดง A1042 กับยอดที่ร้านตอบกลับมา ไม่ใช่ยอดที่มือถือคิดเอง ผู้ใช้เลือกบัตรแล้วกดจ่าย</p>
+        <dl class="mk-io">
+          <div><dt>ผู้ใช้กด</dt><dd>“จ่าย ฿65” ด้วย Visa •••• 4821</dd></div>
+          <div><dt>ส่งไป</dt><dd>Payment Gateway <code>POST /payments A1042 · THB 65</code></dd></div>
+          <div><dt>ตอบกลับ</dt><dd>รายการชำระ <code>P81</code></dd></div>
+          <div><dt>ไปที่</dt><dd>④ รอผลธนาคาร</dd></div>
+        </dl>
+        <p class="mk-steps"><a href="/#step=pay"><span class="mk-num">4</span>แตะจ่ายเงิน</a></p>
+      </div>
+    </li>
+    <li class="mk-screen">
+      <img src="/assets/mockup/screen-4.webp" width="390" height="844" loading="lazy" alt="หน้าจอรอผลจากธนาคาร วงแหวนกำลังโหลด รายการขั้นที่ผ่านแล้ว และกรอบเส้นประมีปุ่มจำลองธนาคารอนุมัติกับธนาคารปฏิเสธ">
+      <div>
+        <h4><span class="mk-badge">④</span>รอผลธนาคาร</h4>
+        <p>Payment Gateway ขออนุมัติวงเงินกับธนาคารผู้ออกบัตร หน้านี้ไม่มีปุ่มจ่ายซ้ำ มีแค่ “ตรวจสถานะอีกครั้ง” ถ้าปิดแอปไป ร้านยังรู้ผลจาก webhook</p>
+        <dl class="mk-io">
+          <div><dt>หลังบ้าน</dt><dd>Gateway → ธนาคาร <code>authorize P81 · 65.00</code></dd></div>
+          <div><dt>ทางแยก</dt><dd>อนุมัติ → ⑤A · ปฏิเสธ → ⑤B (ลองได้ที่กรอบเส้นประ)</dd></div>
+        </dl>
+        <p class="mk-steps"><a href="/#step=authorize"><span class="mk-num">5</span>ขออนุมัติวงเงิน</a><a href="/#step=bank"><span class="mk-num">6</span>อนุมัติวงเงิน?</a></p>
+      </div>
+    </li>
+    <li class="mk-screen">
+      <img src="/assets/mockup/screen-5a.webp" width="390" height="844" loading="lazy" alt="หน้าจอชำระเงินสำเร็จ เครื่องหมายถูกสีเขียว ใบยืนยันการชำระ 65 บาท และปุ่มติดตามออเดอร์">
+      <div>
+        <h4><span class="mk-badge">⑤A</span>ชำระสำเร็จ</h4>
+        <p>Gateway เรียกเก็บเงินแล้วส่ง webhook ถึงร้าน ร้านตรวจลายเซ็นกับยอด แล้วบันทึกว่า paid เพียงครั้งเดียว หน้าจอแสดงใบยืนยันหลังอ่านสถานะนี้</p>
+        <dl class="mk-io">
+          <div><dt>หลังบ้าน</dt><dd>webhook <code>payment.succeeded · P81</code></dd></div>
+          <div><dt>ผู้ใช้กด</dt><dd>“ติดตามออเดอร์”</dd></div>
+          <div><dt>ไปที่</dt><dd>⑥A ติดตามออเดอร์</dd></div>
+        </dl>
+        <p class="mk-steps"><a href="/#step=capture"><span class="mk-num">7</span>เรียกเก็บเงิน</a><a href="/#step=receipt"><span class="mk-num">9</span>รับใบยืนยัน</a></p>
+      </div>
+    </li>
+    <li class="mk-screen">
+      <img src="/assets/mockup/screen-6a.webp" width="390" height="844" loading="lazy" alt="หน้าจอติดตามออเดอร์ A1042 การ์ดสีม่วงบอกเวลาถึงประมาณ 12:30 ไทม์ไลน์ชำระแล้วและครัวรับออเดอร์">
+      <div>
+        <h4><span class="mk-badge">⑥A</span>ติดตามออเดอร์</h4>
+        <p>แอปถามสถานะจากร้าน ร้านตอบว่าชำระแล้วและครัวรับ M07 × 1 แล้ว จอของร้านก็เปลี่ยนสถานะพร้อมกัน</p>
+        <dl class="mk-io">
+          <div><dt>ส่งไป</dt><dd>API ร้าน <code>GET /orders/A1042</code></dd></div>
+          <div><dt>ตอบกลับ</dt><dd><code>paid · kitchen.accepted</code></dd></div>
+          <div><dt>ผู้ใช้กด</dt><dd>“กลับไปหน้าร้าน” → ①</dd></div>
+        </dl>
+        <p class="mk-steps"><a href="/#step=paid"><span class="mk-num">8</span>ยืนยันยอดให้ครัว</a></p>
+      </div>
+    </li>
+  </ol>
+
+  <h3 class="mk-group mk-group-err">ทางที่ธนาคารปฏิเสธ</h3>
+  <ol class="mk-list">
+    <li class="mk-screen">
+      <img src="/assets/mockup/screen-5b.webp" width="390" height="844" loading="lazy" alt="หน้าจอธนาคารปฏิเสธรายการ เครื่องหมายกากบาทสีแดง เหตุผลที่พบบ่อย การ์ดออเดอร์ A1042 ยังรอชำระ และปุ่มเลือกวิธีจ่ายใหม่">
+      <div>
+        <h4><span class="mk-badge mk-badge-err">⑤B</span>จ่ายไม่สำเร็จ</h4>
+        <p>ยังไม่มีการตัดเงิน ออเดอร์ A1042 ยังรอชำระอยู่ หน้าจอบอกเหตุผลที่พบบ่อยและทางไปต่อ ไม่ทิ้งผู้ใช้ไว้กับข้อความ error</p>
+        <dl class="mk-io">
+          <div><dt>หลังบ้าน</dt><dd>webhook <code>payment.failed · P81</code> ร้านบันทึกว่าครั้งนี้ไม่สำเร็จ</dd></div>
+          <div><dt>ผู้ใช้กด</dt><dd>“เลือกวิธีจ่ายใหม่” → ⑥B หรือ “ยกเลิกออเดอร์” → ①</dd></div>
+        </dl>
+        <p class="mk-steps"><a href="/#step=decline"><span class="mk-num">10</span>แจ้งผลปฏิเสธ</a></p>
+      </div>
+    </li>
+    <li class="mk-screen">
+      <img src="/assets/mockup/screen-6b.webp" width="390" height="844" loading="lazy" alt="หน้าจอเลือกวิธีจ่ายใหม่ แถบแจ้งว่าใช้ออเดอร์เดิม A1042 บัตร Visa ถูกปิดไว้ เลือก Mastercard และปุ่มจ่าย 65 บาทด้วย Mastercard">
+      <div>
+        <h4><span class="mk-badge mk-badge-err">⑥B</span>เลือกวิธีจ่ายใหม่</h4>
+        <p>บัตรที่ถูกปฏิเสธถูกปิดไว้พร้อมเวลา ผู้ใช้เลือกบัตรอื่น ระบบเปิดรายการชำระใหม่ให้ออเดอร์เดิม ไม่สร้างออเดอร์ซ้ำ</p>
+        <dl class="mk-io">
+          <div><dt>ผู้ใช้กด</dt><dd>“จ่าย ฿65 ด้วย Mastercard”</dd></div>
+          <div><dt>ส่งไป</dt><dd>Payment Gateway <code>POST /payments A1042 · ครั้งที่ 2</code> → <code>P82</code></dd></div>
+          <div><dt>ไปที่</dt><dd>กลับไป ④ รอผลธนาคารรอบใหม่</dd></div>
+        </dl>
+        <p class="mk-steps"><a href="/#step=retry"><span class="mk-num">11</span>เลือกวิธีจ่ายใหม่</a></p>
+      </div>
+    </li>
+  </ol>
+
+  <h3 class="mk-group">จอของร้าน</h3>
+  <figure class="mk-dash">
+    <img src="/assets/mockup/merchant-dashboard.webp" width="1440" height="800" loading="lazy" alt="จอร้านครัวลุงชัย ตารางออเดอร์ล่าสุดไฮไลต์แถว A1042 สถานะชำระแล้วและครัวรับแล้ว ด้านขวาเป็นบันทึกเหตุการณ์ 12:01 ถึง 12:05">
+    <figcaption>
+      <h4><span class="mk-badge">⑦</span>จอร้าน · ร้านเห็นอะไรบ้าง</h4>
+      <p>แถว A1042 ขึ้นจอตอนร้านบันทึกออเดอร์ (ขั้น 3) และเปลี่ยนเป็น “ชำระแล้ว · ครัวรับแล้ว” เมื่อ webhook มาถึง (ขั้น 8) บันทึกเหตุการณ์ด้านขวาเรียงจาก <code>12:01 POST /orders</code> ถึง <code>12:05 kitchen.accepted</code> ตัวเลขยอดขายบนจอนี้เป็นค่าตัวอย่างประกอบภาพ</p>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="data-flow" class="mk-flow" aria-labelledby="flow-title">
+  <h2 id="flow-title">ข้อมูลไหลไปไหน หลังกดยืนยันออเดอร์</h2>
+  <p class="mk-sub">ส่วนนี้คือแถบ “หลังบ้าน” ใต้หน้าจอในแผ่นงาน ผู้ใช้ไม่เห็น แต่ทุกหน้าจอรอผลจากที่นี่</p>
+  <ol class="mk-chain">
+    <li><img src="/assets/visuals/icons/phone.svg" width="40" height="40" alt=""><strong>มือถือ</strong><code>M07 × 1</code></li>
+    <li><img src="/assets/visuals/icons/server.svg" width="40" height="40" alt=""><strong>API ร้าน + ฐานข้อมูล</strong><code>A1042 · 65 บาท</code></li>
+    <li><img src="/assets/visuals/icons/gate.svg" width="40" height="40" alt=""><strong>Payment Gateway</strong><code>P81 · THB 65</code></li>
+    <li><img src="/assets/visuals/icons/bank.svg" width="40" height="40" alt=""><strong>ธนาคาร</strong><code>อนุมัติ / ปฏิเสธ</code></li>
+    <li><img src="/assets/visuals/icons/send.svg" width="40" height="40" alt=""><strong>webhook ถึงร้าน</strong><code>payment.succeeded</code></li>
+    <li><img src="/assets/visuals/icons/queue.svg" width="40" height="40" alt=""><strong>ครัว + หน้าจอ</strong><code>paid · ครัวรับ</code></li>
+  </ol>
+  <p class="mk-branch"><strong>ถ้าธนาคารปฏิเสธ</strong> webhook จะเป็น <code>payment.failed</code> ออเดอร์ A1042 ยังรอชำระ และการจ่ายรอบใหม่ได้รายการ <code>P82</code> กับออเดอร์เดิม</p>
+</section>
+
+<section class="mk-why" aria-labelledby="why-title">
+  <h2 id="why-title">ทำไมหน้าจอออกแบบแบบนี้</h2>
+  <ul>
+    <li><strong>ราคามาจากร้าน ไม่ใช่จากมือถือ</strong> หน้าตะกร้าส่งแค่รหัสเมนูกับจำนวน ยอดบนหน้าชำระเงินคือยอดที่ร้านบันทึกไว้แล้ว</li>
+    <li><strong>หน้ารอผลไม่มีปุ่มจ่ายซ้ำ</strong> กดซ้ำตอนเน็ตช้าอาจกลายเป็นตัดเงินสองครั้ง ร้านเชื่อผลจาก webhook ไม่ได้เชื่อแค่หน้าจอ</li>
+    <li><strong>จ่ายไม่สำเร็จแล้วไปต่อได้</strong> ออเดอร์เดิมยังอยู่ ผู้ใช้เปลี่ยนบัตรได้ในหน้าถัดไป และบัตรที่ถูกปฏิเสธถูกปิดไว้ให้เห็นเหตุผล</li>
+    <li><strong>ร้านเห็นสถานะเดียวกับลูกค้า</strong> จอร้านกับหน้าติดตามออเดอร์อ่านสถานะ A1042 จากที่เดียวกัน</li>
+  </ul>
+  <p class="mk-ref">ระบบชำระเงินจริงใช้ลำดับเดียวกันนี้ อ่านต่อได้ที่เอกสารของ Stripe เรื่อง <a href="https://docs.stripe.com/payments/paymentintents/lifecycle" target="_blank" rel="noopener">สถานะของการชำระเงิน</a> และ <a href="https://docs.stripe.com/webhooks" target="_blank" rel="noopener">webhook</a></p>
+</section>
+
+<footer class="mk-foot">
+  <p>หน้าจอทั้งหมดออกแบบขึ้นใหม่สำหรับบทเรียนนี้ ไม่ใช่ภาพจากแอปจริง ชื่อร้าน บัตร และยอดเงินเป็นข้อมูลตัวอย่าง · <a href="https://www.figma.com/design/05gU3iR0LIUjhtTnRwTpfU/A1042-Mock-up-UI-Screen?node-id=0-1" target="_blank" rel="noopener">ไฟล์ Figma</a></p>
+</footer>
+</main>
+</body>
+</html>

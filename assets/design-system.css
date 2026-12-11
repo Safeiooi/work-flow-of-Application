@@ -1,0 +1,108 @@
+/* Shared design layer for every page: fonts, colour tokens (light + dark), base type.
+   Pages keep their own layout CSS; colours there point at these --ds-* tokens.
+   Palette follows the Figma mock-up board: warm paper, white cards, violet for actions,
+   orange-red only for the numbered step markers. */
+
+@font-face{font-family:Prompt;font-style:normal;font-weight:500 800;font-display:swap;src:url(/assets/fonts/prompt-thai-600-normal.woff2) format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Prompt;font-style:normal;font-weight:500 800;font-display:swap;src:url(/assets/fonts/prompt-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Sarabun;font-style:normal;font-weight:300 500;font-display:swap;src:url(/assets/fonts/sarabun-thai-400-normal.woff2) format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Sarabun;font-style:normal;font-weight:300 500;font-display:swap;src:url(/assets/fonts/sarabun-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Sarabun;font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/sarabun-thai-600-normal.woff2) format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Sarabun;font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/sarabun-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  color-scheme:light;
+  --ds-font-body:Sarabun,"Leelawadee UI",Tahoma,sans-serif;
+  --ds-font-head:Prompt,Sarabun,"Leelawadee UI",Tahoma,sans-serif;
+  --ds-font-mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;
+
+  --ds-bg:#F7F4EF;          /* page */
+  --ds-surface:#FFFFFF;     /* cards */
+  --ds-surface-2:#F2EEE7;   /* quiet fill inside cards */
+  --ds-surface-3:#E7E1D7;
+  --ds-tint:#EEEAFE;        /* violet wash: selected rows, info */
+  --ds-tint-strong:#DCD5FB;
+  --ds-band:#EAE5FB;        /* page heroes, one treatment everywhere */
+  --ds-on-band:#1F1D2B;
+  --ds-on-band-muted:#4E4A63;
+
+  --ds-ink:#1F1D2B;
+  --ds-muted:#5C596B;
+  --ds-faint:#8A8798;
+  --ds-line:#E3DED5;
+  --ds-line-strong:#B4AEA3;
+
+  --ds-accent:#5843D8;      /* links, active text */
+  --ds-accent-bg:#6E5AE6;   /* primary buttons, current state */
+  --ds-accent-bg-hover:#5843D8;
+  --ds-on-accent:#FFFFFF;
+  --ds-marker:#C9431E;      /* numbered step markers only */
+  --ds-on-marker:#FFFFFF;
+
+  --ds-hl:#F9DE84;          /* highlight fill (was lime) */
+  --ds-hl-line:#D9B33F;
+  --ds-pink-soft:#FCE8F4;
+  --ds-pink:#F0A6D6;
+  --ds-pink-text:#9C2F72;
+  --ds-good:#1F7A55;
+  --ds-good-soft:#E4F4EB;
+  --ds-bad:#C2373C;
+  --ds-bad-soft:#FDECEC;
+  --ds-warm-soft:#FDF0E4;
+
+  --ds-shadow-hard:#1F1D2B;
+  --ds-shadow:0 1px 2px rgb(31 29 43/.05),0 6px 18px rgb(31 29 43/.06);
+  --ds-r-s:6px;
+  --ds-r-m:12px;
+  --ds-r-l:20px;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --ds-bg:#141416;
+  --ds-surface:#1E1E22;
+  --ds-surface-2:#26262B;
+  --ds-surface-3:#303036;
+  --ds-tint:#262236;
+  --ds-tint-strong:#342E52;
+  --ds-band:#211E2E;
+  --ds-on-band:#F3F2F7;
+  --ds-on-band-muted:#B8B5C6;
+
+  --ds-ink:#F3F2F7;
+  --ds-muted:#B0AEBB;
+  --ds-faint:#7E7C89;
+  --ds-line:#34343B;
+  --ds-line-strong:#5A5A63;
+
+  --ds-accent:#B3A8FF;
+  --ds-accent-bg:#6E5AE6;
+  --ds-accent-bg-hover:#7F6CF0;
+  --ds-on-accent:#FFFFFF;
+  --ds-marker:#C9431E;
+  --ds-on-marker:#FFFFFF;
+
+  --ds-hl:#3B3418;
+  --ds-hl-line:#8C7630;
+  --ds-pink-soft:#33202C;
+  --ds-pink:#6B3557;
+  --ds-pink-text:#F3A6D6;
+  --ds-good:#7DD3A8;
+  --ds-good-soft:#1A2B22;
+  --ds-bad:#FF8A8C;
+  --ds-bad-soft:#351D20;
+  --ds-warm-soft:#2E241B;
+
+  --ds-shadow-hard:#000000;
+  --ds-shadow:0 1px 2px rgb(0 0 0/.4);
+}
+
+/* Illustrations from /assets/visuals are drawn for light paper; keep them on a light card in dark mode. */
+:root[data-theme=dark] img[src*="/assets/visuals/"]:not([src*="/icons/"]){background:#F7F4EF;border-radius:var(--ds-r-m)}
+:root[data-theme=dark] img[src*="/assets/visuals/icons/"]{filter:invert(.92) hue-rotate(180deg)}
+
+/* Theme toggle that lives in the shared top navigation */
+.ds-theme-toggle{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;padding:0!important;border:1px solid var(--ds-line)!important;border-radius:var(--ds-r-s)!important;background:var(--ds-surface)!important;color:var(--ds-ink)!important;cursor:pointer}
+.ds-theme-toggle:hover{background:var(--ds-surface-2)!important}
+.ds-theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ds-theme-toggle .sun,:root[data-theme=dark] .ds-theme-toggle .moon{display:none}
+:root[data-theme=dark] .ds-theme-toggle .sun{display:block}

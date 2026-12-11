@@ -1,31 +1,23 @@
+/* Core colours come from /assets/design-system.css (shared by every page). */
 :root {
-  --bg: #f7f6f1;
-  --surface: #fffefa;
-  --soft: #eeeae1;
-  --ink: #272821;
-  --muted: #575a50;
-  --line: #888a7c;
-  --border: #cccdbf;
-  --accent: #dc461c;
-  --grid: #dadbcf;
-  --mask: #eae9dfb8;
-  --good: #345a45;
-  --bad: #874d47;
+  --bg: var(--ds-bg, #f7f4ef);
+  --surface: var(--ds-surface, #ffffff);
+  --soft: var(--ds-surface-2, #f2eee7);
+  --ink: var(--ds-ink, #1f1d2b);
+  --muted: var(--ds-muted, #5c596b);
+  --line: var(--ds-line-strong, #b4aea3);
+  --border: var(--ds-line, #e3ded5);
+  --accent: #c9431e;
+  --grid: #e3ded5;
+  --mask: #efeae2b8;
+  --good: var(--ds-good, #1f7a55);
+  --bad: var(--ds-bad, #c2373c);
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --bg: #191b18;
-  --surface: #22251f;
-  --soft: #2b3029;
-  --ink: #f3f2e8;
-  --muted: #c0c4b5;
-  --line: #969c8b;
-  --border: #50564b;
-  --accent: #ff673e;
-  --grid: #404539;
-  --mask: #151811b8;
-  --good: #b1d6b9;
-  --bad: #f3b8aa;
+  --accent: #ff7a50;
+  --grid: #303036;
+  --mask: #141416b8;
   color-scheme: dark;
 }
 * {
