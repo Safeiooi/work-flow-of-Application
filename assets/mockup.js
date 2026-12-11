@@ -1,5 +1,6 @@
-// /mockup.html: screen map, click-through prototype and the screen-by-screen list.
-// Screens come from mockup-screens.js, shared with the print deck.
+// /mockup.html: screen map, click-through prototype, the Figma file and the screen-by-screen list.
+// Screens come from mockup-screens.js, shared with the print deck. The Figma embed follows the
+// site theme: Light page 0:1 or Dark page 9:157.
 import { screens, byId, frameHTML } from './mockup-screens.js';
 
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -54,6 +55,32 @@ proto.addEventListener('click', e => {
 });
 showScreen('A01', false, false);
 
+// Figma file
+const FIGMA = {
+  file: '05gU3iR0LIUjhtTnRwTpfU', name: 'Hotel-Licensing-Mock-up', host: 'work-flow-of-application',
+  light: { page: '0-1', start: '57-3' }, dark: { page: '9-157', start: '60-292' }
+};
+const frame = document.getElementById('figma-embed');
+const open = document.getElementById('open-figma');
+const hint = document.getElementById('board-hint');
+const theme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+const figmaBase = kind => `https://www.figma.com/${kind}/${FIGMA.file}/${FIGMA.name}`;
+const figmaDesign = () => `${figmaBase('design')}?node-id=${FIGMA[theme()].page}`;
+const figmaProto = () => { const s = FIGMA[theme()].start; return `${figmaBase('proto')}?node-id=${s}&starting-point-node-id=${s.replace('-', '%3A')}`; };
+const figmaEmbed = () => `https://embed.figma.com/design/${FIGMA.file}/${FIGMA.name}?node-id=${FIGMA[theme()].page}&embed-host=${FIGMA.host}&theme=${theme()}&footer=false&page-selector=false`;
+const hints = {
+  map: () => 'หน้าจอชุดนี้วาดด้วย HTML จากข้อมูลชุดเดียวกับเอกสาร PDF และไฟล์ Figma ไม่ใช่ภาพจากระบบจริง กดรหัสหน้าจอเพื่ออ่านรายละเอียดด้านล่าง',
+  proto: () => 'กดปุ่มด้านขวาเพื่อไปหน้าถัดไป ปุ่ม “มุมมองเจ้าหน้าที่” สลับไปดูฝั่งผู้อนุญาต ทุกหน้าจอเป็นการสาธิตด้วยข้อมูลสมมติ',
+  figma: () => `ไฟล์ Figma มีหน้าจอชุดเดียวกัน แสดงหน้า ${theme() === 'dark' ? 'Dark' : 'Light'} ตามโหมดของเว็บ ลากเพื่อเลื่อนดู ถ้ากรอบว่าง ให้กด “เปิดใน Figma” หรือ <a href="${figmaProto()}" target="_blank" rel="noopener">ลองกดตามเส้นทางใน Figma</a>`
+};
+function syncFigma() {
+  open.href = figmaDesign();
+  const view = panel.dataset.view;
+  hint.innerHTML = hints[view]();
+  if (view === 'figma' && frame.getAttribute('src') !== figmaEmbed()) frame.setAttribute('src', figmaEmbed());
+}
+new MutationObserver(syncFigma).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
 // Tabs
 const panel = document.getElementById('panel-board');
 const tabs = [...document.querySelectorAll('.mk-tabs [role=tab]')];
@@ -63,6 +90,8 @@ function select(tab, focus) {
   panel.setAttribute('aria-labelledby', tab.id);
   map.hidden = tab.dataset.view !== 'map';
   proto.hidden = tab.dataset.view !== 'proto';
+  frame.hidden = tab.dataset.view !== 'figma';
+  syncFigma();
   if (focus) tab.focus();
 }
 tabs.forEach((tab, i) => {
@@ -72,3 +101,4 @@ tabs.forEach((tab, i) => {
     if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
   });
 });
+syncFigma();

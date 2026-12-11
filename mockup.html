@@ -41,13 +41,16 @@
     <div class="mk-tabs" role="tablist" aria-label="รูปแบบการดู">
       <button role="tab" id="tab-map" aria-controls="panel-board" aria-selected="true" data-view="map">แผนผัง</button>
       <button role="tab" id="tab-proto" aria-controls="panel-board" aria-selected="false" tabindex="-1" data-view="proto">ลองกดตาม</button>
+      <button role="tab" id="tab-figma" aria-controls="panel-board" aria-selected="false" tabindex="-1" data-view="figma">ไฟล์ Figma</button>
     </div>
+    <a class="mk-open" id="open-figma" href="https://www.figma.com/design/05gU3iR0LIUjhtTnRwTpfU/Hotel-Licensing-Mock-up?node-id=0-1" target="_blank" rel="noopener">เปิดใน Figma <span aria-hidden="true">↗</span></a>
   </div>
   <div id="panel-board" class="mk-frame mk-panel" role="tabpanel" aria-labelledby="tab-map" data-view="map">
     <div id="board-map" class="mk-map"></div>
     <div id="board-proto" class="mk-proto" hidden></div>
+    <iframe id="figma-embed" title="ไฟล์ต้นแบบ UI ระบบขอใบอนุญาตโรงแรมใน Figma" loading="lazy" allowfullscreen hidden></iframe>
   </div>
-  <p class="mk-hint">หน้าจอชุดนี้วาดด้วย HTML จากข้อมูลชุดเดียวกับเอกสาร PDF ไม่ใช่ภาพจากระบบจริง ไฟล์ Figma ของกรณีศึกษานี้ยังไม่ได้อัปเดต จึงยังไม่ฝังไว้ในหน้านี้</p>
+  <p class="mk-hint" id="board-hint">หน้าจอชุดนี้วาดด้วย HTML จากข้อมูลชุดเดียวกับเอกสาร PDF และไฟล์ Figma ไม่ใช่ภาพจากระบบจริง กดรหัสหน้าจอเพื่ออ่านรายละเอียดด้านล่าง</p>
 </section>
 
 <section class="mk-legend" aria-labelledby="legend-title">
@@ -95,7 +98,7 @@
 </section>
 
 <footer class="mk-foot">
-  <p>หน้าจอทั้งหมดออกแบบขึ้นใหม่สำหรับกรณีศึกษา ไม่ใช่ภาพจากระบบราชการ ไม่มีตรา ลายเซ็น QR หรือเลขบัญชีจริง · <a href="/assets/mockup/hotel-licensing-presentation.pdf" target="_blank" rel="noopener">เอกสารนำเสนอ PDF (16:9, 14 หน้า)</a></p>
+  <p>หน้าจอทั้งหมดออกแบบขึ้นใหม่สำหรับกรณีศึกษา ไม่ใช่ภาพจากระบบราชการ ไม่มีตรา ลายเซ็น QR หรือเลขบัญชีจริง · <a href="/assets/mockup/hotel-licensing-presentation.pdf" target="_blank" rel="noopener">เอกสารนำเสนอ PDF (16:9, 14 หน้า)</a> · <a href="https://www.figma.com/design/05gU3iR0LIUjhtTnRwTpfU/Hotel-Licensing-Mock-up?node-id=0-1" target="_blank" rel="noopener">ไฟล์ Figma</a></p>
 </footer>
 </main>
 </body>

@@ -45,7 +45,7 @@ function render(focusTarget) {
       el('b', { textContent: draft ? 'บันทึกแบบร่างแล้ว' : 'บันทึกแล้ว' })),
       el('p', { textContent: draft ? 'ยังไม่ทราบพื้นที่ ระบบแสดงทั้งเส้นทางแจ้งจัดตั้งและใบอนุญาตไว้ก่อน' : `พื้นที่ ${area} ตร.ม. · ${Number(area) <= 200 ? 'แจ้งจัดตั้งสถานที่จำหน่ายอาหาร' : 'ขอใบอนุญาตจัดตั้งสถานที่จำหน่ายอาหาร'}` }),
       el('p', { textContent: `เลขอ้างอิง ${ref}${attempts > 1 ? ` · ส่ง ${attempts} ครั้ง ได้คำขอเดียว` : ''}` }),
-      el('a', { href: './mockup.html#A05', textContent: 'ดูหน้าจอขั้นถัดไป: เอกสาร →' }));
+      el('a', { href: './mockup.html#screen-A05', textContent: 'ดูหน้าจอขั้นถัดไป: เอกสาร →' }));
   }
   if (focusTarget) screen.querySelector(focusTarget)?.focus();
 }

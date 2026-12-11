@@ -19,7 +19,7 @@
 | ข้อกำหนดและสถานะ | `lesson.html`, `player.js`, `motion-topics.js` | 28 เหตุการณ์ใน 6 หัวข้อ และสถานะ 14 ค่า |
 | ทดลองระบบ | `atlas.html`, `sandbox.js` | แบบประเมินใบอนุญาต แดชบอร์ดผู้ยื่นและเจ้าหน้าที่ แนวทางพัฒนา 8 ขั้น และความเสี่ยง |
 | ออกแบบ UX/UI ภาครัฐ | `mood-tone.html`, `assets/ux-recovery.js` | กระบวนการออกแบบ 9 ขั้น กติกา UX ชุดสี และข้อกำหนดความปลอดภัย |
-| ต้นแบบ UI | `mockup.html`, `assets/mockup-screens.js` | หน้าจอ A01–A11 และ O01–O04 พร้อมต้นแบบกดลองได้ |
+| ต้นแบบ UI | `mockup.html`, `assets/mockup-screens.js` | หน้าจอ A01–A11 และ O01–O04 พร้อมต้นแบบกดลองได้ และไฟล์ Figma ที่ฝังไว้ |
 | สรุปคำตอบ 4 ข้อ | `hotel-exercise.html` | คำตอบฉบับย่อและไฟล์นำเสนอ |
 
 ## ตรรกะที่ทดสอบได้
@@ -33,6 +33,13 @@ npm test        # กฎ T01–T11 และสถานะ T13–T17
 npm run dev     # เปิดเว็บที่ http://localhost:5173
 npm run build   # ตรวจชนิดข้อมูลแล้วสร้างไฟล์ใน dist
 ```
+
+## ไฟล์ Figma
+
+[ไฟล์ต้นแบบ UI ใน Figma](https://www.figma.com/design/05gU3iR0LIUjhtTnRwTpfU/Hotel-Licensing-Mock-up?node-id=0-1) มีหน้า Light และ Dark
+แต่ละหน้ามีปก เส้นทางหน้าจอ ชุดสีและคอมโพเนนต์ หน้าจอผู้ประกอบการ A01–A11 และหน้าจอเจ้าหน้าที่ O01–O04 กด Present เพื่อลองตาม flow
+หน้าจอใช้ข้อความชุดเดียวกับ `assets/mockup-screens.js` ถ้าแก้หน้าจอในเว็บ ให้แก้ใน Figma ให้ตรงกันด้วย
+งานต้นแบบอาหาร A1042 เดิมเก็บไว้ในหน้า “Archive” ของไฟล์เดียวกัน
 
 ## เอกสารนำเสนอ PDF
 

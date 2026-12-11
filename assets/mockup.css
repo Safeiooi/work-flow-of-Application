@@ -165,4 +165,4 @@ code{font:.82em/1.5 var(--ds-font-mono);padding:.08em .4em;border-radius:5px;bac
 .mk-legend .ui-chip{font-size:13px}
 @media (max-width:860px){.mk-proto{grid-template-columns:1fr}.mk-screen.wide{grid-template-columns:1fr}}
 @media (max-width:640px){.mk-screen,.mk-screen.wide{grid-template-columns:1fr}.mk-screen>.ui-frame{max-width:340px;min-height:0}}
-.mk-map[hidden],.mk-proto[hidden]{display:none}
+.mk-map[hidden],.mk-proto[hidden],.mk-frame iframe[hidden]{display:none}
