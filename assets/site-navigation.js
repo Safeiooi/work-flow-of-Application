@@ -18,11 +18,55 @@ class SiteNavigation extends HTMLElement {
       nav.append(link)
       return link
     })
-    this.append(nav)
+    const bar = document.createElement('div')
+    bar.className = 'site-menu-bar'
+    const trigger = document.createElement('button')
+    trigger.type = 'button'
+    trigger.textContent = '☰　เมนู'
+    trigger.setAttribute('aria-haspopup', 'dialog')
+    trigger.setAttribute('aria-controls', 'site-menu-panel')
+    trigger.setAttribute('aria-expanded', 'false')
+    const current = document.createElement('span')
+    bar.append(trigger, current)
+
+    const panel = document.createElement('dialog')
+    panel.id = 'site-menu-panel'
+    panel.setAttribute('aria-label', 'เมนูเว็บไซต์')
+    const head = document.createElement('header')
+    const title = document.createElement('strong')
+    title.textContent = 'เมนูเว็บไซต์'
+    const close = document.createElement('button')
+    close.type = 'button'
+    close.textContent = 'ปิด ×'
+    head.append(title, close)
+    panel.append(head)
+    this.append(bar, nav, panel)
+
+    const mobile = matchMedia('(max-width: 700px)')
+    function arrange() {
+      if (panel.open) panel.close()
+      if (mobile.matches) panel.append(nav)
+      else panel.before(nav)
+    }
+    trigger.onclick = () => {
+      panel.showModal()
+      trigger.setAttribute('aria-expanded', 'true')
+      close.focus()
+    }
+    close.onclick = () => panel.close()
+    panel.onclose = () => trigger.setAttribute('aria-expanded', 'false')
+    panel.onclick = event => {
+      if (event.target.closest('a') || event.clientX > panel.getBoundingClientRect().right)
+        panel.close()
+    }
+    arrange()
+    mobile.addEventListener('change', arrange)
     const select = (href) => {
       const active = links.find(link => link.getAttribute('href') === href) || links[0]
       links.forEach(link => link.removeAttribute('aria-current'))
       active.setAttribute('aria-current', href.includes('#') ? 'location' : 'page')
+      current.textContent = active.textContent
+      if (mobile.matches) return
       const x = active.offsetLeft - nav.offsetLeft
       if (x < nav.scrollLeft || x + active.offsetWidth > nav.scrollLeft + nav.clientWidth)
         nav.scrollLeft = x - (nav.clientWidth - active.offsetWidth) / 2
