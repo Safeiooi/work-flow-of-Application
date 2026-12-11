@@ -6,6 +6,9 @@
 <!-- Print source for /assets/mockup/hotel-licensing-presentation.pdf (16:9, 14 slides).
      Serve the repo root over HTTP so /assets paths and fonts resolve, then print with headless Chrome.
      Screen frames come from /assets/mockup-screens.js, the same data as /mockup.html. See docs/print/README.md. -->
+<!-- ?lang=en prints the English deck (assets/mockup/hotel-licensing-presentation.en.pdf). -->
+<script>if(new URLSearchParams(location.search).get('lang')==='en'){document.documentElement.lang='en';document.title='Hotel Business Licensing · Candidate Exercise (English)'}</script>
+<script defer src="/assets/i18n/deck.js"></script><script defer src="/assets/i18n-page.js"></script>
 <link rel="stylesheet" href="/assets/design-system.css">
 <link rel="stylesheet" href="/assets/ui-frame.css">
 <style>

@@ -1,7 +1,8 @@
-import { L } from './i18n.js';
+import { L, isEn } from './i18n.js';
 // /mockup.html: screen map, click-through prototype, the Figma file and the screen-by-screen list.
 // Screens come from mockup-screens.js, shared with the print deck. The Figma embed follows the
-// site theme: Light page 0:1 or Dark page 9:157.
+// site theme: Light page 0:1 or Dark page 9:157. English visitors see the English copy, a
+// section at the bottom of each page (Light 77:139, Dark 78:413).
 import { screens, byId, frameHTML } from './mockup-screens.js';
 
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -59,7 +60,8 @@ showScreen('A01', false, false);
 // Figma file
 const FIGMA = {
   file: '05gU3iR0LIUjhtTnRwTpfU', name: 'Hotel-Licensing-Mock-up', host: 'work-flow-of-application',
-  light: { page: '0-1', start: '57-3' }, dark: { page: '9-157', start: '60-292' }
+  light: isEn ? { page: '77-139', start: '77-258' } : { page: '0-1', start: '57-3' },
+  dark: isEn ? { page: '78-413', start: '78-567' } : { page: '9-157', start: '60-292' }
 };
 const frame = document.getElementById('figma-embed');
 const open = document.getElementById('open-figma');
@@ -72,7 +74,7 @@ const figmaEmbed = () => `https://embed.figma.com/design/${FIGMA.file}/${FIGMA.n
 const hints = {
   map: () => L('หน้าจอชุดนี้วาดด้วย HTML จากข้อมูลชุดเดียวกับเอกสาร PDF และไฟล์ Figma ไม่ใช่ภาพจากระบบจริง กดรหัสหน้าจอเพื่ออ่านรายละเอียดด้านล่าง', 'These screens are drawn in HTML from the same data as the PDF and the Figma file; they are not images of a real system. Press a screen code to read its details below.'),
   proto: () => L('กดปุ่มด้านขวาเพื่อไปหน้าถัดไป ปุ่ม “มุมมองเจ้าหน้าที่” สลับไปดูฝั่งผู้อนุญาต ทุกหน้าจอเป็นการสาธิตด้วยข้อมูลสมมติ', 'Press a button on the right to go to the next screen. “Officer view” switches to the permitting side. Every screen is a demo with fictional data.'),
-  figma: () => L(`ไฟล์ Figma มีหน้าจอชุดเดียวกัน แสดงหน้า ${theme() === 'dark' ? 'Dark' : 'Light'} ตามโหมดของเว็บ ลากเพื่อเลื่อนดู ถ้ากรอบว่าง ให้กด “เปิดใน Figma” หรือ <a href="${figmaProto()}" target="_blank" rel="noopener">ลองกดตามเส้นทางใน Figma</a>`, `The Figma file has the same screens (in Thai), showing the ${theme() === 'dark' ? 'Dark' : 'Light'} page to match the site. Drag to move around. If the frame is empty, press “Open in Figma” or <a href="${figmaProto()}" target="_blank" rel="noopener">click through the path in Figma</a>.`)
+  figma: () => L(`ไฟล์ Figma มีหน้าจอชุดเดียวกัน แสดงหน้า ${theme() === 'dark' ? 'Dark' : 'Light'} ตามโหมดของเว็บ ลากเพื่อเลื่อนดู ถ้ากรอบว่าง ให้กด “เปิดใน Figma” หรือ <a href="${figmaProto()}" target="_blank" rel="noopener">ลองกดตามเส้นทางใน Figma</a>`, `The Figma file has the same screens, showing the English copy on the ${theme() === 'dark' ? 'Dark' : 'Light'} page to match the site. Drag to move around. If the frame is empty, press “Open in Figma” or <a href="${figmaProto()}" target="_blank" rel="noopener">click through the path in Figma</a>.`)
 };
 function syncFigma() {
   open.href = figmaDesign();
