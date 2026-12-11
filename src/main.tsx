@@ -18,6 +18,7 @@ import '@fontsource/prompt/latin-600.css'
 import '@fontsource/sarabun/thai-400.css'
 import '@fontsource/sarabun/thai-700.css'
 import '@fontsource/sarabun/latin-400.css'
+import '@fontsource/sarabun/latin-700.css'
 import {
   app,
   steps,
@@ -39,6 +40,7 @@ import { useSimulation } from './flow/useSimulation'
 import { useSound } from './lib/sound'
 import css from './page.module.css'
 import './theme.css'
+import { L } from './lib/i18n'
 const Canvas = lazy(() => import('./flow/WorkflowCanvas'))
 function pref<T>(key: string, value: T) {
   try {
@@ -89,10 +91,10 @@ function Stats({ reduced }: { reduced: boolean }) {
   return (
     <dl className="stats">
       {[
-        [steps.length, 'ขั้นตอน'],
-        [roles.length, 'ผู้ยื่นและหน่วยงาน'],
-        [steps.filter((s) => s.type === 'decision').length, 'จุดตัดสินใจ'],
-        [pathTime(), 'วินาทีจำลอง เส้นทางยาวสุด']
+        [steps.length, L('ขั้นตอน', 'steps')],
+        [roles.length, L('ผู้ยื่นและหน่วยงาน', 'applicant and agencies')],
+        [steps.filter((s) => s.type === 'decision').length, L('จุดตัดสินใจ', 'decision points')],
+        [pathTime(), L('วินาทีจำลอง เส้นทางยาวสุด', 'simulated seconds, longest route')]
       ].map(([v, k]) => (
         <div key={k}>
           <dt>{k}</dt>
@@ -252,26 +254,26 @@ function App() {
           </span>
         </a>
         <nav>
-          <a href="#licenses">ใบอนุญาต</a>
-          <a href="#diagram">แผนผัง</a>
-          <a href="#walk">ทีละขั้น</a>
-          {faq.length > 0 && <a href="#faq">คำถาม</a>}
+          <a href="#licenses">{L('ใบอนุญาต', 'Licenses')}</a>
+          <a href="#diagram">{L('แผนผัง', 'Diagram')}</a>
+          <a href="#walk">{L('ทีละขั้น', 'Steps')}</a>
+          {faq.length > 0 && <a href="#faq">{L('คำถาม', 'FAQ')}</a>}
         </nav>
         <div className="tools">
           <button
-            aria-label="สลับธีม"
+            aria-label={L('สลับธีม', 'Toggle theme')}
             onClick={() => changeTheme(theme === 'light' ? 'dark' : 'light')}
           >
             {theme === 'light' ? <Moon /> : <Sun />}
           </button>
           <button
-            aria-label="สลับเสียง"
+            aria-label={L('สลับเสียง', 'Toggle sound')}
             aria-pressed={sound}
             onClick={() => setSound(!sound)}
           >
             {sound ? <Volume2 /> : <VolumeX />}
           </button>
-          <button aria-label="ตั้งค่า" onClick={() => setModal('settings')}>
+          <button aria-label={L('ตั้งค่า', 'Settings')} onClick={() => setModal('settings')}>
             <Settings />
           </button>
         </div>
@@ -286,20 +288,20 @@ function App() {
             <p>{app.intro}</p>
             <div className="actions">
               <a className="primary" href="#licenses">
-                ดูตารางใบอนุญาต <ChevronDown size={16} />
+                {L('ดูตารางใบอนุญาต', 'See the license table')} <ChevronDown size={16} />
               </a>
               <button onClick={() => begin()}>
                 <Play size={16} />
-                จำลองเส้นทางคัดกรอง
+                {L('จำลองเส้นทางคัดกรอง', 'Simulate the screening route')}
               </button>
             </div>
           </div>
           <figure className="order-slip">
             <figcaption>
-              แฟ้มโครงการ <b>{app.sample.order}</b>
+              {L('แฟ้มโครงการ', 'Project file')} <b>{app.sample.order}</b>
             </figcaption>
             <Mini animate={!reduced} />
-            <img className="workflow-visual" width="800" height="480" src="/assets/hotel/illustrations/one-stop.svg" alt="ระบบกลางเชื่อมผู้ยื่นและเอกสารกับช่องทางโรงแรม ท้องถิ่น และสปา" />
+            <img className="workflow-visual" width="800" height="480" src="/assets/hotel/illustrations/one-stop.svg" alt={L('ระบบกลางเชื่อมผู้ยื่นและเอกสารกับช่องทางโรงแรม ท้องถิ่น และสปา', 'A central system links the applicant and documents with the hotel, local authority and spa channels')} />
             <div className="slip-total">
               <span>{app.sample.item}</span>
               <strong>{app.sample.amount}</strong>
@@ -311,15 +313,15 @@ function App() {
         <section id="diagram">
           <div className="section-head">
             <div>
-              <h2>เส้นทางคัดกรองและส่งต่อคำขอ</h2>
-              <p>แต่ละเลนคือหน่วยงาน · เลือกจุดเพื่อดูว่าใครรับข้อมูลอะไรและส่งผลอะไรต่อ ในระบบจริงคำขอย่อยเดินคู่ขนาน แผนผังเรียงไว้ให้อ่านทีละเรื่อง</p>
+              <h2>{L('เส้นทางคัดกรองและส่งต่อคำขอ', 'How applications are screened and routed')}</h2>
+              <p>{L('แต่ละเลนคือหน่วยงาน · เลือกจุดเพื่อดูว่าใครรับข้อมูลอะไรและส่งผลอะไรต่อ ในระบบจริงคำขอย่อยเดินคู่ขนาน แผนผังเรียงไว้ให้อ่านทีละเรื่อง', 'Each lane is an agency · Pick a point to see who receives what and what they pass on. In the real system sub-applications run in parallel; the diagram lines them up so you can read one at a time.')}</p>
             </div>
             <div className="actions">
               <button onClick={() => setList(!list)}>
-                {list ? 'ดูแผนผัง' : 'ดูแบบรายการ'}
+                {list ? L('ดูแผนผัง', 'Show diagram') : L('ดูแบบรายการ', 'Show as list')}
               </button>
               <button
-                aria-label="วิธีใช้แผนผัง"
+                aria-label={L('วิธีใช้แผนผัง', 'How to use the diagram')}
                 onClick={() => {
                   setTour(0)
                   setModal('tour')
@@ -331,7 +333,7 @@ function App() {
           </div>
           {hint && (
             <button className="hint" onClick={() => setHint(false)}>
-              คลิกที่ขั้นตอนเพื่อดูรายละเอียด　×
+              {L('คลิกที่ขั้นตอนเพื่อดูรายละเอียด', 'Click a step to see its details')}　×
             </button>
           )}
           {list ? (
@@ -346,7 +348,7 @@ function App() {
               ))}
             </ol>
           ) : loaded ? (
-            <Suspense fallback={<p>กำลังเปิดแผนผัง…</p>}>
+            <Suspense fallback={<p>{L('กำลังเปิดแผนผัง…', 'Opening the diagram…')}</p>}>
               <Canvas
                 vertical={vertical}
                 mobile={mobile}
@@ -366,7 +368,7 @@ function App() {
             <div className="controls">
               <button className="primary" onClick={toggle}>
                 {run.phase === 'play' ? <Pause /> : <Play />}
-                {run.phase === 'play' ? 'หยุด' : 'จำลอง'}
+                {run.phase === 'play' ? L('หยุด', 'Pause') : L('จำลอง', 'Simulate')}
               </button>
               <button
                 onClick={() =>
@@ -374,7 +376,7 @@ function App() {
                 }
               >
                 <StepForward />
-                ทีละขั้น
+                {L('ทีละขั้น', 'Step')}
               </button>
               <button
                 onClick={() => {
@@ -383,10 +385,10 @@ function App() {
                 }}
               >
                 <RotateCcw />
-                เริ่มใหม่
+                {L('เริ่มใหม่', 'Restart')}
               </button>
               <label>
-                ความเร็ว{' '}
+                {L('ความเร็ว', 'Speed')}{' '}
                 <select
                   value={speed}
                   onChange={(e) => setSpeed(+e.target.value)}
@@ -404,11 +406,11 @@ function App() {
                   checked={auto}
                   onChange={(e) => setAuto(e.target.checked)}
                 />{' '}
-                สุ่มผลที่จุดตัดสินใจ
+                {L('สุ่มผลที่จุดตัดสินใจ', 'Random outcome at decision points')}
               </label>
             </div>
             <progress
-              aria-label="ความคืบหน้าเส้นทางจำลอง"
+              aria-label={L('ความคืบหน้าเส้นทางจำลอง', 'Simulated route progress')}
               value={
                 run.phase === 'done'
                   ? 1
@@ -421,7 +423,7 @@ function App() {
               max={1}
             />
             <div className="log">
-              <h3>บันทึกการเดินทาง</h3>
+              <h3>{L('บันทึกการเดินทาง', 'Route log')}</h3>
               {run.path.length ? (
                 <ol>
                   {run.path.map((k, i) => (
@@ -433,7 +435,7 @@ function App() {
                 </ol>
               ) : (
                 <p>
-                  <Glyph type="start" /> กดจำลองเพื่อเริ่มติดตามคำขอ
+                  <Glyph type="start" /> {L('กดจำลองเพื่อเริ่มติดตามคำขอ', 'Press Simulate to start following an application')}
                 </p>
               )}
             </div>
@@ -441,17 +443,17 @@ function App() {
         </section>
         <Reading open={open} />
         <section>
-          <h2>อ่านต่อ</h2>
+          <h2>{L('อ่านต่อ', 'Read on')}</h2>
           <div className="actions">
-            <a href="/order.html#overview">ขั้นตอนการขออนุญาต As-Is / To-Be</a>
-            <a href="/lesson.html">ข้อกำหนดและสถานะ 28 เหตุการณ์</a>
-            <a href="/atlas.html">ทดลองประเมินใบอนุญาต</a>
+            <a href="/order.html#overview">{L('ขั้นตอนการขออนุญาต As-Is / To-Be', 'Licensing process, As-Is / To-Be')}</a>
+            <a href="/lesson.html">{L('ข้อกำหนดและสถานะ 28 เหตุการณ์', 'Requirements and statuses, 28 events')}</a>
+            <a href="/atlas.html">{L('ทดลองประเมินใบอนุญาต', 'Try the license assessment')}</a>
           </div>
         </section>
         <Sources />
       </main>
       <footer>
-        {app.name} · {app.disclaimer} · ข้อมูลอ้างอิง ณ 11 ธ.ค. 2569 · <a href={app.repo}>GitHub / Safeiooi</a>
+        {app.name} · {app.disclaimer} · {L('ข้อมูลอ้างอิง ณ 11 ธ.ค. 2569', 'Sources as of 11 Dec 2026')} · <a href={app.repo}>GitHub / Safeiooi</a>
       </footer>
       {modal && (
         <Suspense fallback={null}>
@@ -462,24 +464,24 @@ function App() {
               modal === 'step'
                 ? s.title
                 : modal === 'done'
-                  ? 'จบการจำลอง'
+                  ? L('จบการจำลอง', 'Simulation finished')
                   : modal === 'decision'
                     ? current.title
                     : modal === 'tour'
-                      ? 'วิธีอ่านแผนผัง'
-                      : 'ตั้งค่าการอ่าน'
+                      ? L('วิธีอ่านแผนผัง', 'How to read the diagram')
+                      : L('ตั้งค่าการอ่าน', 'Reading settings')
             }
           >
             {modal === 'settings' && (
               <div className="settings">
                 <label>
-                  ธีม
+                  {L('ธีม', 'Theme')}
                   <select
                     value={theme}
                     onChange={(e) => changeTheme(e.target.value)}
                   >
-                    <option value="light">สว่าง</option>
-                    <option value="dark">มืด</option>
+                    <option value="light">{L('สว่าง', 'Light')}</option>
+                    <option value="dark">{L('มืด', 'Dark')}</option>
                   </select>
                 </label>
                 <label>
@@ -488,10 +490,10 @@ function App() {
                     checked={sound}
                     onChange={(e) => setSound(e.target.checked)}
                   />{' '}
-                  เปิดเสียง
+                  {L('เปิดเสียง', 'Sound on')}
                 </label>
                 <label>
-                  ระดับเสียง
+                  {L('ระดับเสียง', 'Volume')}
                   <input
                     type="range"
                     min="0"
@@ -507,28 +509,28 @@ function App() {
                     checked={hover}
                     onChange={(e) => setHover(e.target.checked)}
                   />{' '}
-                  เสียงเมื่อชี้ปุ่ม
+                  {L('เสียงเมื่อชี้ปุ่ม', 'Sound on button hover')}
                 </label>
                 <label>
-                  การเคลื่อนไหว
+                  {L('การเคลื่อนไหว', 'Motion')}
                   <select
                     value={motion}
                     onChange={(e) => setMotion(e.target.value)}
                   >
-                    <option value="system">ตามอุปกรณ์</option>
-                    <option value="reduce">ลดการเคลื่อนไหว</option>
-                    <option value="full">เต็มรูปแบบ</option>
+                    <option value="system">{L('ตามอุปกรณ์', 'Follow device')}</option>
+                    <option value="reduce">{L('ลดการเคลื่อนไหว', 'Reduced')}</option>
+                    <option value="full">{L('เต็มรูปแบบ', 'Full')}</option>
                   </select>
                 </label>
                 <label>
-                  ทิศทางแผนผัง
+                  {L('ทิศทางแผนผัง', 'Diagram direction')}
                   <select
                     value={layout}
                     onChange={(e) => setLayout(e.target.value)}
                   >
-                    <option value="auto">ตามขนาดหน้าจอ</option>
-                    <option value="LR">ซ้ายไปขวา</option>
-                    <option value="TB">บนลงล่าง</option>
+                    <option value="auto">{L('ตามขนาดหน้าจอ', 'By screen size')}</option>
+                    <option value="LR">{L('ซ้ายไปขวา', 'Left to right')}</option>
+                    <option value="TB">{L('บนลงล่าง', 'Top to bottom')}</option>
                   </select>
                 </label>
               </div>
@@ -540,17 +542,17 @@ function App() {
                 </p>
                 <p>{s.description}</p>
                 <dl className="io">
-                  <dt>ข้อมูลที่รับ</dt>
+                  <dt>{L('ข้อมูลที่รับ', 'Receives')}</dt>
                   <dd>{s.inputs?.join(', ')}</dd>
-                  <dt>ข้อมูลที่ส่ง</dt>
+                  <dt>{L('ข้อมูลที่ส่ง', 'Sends')}</dt>
                   <dd>{s.outputs?.join(', ')}</dd>
                 </dl>
                 {[
                   [
-                    'ขั้นก่อนหน้า',
+                    L('ขั้นก่อนหน้า', 'Previous steps'),
                     steps.filter((k) => k.next.some((n) => n.to === id))
                   ],
-                  ['ขั้นถัดไป', s.next.map((n) => get(n.to))]
+                  [L('ขั้นถัดไป', 'Next steps'), s.next.map((n) => get(n.to))]
                 ].map(
                   ([label, items]) =>
                     (items as typeof steps).length > 0 && (
@@ -568,19 +570,19 @@ function App() {
                 )}
                 <div className="actions">
                   <button className="primary" onClick={() => begin(id)}>
-                    จำลองจากขั้นนี้
+                    {L('จำลองจากขั้นนี้', 'Simulate from this step')}
                   </button>
                   <button
                     onClick={async () => {
                       try {
                         await navigator.clipboard.writeText(location.href)
-                        notify('คัดลอกลิงก์ขั้นตอนแล้ว')
+                        notify(L('คัดลอกลิงก์ขั้นตอนแล้ว', 'Step link copied'))
                       } catch {
-                        notify('คัดลอกลิงก์จากแถบที่อยู่ได้')
+                        notify(L('คัดลอกลิงก์จากแถบที่อยู่ได้', 'Copy the link from the address bar'))
                       }
                     }}
                   >
-                    คัดลอกลิงก์
+                    {L('คัดลอกลิงก์', 'Copy link')}
                   </button>
                 </div>
               </>
@@ -608,14 +610,14 @@ function App() {
                 <Glyph type="end" size={36} />
                 <p>{current.description}</p>
                 <p>
-                  {elapsed} วินาทีจำลอง · {run.path.length} ขั้น
+                  {elapsed} {L('วินาทีจำลอง', 'simulated seconds')} · {run.path.length} {L('ขั้น', 'steps')}
                 </p>
                 <ol>
                   {run.path.map((k) => (
                     <li key={k}>{get(k).title}</li>
                   ))}
                 </ol>
-                <button onClick={() => begin()}>ดูอีกครั้ง</button>
+                <button onClick={() => begin()}>{L('ดูอีกครั้ง', 'Watch again')}</button>
               </>
             )}
             {modal === 'tour' && (
@@ -645,17 +647,24 @@ function App() {
                 />
                 <p>
                   {
-                    [
-                      'แต่ละเลนคือผู้ยื่นหรือหน่วยงาน แตะขั้นตอนเพื่ออ่านข้อมูลเข้าและออก',
-                      'กดจำลองเพื่อตามจุดสีไปตามเส้น กดหยุดหรือทีละขั้นเพื่ออ่านบันทึก',
-                      'ที่รูปข้าวหลามตัด เลือกผลตรวจอาคารหรือขนาดห้องอาหาร แล้วดูว่าคำขอไปต่อทางใด'
-                    ][tour]
+                    L(
+                      [
+                        'แต่ละเลนคือผู้ยื่นหรือหน่วยงาน แตะขั้นตอนเพื่ออ่านข้อมูลเข้าและออก',
+                        'กดจำลองเพื่อตามจุดสีไปตามเส้น กดหยุดหรือทีละขั้นเพื่ออ่านบันทึก',
+                        'ที่รูปข้าวหลามตัด เลือกผลตรวจอาคารหรือขนาดห้องอาหาร แล้วดูว่าคำขอไปต่อทางใด'
+                      ],
+                      [
+                        'Each lane is the applicant or an agency. Tap a step to read what goes in and out.',
+                        'Press Simulate to follow the dot along the lines. Press Pause or Step to read the log.',
+                        'At a diamond, pick the building check result or the restaurant size, then see where the application goes next.'
+                      ]
+                    )[tour]
                   }
                 </p>
                 <button
                   onClick={() => (tour < 2 ? setTour(tour + 1) : close())}
                 >
-                  {tour < 2 ? 'ถัดไป' : 'กลับไปที่แผนผัง'}
+                  {tour < 2 ? L('ถัดไป', 'Next') : L('กลับไปที่แผนผัง', 'Back to the diagram')}
                 </button>
               </>
             )}

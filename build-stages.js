@@ -1,6 +1,7 @@
+import { isEn } from './assets/i18n.js';
 // Developer / BA solution design for the hotel licensing service (question 3), in 8 stages.
 // [number, title, owner, intro, work, deliverable, acceptance check, team question, sources]
-export const stages = [
+const stagesTh = [
   ['01','กำหนดขอบเขตและลำดับความสำคัญ','BA · กรมการปกครอง · ตัวแทนผู้ประกอบการ',
     'ลูกค้าคือกรมการปกครอง ผู้ใช้ปลายทางคือผู้ประกอบการ และเจ้าหน้าที่หลายหน่วยงาน เริ่มจากเส้นทางโรงแรม 60 ห้องที่มีห้องอาหารและสปา เพราะครอบคลุมเงื่อนไขหลักครบ',
     'สัมภาษณ์ผู้ประกอบการและเจ้าหน้าที่ วาด As-Is เพื่อหาจุดรอและจุดกรอกซ้ำ แล้วแบ่งงานเป็น MVP, Phase 2 และ Phase 3',
@@ -50,3 +51,56 @@ export const stages = [
     'ตัวชี้วัดดีขึ้นเมื่อเทียบ baseline ในช่วงเวลาและกลุ่มเปรียบเทียบที่ประกาศไว้',
     'ถ้าเวลารอลดลง แต่ผู้ใช้ยังโทรถามสถานะบ่อย เราควรแก้ที่ข้อความแจ้งเตือนหรือที่ขั้นตอน?','บรีฟ §10 KPI'],
 ];
+
+const stagesEn = [
+  ['01','Set the scope and priorities','BA · Department of Provincial Administration · operator representatives',
+    'The client is the Department of Provincial Administration; the end users are operators and officers from several agencies. Start with the path of a 60-room hotel with a restaurant and a spa, because it covers all the main conditions.',
+    'Interview operators and officers, draw the As-Is to find waits and repeated form-filling, then split the work into MVP, Phase 2 and Phase 3.',
+    'MVP: public assessment, rule-based checklist, drafts and simulated submission, per-application status, the correction loop, the officer view, sources · Phase 2: real identity verification, agency links, document store, appointments, fees, electronic documents · Phase 3: renewals, bottleneck analysis, an AI assistant',
+    'Every party can say which problem the first release solves, how it is measured and what is out of scope.',
+    'If one agency cannot connect yet, can we launch the MVP with officers taking those cases manually?','Brief §10 · S8'],
+  ['02','Write testable requirements','BA · QA',
+    'Every requirement has an ID, acceptance criteria and a test, so the developers and the acceptance team see the same thing.',
+    'Write FR-01 to FR-10 and NFR-01 to NFR-04, and tie each to the 28 events and to test cases T01–T22.',
+    'A requirements table, e.g. FR-01 assess before signing in, FR-04 resending with the same key creates no duplicate, FR-05 unmet conditions must be BLOCKED, FR-08 an unconfirmed payment is not “paid”.',
+    'Every requirement has at least one test, and every test points back to a requirement.',
+    'Which requirements are legal ones that an agency must confirm, rather than the development team deciding?','Brief §10 · §13'],
+  ['03','Design the rules and data model','BA · Developer · each agency’s rule owner',
+    'The screening rules must be explainable and versioned, and must always keep “unknown” apart from “no”.',
+    'Store rules as data with a version, effective date, source and approver. Design the main entities and the Case 1:N Application relationship.',
+    'BusinessProfile, Establishment, ServiceConfiguration, LicenseType, RuleVersion, AssessmentResult, Case, Application, Document, DocumentRequirement, Review, Inspection, FeeTransaction, LicenseRecord, AuditEvent, Notification',
+    'Boundary tests at 200 / 200.01 sq m and 79 / 80 rooms pass, and existing applications still refer to the rule version used when they were assessed.',
+    'When a rule changes midway, which rule version should applications already filed use?','S1 · S2 · S5'],
+  ['04','Lay out the architecture','Solution Architect · Developer',
+    'Use a modular monolith split by domain first; the first release does not need a full set of microservices.',
+    'Separate the Applicant Web and the Officer Portal, going through an API Gateway/Auth to the modules Business Profile + Rule Engine, Workflow & Application, Document, Notification/Appointment, Fee/License and Integration Adapters.',
+    'An architecture diagram, a database with versioned rules, separate file storage and append-only audit events.',
+    'Every status change goes through the Workflow service, which checks permissions and conditions first; no screen can change a status on its own.',
+    'Which module should become an independent service first as the workload grows?','Brief §10'],
+  ['05','Security and personal data','Security · DPO · Developer',
+    'Personal data and business documents must be accessible only by role and need. This prototype uses no real data.',
+    'Verify identity through an approved provider, use HttpOnly cookies, keep no tokens in localStorage, check permissions on the server, pass files through an allowlist and a scan, and encrypt in transit and at rest.',
+    'A role permission table, a data use notice, a retention policy and a data breach response plan.',
+    'Cross-case and cross-role access tests fail as they should, and logs hold no more personal data than needed.',
+    'How much of the business’s documents should a proxy see, and when do their rights end?','Brief §8.5 · NFR-01'],
+  ['06','Connect the agencies','Integration Lead · each agency’s coordinator',
+    'Build on existing systems such as Biz Portal and GDX only with permission. Never claim a real government connection before there is an agreement.',
+    'Build one adapter per agency that reads work from an outbox, retries with the same transaction ID, queues for review after repeated failures, and offers a manual channel for agencies with no API yet.',
+    'Data exchange agreements, API contracts or file formats, and a status reconciliation procedure.',
+    'The screen shows “Awaiting agency confirmation” until acknowledged, and resending creates no duplicate application.',
+    'If the receiving agency is down for a day, what does the applicant see and what must officers do?','S8 · NFR-03'],
+  ['07','Testing and accessibility','QA · UX · Developer',
+    'Test the rules, statuses, security and real-world use by different groups of Thai users, including keyboard users and small screens.',
+    'Run T01–T22 automatically where possible, test with operators and officers on real tasks, and check WCAG 2.2 AA: keyboard, focus, contrast and zoom.',
+    'A test report, a prioritized defect list and user test results.',
+    'No critical defects remain, and the key tasks succeed at the agreed target.',
+    'Which tasks do older users, or people on old phones, fail to complete?','Brief §13 · WCAG 2.2'],
+  ['08','Pilot, measure and tune the rules','Product Owner · Department of Provincial Administration · operations team',
+    'Launch in a pilot area with a clear owner. Measure a baseline first, then set target metrics.',
+    'Train officers, open a help channel, and track the wait at each step, the share of applications complete the first time and repeat contacts. Change rules through an approval step with a new version.',
+    'A pilot report, a rollout plan and a list of rules to review. Target figures are proposals that need a real baseline, not results already achieved.',
+    'Metrics improve against the baseline over the announced period and comparison group.',
+    'If waits drop but users still call often about status, should we fix the notifications or the process?','Brief §10 KPI'],
+];
+
+export const stages = isEn ? stagesEn : stagesTh;

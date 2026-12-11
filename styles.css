@@ -55,6 +55,7 @@ button svg, .source-link svg, .data-case > svg { display: block; width: 20px; he
 .topic-name { grid-row: 2; grid-column: 1 / -1; font-size: clamp(14px,1.1vw,17px); line-height: 1.45; }
 .topic-count { grid-column: 2; grid-row: 1; font-family: var(--type); font-size: 11px; }
 .topic-count::after { content: " เหตุการณ์"; }
+html[lang=en] .topic-count::after { content: " events"; }
 .topic-button:hover { background: var(--ds-tint); }
 .topic-button[aria-current="step"] { border-left-color: var(--red); background: var(--pale); }
 .topic-button[aria-current="step"] .topic-name { font-weight: 700; }

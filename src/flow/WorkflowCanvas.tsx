@@ -24,6 +24,7 @@ import dagre from '@dagrejs/dagre'
 import { steps, roles, get, type Step } from '../data/workflow'
 import { Glyph } from '../assets/illustrations/FlowArt'
 import { ImageDown } from 'lucide-react'
+import { L } from '../lib/i18n'
 type D = {
   step: Step
   vertical: boolean
@@ -269,9 +270,9 @@ function Canvas(p: Props) {
         }
       })
       a.click()
-      p.notify('บันทึกภาพแผนผังแล้ว')
+      p.notify(L('บันทึกภาพแผนผังแล้ว', 'Diagram image saved'))
     } catch {
-      p.notify('บันทึกภาพไม่สำเร็จ กรุณาลองอีกครั้ง')
+      p.notify(L('บันทึกภาพไม่สำเร็จ กรุณาลองอีกครั้ง', 'Could not save the image. Please try again.'))
     }
   }
   return (
@@ -291,8 +292,8 @@ function Canvas(p: Props) {
         proOptions={{ hideAttribution: true }}
       >
         <Background color="var(--grid)" gap={20} />
-        <Controls showInteractive={false} aria-label="เครื่องมือแผนผัง">
-          <ControlButton title="บันทึก PNG" aria-label="บันทึก PNG" onClick={png}>
+        <Controls showInteractive={false} aria-label={L('เครื่องมือแผนผัง', 'Diagram tools')}>
+          <ControlButton title={L('บันทึก PNG', 'Save PNG')} aria-label={L('บันทึก PNG', 'Save PNG')} onClick={png}>
             <ImageDown />
           </ControlButton>
         </Controls>

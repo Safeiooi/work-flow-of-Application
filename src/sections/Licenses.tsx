@@ -7,10 +7,11 @@ import {
   type License
 } from '../data/workflow'
 
+import { L } from '../lib/i18n'
 const facts: [string, string, string][] = [
-  ['hotel', '60 ห้อง', 'ห้องพักตามโจทย์ ต่ำกว่าเกณฑ์ EIA ทั่วไปที่ 80 ห้อง'],
-  ['restaurant', 'ห้องอาหาร', 'ยังไม่ทราบพื้นที่ ตัวอย่างใช้ 150 ตร.ม.'],
-  ['spa', 'สปา', 'ตีความเป็นสปาเพื่อสุขภาพตาม base case']
+  ['hotel', L('60 ห้อง', '60 rooms'), L('ห้องพักตามโจทย์ ต่ำกว่าเกณฑ์ EIA ทั่วไปที่ 80 ห้อง', 'Rooms in the exercise, below the general EIA threshold of 80 rooms')],
+  ['restaurant', L('ห้องอาหาร', 'Restaurant'), L('ยังไม่ทราบพื้นที่ ตัวอย่างใช้ 150 ตร.ม.', 'Floor area unknown; the example uses 150 sq m')],
+  ['spa', L('สปา', 'Spa'), L('ตีความเป็นสปาเพื่อสุขภาพตาม base case', 'Read as a health spa, as in the base case')]
 ]
 const sourceLink = (id: string) => {
   const s = sources.find((x) => x[0] === id)
@@ -26,10 +27,12 @@ export const Licenses = memo(function Licenses() {
       <section id="licenses" className="licenses">
         <div className="section-head">
           <div>
-            <h2>ใบอนุญาตและหน่วยงาน</h2>
+            <h2>{L('ใบอนุญาตและหน่วยงาน', 'Licenses and agencies')}</h2>
             <p>
-              คำถามข้อ 1 · แยกสิ่งที่ต้องยื่น สิ่งที่ต้องตรวจก่อน และสิ่งที่ขึ้นกับเงื่อนไข
-              ไม่นับว่าครบเพียงเพราะมีบริการสามอย่าง
+              {L(
+                'คำถามข้อ 1 · แยกสิ่งที่ต้องยื่น สิ่งที่ต้องตรวจก่อน และสิ่งที่ขึ้นกับเงื่อนไข ไม่นับว่าครบเพียงเพราะมีบริการสามอย่าง',
+                'Question 1 · Separates what must be filed, what must be checked first and what depends on conditions. Having three services does not make the list complete.'
+              )}
             </p>
           </div>
         </div>
@@ -38,7 +41,7 @@ export const Licenses = memo(function Licenses() {
             src="/assets/hotel/illustrations/hotel-campus.svg"
             width="800"
             height="480"
-            alt="อาคารโรงแรมพร้อมห้องอาหารและสปาในโครงการเดียวกัน"
+            alt={L('อาคารโรงแรมพร้อมห้องอาหารและสปาในโครงการเดียวกัน', 'Hotel building with a restaurant and a spa in the same project')}
           />
           <ul>
             {facts.map(([icon, title, text]) => (
@@ -49,9 +52,12 @@ export const Licenses = memo(function Licenses() {
               </li>
             ))}
             <li className="unknown">
-              <strong>ยังไม่ทราบ</strong>
+              <strong>{L('ยังไม่ทราบ', 'Unknown')}</strong>
               <span>
-                ที่ตั้ง พื้นที่ใช้สอยรวม สถานะอาคาร ห้องประชุม สถานบริการ และการขายสุรา
+                {L(
+                  'ที่ตั้ง พื้นที่ใช้สอยรวม สถานะอาคาร ห้องประชุม สถานบริการ และการขายสุรา',
+                  'Location, total usable floor area, building status, meeting rooms, entertainment venue and liquor sales'
+                )}
               </span>
             </li>
           </ul>
@@ -62,9 +68,9 @@ export const Licenses = memo(function Licenses() {
             <p>{licenseGroups[group][1]}</p>
             <div className="license-table" role="table" aria-label={licenseGroups[group][0]}>
               <div role="row" className="license-row head">
-                <span role="columnheader">รายการ</span>
-                <span role="columnheader">หน่วยงานผู้รับผิดชอบ</span>
-                <span role="columnheader">เงื่อนไขหรือผลเบื้องต้น</span>
+                <span role="columnheader">{L('รายการ', 'Item')}</span>
+                <span role="columnheader">{L('หน่วยงานผู้รับผิดชอบ', 'Responsible agency')}</span>
+                <span role="columnheader">{L('เงื่อนไขหรือผลเบื้องต้น', 'Condition or provisional result')}</span>
               </div>
               {licenses
                 .filter((l) => l.group === group)
@@ -88,32 +94,38 @@ export const Licenses = memo(function Licenses() {
         ))}
         <div className="license-notes">
           <div>
-            <h3>ประเภทโรงแรม [S1]</h3>
+            <h3>{L('ประเภทโรงแรม', 'Hotel types')} [S1]</h3>
             <dl>
-              {hotelTypes.map(([k, v]) => (
-                <div key={k} className={k === 'ประเภท 2' ? 'current' : ''}>
+              {hotelTypes.map(([k, v], i) => (
+                <div key={k} className={i === 1 ? 'current' : ''}>
                   <dt>
                     {k}
-                    {k === 'ประเภท 2' && <small> ← base case</small>}
+                    {i === 1 && <small> ← base case</small>}
                   </dt>
                   <dd>{v}</dd>
                 </div>
               ))}
             </dl>
             <p className="note">
-              ถ้าข้อมูลไม่ตรงนิยามชัดเจน เช่น ไม่มีอาหารแต่มีห้องประชุม ระบบส่งให้เจ้าหน้าที่ตรวจ
-              ไม่เดาประเภทเอง
+              {L(
+                'ถ้าข้อมูลไม่ตรงนิยามชัดเจน เช่น ไม่มีอาหารแต่มีห้องประชุม ระบบส่งให้เจ้าหน้าที่ตรวจ ไม่เดาประเภทเอง',
+                'If the details do not clearly fit a definition, such as meeting rooms but no food, the system sends the case to an officer instead of guessing the type.'
+              )}
             </p>
           </div>
           <div>
-            <h3>บริบทนโยบาย [S7]</h3>
+            <h3>{L('บริบทนโยบาย', 'Policy context')} [S7]</h3>
             <p>
-              3 ธ.ค. 2569 ก.พ.ร. เผยแพร่ข่าวเห็นชอบหลักการร่างพระราชกฤษฎีกานำร่อง Super License
-              สำหรับกิจการโรงแรม เป็นหลักฐานว่าการประสานหลายหน่วยงานเป็นปัญหาจริง
+              {L(
+                '3 ธ.ค. 2569 ก.พ.ร. เผยแพร่ข่าวเห็นชอบหลักการร่างพระราชกฤษฎีกานำร่อง Super License สำหรับกิจการโรงแรม เป็นหลักฐานว่าการประสานหลายหน่วยงานเป็นปัญหาจริง',
+                'On 3 Dec 2026 the OPDC announced approval in principle of a draft pilot Royal Decree for a Super License for hotel businesses. It shows that coordinating many agencies is a real problem.'
+              )}
             </p>
             <p className="note">
-              เป็นร่างและนโยบายที่เสนอ ยังไม่แปลว่าได้รับอนุญาตโดยปริยายหรือรวมใบอนุญาตแล้ว
-              ต้องตรวจราชกิจจานุเบกษาฉบับล่าสุดก่อนอ้างว่ามีผล
+              {L(
+                'เป็นร่างและนโยบายที่เสนอ ยังไม่แปลว่าได้รับอนุญาตโดยปริยายหรือรวมใบอนุญาตแล้ว ต้องตรวจราชกิจจานุเบกษาฉบับล่าสุดก่อนอ้างว่ามีผล',
+                'It is a draft and a proposed policy. It does not mean permits are granted by default or that licenses are already merged. Check the latest Royal Gazette before saying it is in force.'
+              )}
             </p>
           </div>
         </div>
@@ -125,8 +137,8 @@ export const Sources = memo(function Sources() {
   return (
     <>
       <section id="sources" className="sources">
-        <h2>แหล่งอ้างอิง</h2>
-        <p>ลิงก์ตรวจเมื่อ 11 ธ.ค. 2569 ก่อนใช้งานจริงให้ตรวจฉบับและวันมีผลอีกครั้ง</p>
+        <h2>{L('แหล่งอ้างอิง', 'Sources')}</h2>
+        <p>{L('ลิงก์ตรวจเมื่อ 11 ธ.ค. 2569 ก่อนใช้งานจริงให้ตรวจฉบับและวันมีผลอีกครั้ง', 'Links checked on 11 Dec 2026. Before real use, check the version and effective date again. Most sources are in Thai.')}</p>
         <ol>
           {sources.map(([id, title, url]) => (
             <li key={id} id={'source-' + id}>

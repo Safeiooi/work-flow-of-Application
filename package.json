@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "node tests/licensing-rules.test.mjs && node tests/licensing-workflow.test.mjs"
+    "test": "node tests/licensing-rules.test.mjs && node tests/licensing-workflow.test.mjs && node tests/i18n.test.mjs"
   },
   "license": "ISC",
   "type": "module",

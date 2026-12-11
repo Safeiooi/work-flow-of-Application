@@ -1,3 +1,5 @@
+import { isEn } from './assets/i18n.js';
+import * as en from './lesson-levels.en.js';
 // The event code (tag) identifies the same beat across the three viewpoints:
 // beginner = ผู้ประกอบการ, intermediate = BA (base data in motion-topics.js), advanced = Developer.
 const beginner = {
@@ -63,8 +65,9 @@ const advanced = {
 };
 
 export function getBeatContent(beat, level) {
-  const variants = level === 'beginner' ? beginner : level === 'advanced' ? advanced : null;
-  const override = variants?.[beat.tag];
+  const variants = level === 'beginner' ? (isEn ? en.beginner : beginner) : level === 'advanced' ? (isEn ? en.advanced : advanced) : null;
+  const english = isEn && variants?.[beat.tag];
+  const override = english ? [...english, beat.tag] : variants?.[beat.tag];
   if (!override) {
     const { title, text, payload, food, tag } = beat;
     return { title, text, payload, food, tag };

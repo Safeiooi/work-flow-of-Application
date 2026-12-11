@@ -1,6 +1,7 @@
 import { useState, useEffect, memo } from 'react'
 import { steps, statuses, roles, faq, roleSymbols } from '../data/workflow'
 import { Mini, Glyph } from '../assets/illustrations/FlowArt'
+import { L } from '../lib/i18n'
 export const Reading = memo(function Reading({
   open
 }: {
@@ -26,7 +27,7 @@ export const Reading = memo(function Reading({
     <>
       <section className="reading" id="walk">
         <div className="sticky">
-          <h2>อ่านทีละขั้น</h2>
+          <h2>{L('อ่านทีละขั้น', 'Step by step')}</h2>
           <Mini ids={steps.map((s) => s.id)} active={active} />
         </div>
         <div className="timeline">
@@ -50,7 +51,7 @@ export const Reading = memo(function Reading({
         </div>
       </section>
       <section>
-        <h2>สถานะของคำขอ</h2>
+        <h2>{L('สถานะของคำขอ', 'Application statuses')}</h2>
         <div className="status-strip">
           {statuses.map((s) => (
             <button
@@ -63,7 +64,7 @@ export const Reading = memo(function Reading({
             </button>
           ))}
         </div>
-        <p>ขั้นที่เกี่ยวข้องกับสถานะ “{status.label}”</p>
+        <p>{L('ขั้นที่เกี่ยวข้องกับสถานะ', 'Steps linked to the status')} “{status.label}”</p>
         <div className="actions">
           {status.from.map((id) => (
             <button key={id} onClick={() => open(id)}>
@@ -73,7 +74,7 @@ export const Reading = memo(function Reading({
         </div>
       </section>
       <section>
-        <h2>หน่วยงานไหนรับช่วงไหน</h2>
+        <h2>{L('หน่วยงานไหนรับช่วงไหน', 'Which agency handles which part')}</h2>
         {roles.map((role) => (
           <div className="role-row" key={role}>
             <strong>
@@ -110,7 +111,7 @@ export const Reading = memo(function Reading({
       </section>
       {faq.length > 0 && (
         <section id="faq">
-          <h2>คำถามที่พบบ่อย</h2>
+          <h2>{L('คำถามที่พบบ่อย', 'Frequently asked questions')}</h2>
           {faq.map(([q, a]) => (
             <details key={q}>
               <summary>{q}</summary>

@@ -22,7 +22,8 @@
 fieldset.field label{display:inline-flex;align-items:center;gap:5px;margin:2px 14px 2px 0;min-height:32px}
 .field input:not([type=radio]){width:100%;max-width:260px;font:inherit;padding:8px 10px;border:1px solid var(--ds-line-strong);border-radius:8px;background:var(--ds-surface);color:var(--ds-ink)}
 .field input[aria-invalid=true]{border-color:var(--ds-bad);box-shadow:0 0 0 1px var(--ds-bad)}
-.field select{font:inherit}
+.field select{font:inherit;max-width:100%}
+.field .select-wrap{max-width:100%}
 .hint{font-weight:400;color:var(--ds-muted);font-size:13px}
 .field-error{margin:4px 0 0;color:var(--ds-bad);font-size:13px;min-height:0}
 .field-error:empty{display:none}
@@ -84,11 +85,14 @@ button:focus-visible{outline:3px solid var(--ds-focus,var(--ds-accent));outline-
 .risk-row{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr;gap:0 14px;padding:10px 14px;border-top:1px solid var(--ds-line);font-size:14px;line-height:1.5}
 .risk-row:first-child{border-top:0}.risk-row.head{background:var(--ds-tint);font-weight:700;font-size:13px}
 @media(max-width:860px){
-  .assess-grid,.officer-grid{grid-template-columns:1fr}
+  .assess-grid,.officer-grid{grid-template-columns:minmax(0,1fr)}
   .dash-cards{grid-template-columns:1fr}
   .dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .risk-row.head{display:none}.risk-row{grid-template-columns:1fr;gap:3px}
   .risk-row span:nth-child(2)::before{content:'เจ้าภาพ: ';font-weight:600}
   .risk-row span:nth-child(3)::before{content:'มาตรการ: ';font-weight:600}
   .risk-row span:nth-child(4)::before{content:'ติดตาม: ';font-weight:600}
+  html[lang=en] .risk-row span:nth-child(2)::before{content:'Owner: '}
+  html[lang=en] .risk-row span:nth-child(3)::before{content:'Measures: '}
+  html[lang=en] .risk-row span:nth-child(4)::before{content:'Watch: '}
 }

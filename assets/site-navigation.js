@@ -1,18 +1,20 @@
 class SiteNavigation extends HTMLElement {
   connectedCallback() {
     if (this.firstElementChild) return
+    const en = document.documentElement.lang === 'en'
+    const L = (th, english) => (en ? english : th)
     const destinations = [
-      ['/', 'ใบอนุญาตและหน่วยงาน', 'license'],
-      ['/order.html#overview', 'ขั้นตอนการขออนุญาต', 'workflow'],
-      ['/order.html#krapao', 'เส้นทางผู้ประกอบการ', 'journey'],
-      ['/lesson.html', 'ข้อกำหนดและสถานะ', 'book'],
-      ['/atlas.html', 'ทดลองระบบ', 'experiment'],
-      ['/mood-tone.html', 'ออกแบบ UX/UI ภาครัฐ', 'layout'],
-      ['/mockup.html', 'ต้นแบบ UI · Figma', 'prototype'],
-      ['/hotel-exercise.html', 'สรุปคำตอบ 4 ข้อ', 'hotel']
+      ['/', L('ใบอนุญาตและหน่วยงาน', 'Licenses & agencies'), 'license'],
+      ['/order.html#overview', L('ขั้นตอนการขออนุญาต', 'Licensing process'), 'workflow'],
+      ['/order.html#krapao', L('เส้นทางผู้ประกอบการ', 'Operator journey'), 'journey'],
+      ['/lesson.html', L('ข้อกำหนดและสถานะ', 'Requirements & statuses'), 'book'],
+      ['/atlas.html', L('ทดลองระบบ', 'Try the system'), 'experiment'],
+      ['/mood-tone.html', L('ออกแบบ UX/UI ภาครัฐ', 'Public-sector UX/UI'), 'layout'],
+      ['/mockup.html', L('ต้นแบบ UI · Figma', 'UI prototype · Figma'), 'prototype'],
+      ['/hotel-exercise.html', L('สรุปคำตอบ 4 ข้อ', 'The 4 answers'), 'hotel']
     ]
     const nav = document.createElement('nav')
-    nav.setAttribute('aria-label', 'หน้าต่าง ๆ ของเว็บไซต์')
+    nav.setAttribute('aria-label', L('หน้าต่าง ๆ ของเว็บไซต์', 'Site pages'))
     const links = destinations.map(([href, label, icon]) => {
       const link = document.createElement('a')
       link.href = href
@@ -28,7 +30,7 @@ class SiteNavigation extends HTMLElement {
     bar.className = 'site-menu-bar'
     const trigger = document.createElement('button')
     trigger.type = 'button'
-    trigger.textContent = '☰　เมนู'
+    trigger.textContent = L('☰　เมนู', '☰　Menu')
     trigger.setAttribute('aria-haspopup', 'dialog')
     trigger.setAttribute('aria-controls', 'site-menu-panel')
     trigger.setAttribute('aria-expanded', 'false')
@@ -37,13 +39,13 @@ class SiteNavigation extends HTMLElement {
 
     const panel = document.createElement('dialog')
     panel.id = 'site-menu-panel'
-    panel.setAttribute('aria-label', 'เมนูเว็บไซต์')
+    panel.setAttribute('aria-label', L('เมนูเว็บไซต์', 'Site menu'))
     const head = document.createElement('header')
     const title = document.createElement('strong')
-    title.textContent = 'เมนูเว็บไซต์'
+    title.textContent = L('เมนูเว็บไซต์', 'Site menu')
     const close = document.createElement('button')
     close.type = 'button'
-    close.textContent = 'ปิด ×'
+    close.textContent = L('ปิด ×', 'Close ×')
     head.append(title, close)
     panel.append(head)
     this.append(bar, nav, panel)
@@ -56,7 +58,9 @@ class SiteNavigation extends HTMLElement {
       toggle.innerHTML = '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
       const label = () => {
         const dark = document.documentElement.dataset.theme === 'dark'
-        toggle.setAttribute('aria-label', dark ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด')
+        toggle.setAttribute('aria-label', dark
+          ? L('เปลี่ยนเป็นโหมดสว่าง', 'Switch to light mode')
+          : L('เปลี่ยนเป็นโหมดมืด', 'Switch to dark mode'))
         toggle.title = toggle.getAttribute('aria-label')
       }
       toggle.onclick = () => {
@@ -70,6 +74,29 @@ class SiteNavigation extends HTMLElement {
       this.classList.add('has-theme-toggle')
       this.append(toggle)
     }
+
+    // Language switch: stores the choice like the theme, then reloads so every
+    // script renders in the new language. `?lang=` in the address wins over the
+    // stored choice, so it is dropped when switching.
+    const language = document.createElement('a')
+    language.className = 'ds-lang-toggle'
+    language.lang = en ? 'th' : 'en'
+    language.textContent = en ? 'ไทย' : 'EN'
+    language.title = en ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English'
+    language.setAttribute('aria-label', language.title)
+    const target = new URL(location.href)
+    target.searchParams.set('lang', en ? 'th' : 'en')
+    language.href = target.pathname + target.search + target.hash
+    language.onclick = event => {
+      event.preventDefault()
+      try { localStorage.setItem('wf-lang', en ? 'th' : 'en') } catch {}
+      const next = new URL(location.href)
+      if (next.searchParams.has('lang')) {
+        next.searchParams.delete('lang')
+        location.replace(next.href)
+      } else location.reload()
+    }
+    this.append(language)
 
     const mobile = matchMedia('(max-width: 700px)')
     function arrange() {

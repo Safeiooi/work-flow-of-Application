@@ -1,7 +1,9 @@
+import { isEn } from './assets/i18n.js';
+import * as en from './motion-topics.en.js';
 // Hotel-licensing case: 6 topics, 28 events of the mock licensing system.
 // Each beat: from/to station ids, event title, BA explanation, UI message → next action (payload),
 // requirement · test · next state (food), and the event code (tag). Demo data only.
-window.MOTION_TOPICS = [
+const MOTION_TOPICS = [
   {
     "title": "ประเมินก่อนยื่นคำขอ",
     "short": "ประเมินกิจการ",
@@ -523,3 +525,12 @@ window.MOTION_TOPICS = [
     ]
   }
 ];
+
+// English pages take topic text, station labels and event text from motion-topics.en.js.
+if (isEn) MOTION_TOPICS.forEach((topic, i) => {
+  const english = en.topics[i];
+  Object.assign(topic, { title: english.title, short: english.short, intro: english.intro });
+  for (const node of topic.nodes) [node.label, node.sub] = english.nodes[node.id];
+  for (const beat of topic.beats) Object.assign(beat, en.beats[beat.tag]);
+});
+window.MOTION_TOPICS = MOTION_TOPICS;

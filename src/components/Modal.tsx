@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'motion/react'
 import { X } from 'lucide-react'
+import { L } from '../lib/i18n'
 export function Modal({
   title,
   close,
@@ -77,7 +78,7 @@ export function Modal({
         />
         <header>
           <h2 id="modal-title">{title}</h2>
-          <button aria-label="ปิด" onClick={close}>
+          <button aria-label={L('ปิด', 'Close')} onClick={close}>
             <X />
           </button>
         </header>

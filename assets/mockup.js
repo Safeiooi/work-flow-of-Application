@@ -1,3 +1,4 @@
+import { L } from './i18n.js';
 // /mockup.html: screen map, click-through prototype, the Figma file and the screen-by-screen list.
 // Screens come from mockup-screens.js, shared with the print deck. The Figma embed follows the
 // site theme: Light page 0:1 or Dark page 9:157.
@@ -14,8 +15,8 @@ for (const s of screens) {
   li.innerHTML = frameHTML(s) + `<div>
     <h4>${badge(s)}${esc(s.title)}</h4>
     <p>${esc(s.desc)}</p>
-    <dl class="mk-io">${s.io.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>ข้อกำหนด</dt><dd>${esc(s.ref)}</dd></div></dl>
-    <p class="mk-steps"><a href="./lesson.html#step-${s.step}"><span class="mk-num">${s.step}</span>เหตุการณ์ที่ ${s.step}</a></p>
+    <dl class="mk-io">${s.io.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>${L('ข้อกำหนด', 'Requirement')}</dt><dd>${esc(s.ref)}</dd></div></dl>
+    <p class="mk-steps"><a href="./lesson.html#step-${s.step}"><span class="mk-num">${s.step}</span>${L('เหตุการณ์ที่ ', 'Event ')}${s.step}</a></p>
   </div>`;
   document.getElementById(s.group === 'officer' ? 'list-officer' : 'list-applicant').append(li);
 }
@@ -24,8 +25,8 @@ for (const s of screens) {
 const lane = (group, label) => `<div class="mk-lane"><h3>${label}</h3><ol>${screens.filter(s => s.group === group)
   .map(s => `<li><a href="#screen-${s.id}"><b>${s.id}</b>${esc(s.title)}</a></li>`).join('')}</ol></div>`;
 const map = document.getElementById('board-map');
-map.innerHTML = lane('applicant', 'ผู้ประกอบการ') + lane('officer', 'เจ้าหน้าที่')
-  + '<p class="mk-cross"><b>ทางเชื่อมสองฝั่ง</b> O02 ขอข้อมูลเพิ่ม → A08 · A08 ส่งกลับ → O02 ตรวจซ้ำ · O03 ผลพิจารณา → A10</p>';
+map.innerHTML = lane('applicant', L('ผู้ประกอบการ', 'Operator')) + lane('officer', L('เจ้าหน้าที่', 'Officer'))
+  + L('<p class="mk-cross"><b>ทางเชื่อมสองฝั่ง</b> O02 ขอข้อมูลเพิ่ม → A08 · A08 ส่งกลับ → O02 ตรวจซ้ำ · O03 ผลพิจารณา → A10</p>', '<p class="mk-cross"><b>Links between the two sides</b> O02 request more information → A08 · A08 resubmit → O02 re-check · O03 decision → A10</p>');
 
 // Click-through prototype
 const proto = document.getElementById('board-proto');
@@ -39,9 +40,9 @@ function showScreen(id, push, focus) {
     <div class="mk-proto-side">
       <p class="mk-proto-id" aria-live="polite">${badge(s)}${esc(s.title)}</p>
       <p>${esc(s.desc)}</p>
-      <h3>กดเพื่อไปต่อ</h3>
+      <h3>${L('กดเพื่อไปต่อ', 'Press to continue')}</h3>
       <div class="mk-proto-next">${s.next.map(([label, to]) => `<button type="button" data-go="${to}">${esc(label)} <small>→ ${to}</small></button>`).join('')}</div>
-      <div class="mk-proto-nav"><button type="button" data-act="back"${trail.length ? '' : ' disabled'}>ย้อนกลับ</button><button type="button" data-act="reset">เริ่มใหม่ที่ A01</button><button type="button" data-act="officer">มุมมองเจ้าหน้าที่ (สาธิต)</button></div>
+      <div class="mk-proto-nav"><button type="button" data-act="back"${trail.length ? '' : ' disabled'}>${L('ย้อนกลับ', 'Back')}</button><button type="button" data-act="reset">${L('เริ่มใหม่ที่ A01', 'Restart at A01')}</button><button type="button" data-act="officer">${L('มุมมองเจ้าหน้าที่ (สาธิต)', 'Officer view (demo)')}</button></div>
     </div>`;
   if (focus) proto.querySelector('.mk-proto-next button')?.focus();
 }
@@ -69,9 +70,9 @@ const figmaDesign = () => `${figmaBase('design')}?node-id=${FIGMA[theme()].page}
 const figmaProto = () => { const s = FIGMA[theme()].start; return `${figmaBase('proto')}?node-id=${s}&starting-point-node-id=${s.replace('-', '%3A')}`; };
 const figmaEmbed = () => `https://embed.figma.com/design/${FIGMA.file}/${FIGMA.name}?node-id=${FIGMA[theme()].page}&embed-host=${FIGMA.host}&theme=${theme()}&footer=false&page-selector=false`;
 const hints = {
-  map: () => 'หน้าจอชุดนี้วาดด้วย HTML จากข้อมูลชุดเดียวกับเอกสาร PDF และไฟล์ Figma ไม่ใช่ภาพจากระบบจริง กดรหัสหน้าจอเพื่ออ่านรายละเอียดด้านล่าง',
-  proto: () => 'กดปุ่มด้านขวาเพื่อไปหน้าถัดไป ปุ่ม “มุมมองเจ้าหน้าที่” สลับไปดูฝั่งผู้อนุญาต ทุกหน้าจอเป็นการสาธิตด้วยข้อมูลสมมติ',
-  figma: () => `ไฟล์ Figma มีหน้าจอชุดเดียวกัน แสดงหน้า ${theme() === 'dark' ? 'Dark' : 'Light'} ตามโหมดของเว็บ ลากเพื่อเลื่อนดู ถ้ากรอบว่าง ให้กด “เปิดใน Figma” หรือ <a href="${figmaProto()}" target="_blank" rel="noopener">ลองกดตามเส้นทางใน Figma</a>`
+  map: () => L('หน้าจอชุดนี้วาดด้วย HTML จากข้อมูลชุดเดียวกับเอกสาร PDF และไฟล์ Figma ไม่ใช่ภาพจากระบบจริง กดรหัสหน้าจอเพื่ออ่านรายละเอียดด้านล่าง', 'These screens are drawn in HTML from the same data as the PDF and the Figma file; they are not images of a real system. Press a screen code to read its details below.'),
+  proto: () => L('กดปุ่มด้านขวาเพื่อไปหน้าถัดไป ปุ่ม “มุมมองเจ้าหน้าที่” สลับไปดูฝั่งผู้อนุญาต ทุกหน้าจอเป็นการสาธิตด้วยข้อมูลสมมติ', 'Press a button on the right to go to the next screen. “Officer view” switches to the permitting side. Every screen is a demo with fictional data.'),
+  figma: () => L(`ไฟล์ Figma มีหน้าจอชุดเดียวกัน แสดงหน้า ${theme() === 'dark' ? 'Dark' : 'Light'} ตามโหมดของเว็บ ลากเพื่อเลื่อนดู ถ้ากรอบว่าง ให้กด “เปิดใน Figma” หรือ <a href="${figmaProto()}" target="_blank" rel="noopener">ลองกดตามเส้นทางใน Figma</a>`, `The Figma file has the same screens (in Thai), showing the ${theme() === 'dark' ? 'Dark' : 'Light'} page to match the site. Drag to move around. If the frame is empty, press “Open in Figma” or <a href="${figmaProto()}" target="_blank" rel="noopener">click through the path in Figma</a>.`)
 };
 function syncFigma() {
   open.href = figmaDesign();

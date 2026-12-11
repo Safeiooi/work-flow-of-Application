@@ -1,3 +1,4 @@
+import { L } from './assets/i18n.js';
 import {drawPicture,routePictures} from './illustrations.js';
 import { practice, autoplayOnEntry } from './practice.js';
 import { readLastStep, readLevel, writeLevel } from './learning-preferences.js';
@@ -29,7 +30,7 @@ function showLeg() {
   const copy = leg[level];
   drawPicture(byId('picture'),routePictures[current]);
   practice(byId("practice"),level,current,pause);
-  byId('journey-count').textContent = 'ช่วงที่ ' + (current + 1) + ' จาก ' + journey.length;
+  byId('journey-count').textContent = L('ช่วงที่ ', 'Leg ') + (current + 1) + L(' จาก ', ' of ') + journey.length;
   byId('stage-count').textContent = leg.from + ' → ' + leg.to;
   byId('stage-title').textContent = leg.title;
   byId('stage-explanation').textContent = copy.explanation;
@@ -37,7 +38,7 @@ function showLeg() {
   byId('stage-output').textContent = copy.output;
   const link = byId('stage-link');
   link.href = './lesson.html#step-' + beatLinks[current];
-  link.setAttribute('aria-label','ดูเหตุการณ์ละเอียด ' + leg.title + ' เหตุการณ์ที่ ' + beatLinks[current]);
+  link.setAttribute('aria-label',L('ดูเหตุการณ์ละเอียด ', 'See detailed events: ') + leg.title + L(' เหตุการณ์ที่ ', ', event ') + beatLinks[current]);
   byId('overview-prev').disabled = current === 0;
   byId('overview-next').disabled = current === journey.length-1;
   map.update(current,progress);
@@ -45,7 +46,7 @@ function showLeg() {
 
 function showTransport() {
   const complete = current === journey.length-1 && progress >= 1;
-  const label = playing ? 'หยุดชั่วคราว' : complete ? 'เล่นอีกครั้ง' : progress > 0 ? 'เล่นต่อ' : 'เล่นเส้นทาง';
+  const label = playing ? L('หยุดชั่วคราว', 'Pause') : complete ? L('เล่นอีกครั้ง', 'Play again') : progress > 0 ? L('เล่นต่อ', 'Continue') : L('เล่นเส้นทาง', 'Play route');
   byId('play-caption').textContent = label;
   byId('play-symbol').setAttribute('d', playing ? 'M4 3H8V17H4ZM12 3H16V17H12Z' : 'M5 3 16 10 5 17Z');
   playButton.setAttribute('aria-pressed', String(playing));
@@ -123,7 +124,7 @@ function syncPreferences() {
   const step = readLastStep();
   const link = document.querySelector('.masthead .source-link');
   link.href = './lesson.html#step-' + step;
-  link.firstChild.textContent = step > 1 ? 'อ่านต่อเหตุการณ์ที่ ' + step + ' ' : 'ข้อกำหนดและสถานะ 28 เหตุการณ์ ';
+  link.firstChild.textContent = step > 1 ? L('อ่านต่อเหตุการณ์ที่ ', 'Continue at event ') + step + ' ' : L('ข้อกำหนดและสถานะ 28 เหตุการณ์ ', 'Requirements and statuses, 28 events ');
   showLeg();
 }
 window.addEventListener('hashchange', () => {

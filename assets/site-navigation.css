@@ -24,3 +24,5 @@ html:has(#site-menu-panel[open]){overflow:hidden}
 .workflow-visual{display:block;width:min(100%,416px);height:auto;border-radius:10px;margin:12px 0;object-fit:contain}
 .ux-art>.workflow-visual{margin:0 0 16px}
 site-navigation nav a img{flex:none;background:#faf8f0;border-radius:4px}
+site-navigation a.ds-lang-toggle{flex:none;justify-content:center;min-width:52px;min-height:44px;height:44px;padding:0 10px;border:1px solid var(--ds-line,#e3ded5);border-radius:var(--ds-r-s,6px);background:var(--ds-surface,#fff);color:var(--ds-ink,#1f1d2b);font-size:14px;font-weight:600}
+site-navigation a.ds-lang-toggle:hover{background:var(--ds-surface-2,#f2eee7)}

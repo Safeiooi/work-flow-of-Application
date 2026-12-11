@@ -86,6 +86,7 @@ code{font:.82em/1.5 var(--ds-font-mono);padding:.08em .4em;border-radius:5px;bac
 .mk-steps a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 6px;border:1px solid var(--ds-line);border-radius:22px;background:var(--ds-surface);color:var(--ds-ink);font-size:15px;text-decoration:none}
 .mk-steps a:hover{border-color:var(--ds-line-strong);background:var(--ds-surface-2)}
 .mk-steps a::after{content:"ดูในข้อกำหนด";color:var(--ds-accent);font-size:13px;margin-left:2px}
+html[lang=en] .mk-steps a::after{content:"See in requirements"}
 .mk-dash{margin:20px 0 0;display:grid;gap:18px}
 .mk-dash img{width:100%;height:auto;border-radius:16px;border:1px solid var(--ds-line)}
 

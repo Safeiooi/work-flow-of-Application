@@ -1,3 +1,4 @@
+import { L, isEn } from './assets/i18n.js';
 import {drawPicture,topicPictures} from './illustrations.js';
 import { practice, autoplayOnEntry } from './practice.js';
 import './motion-topics.js';
@@ -59,7 +60,7 @@ function span(className, text) {
 function buildCurriculum() {
   topics.forEach((topic, i) => {
     const seq = String(i + 1).padStart(2, '0');
-    const button = jumpButton('', 'topic-button', firstSteps[i], 'หัวข้อที่ ' + (i + 1) + ' ' + topic.short);
+    const button = jumpButton('', 'topic-button', firstSteps[i], L('หัวข้อที่ ', 'Topic ') + (i + 1) + ' ' + topic.short);
     button.append(span('topic-number', seq), span('topic-name', topic.short),
       span('topic-count', String(topic.beats.length)));
     ui.curriculum.append(button);
@@ -101,7 +102,7 @@ function labelBeatButtons() {
   const { topic } = steps[index];
   topic.beats.forEach((beat, i) => {
     const button = ui['beat-list'].children[i];
-    const name = 'เหตุการณ์ที่ ' + (i + 1) + ' · ' + getBeatContent(beat, level).title;
+    const name = L('เหตุการณ์ที่ ', 'Event ') + (i + 1) + ' · ' + getBeatContent(beat, level).title;
     button.title = name;
     button.setAttribute('aria-label', name);
   });
@@ -114,15 +115,16 @@ function renderStep() {
   if (drawnTopic !== topicIndex) {
     ui['lesson-title'].textContent = topic.title;
     const visual = byId('topic-visual');
-    const art = [['hotel-campus','โครงการโรงแรม 60 ห้องที่มีห้องอาหารและสปา'],['secure-documents','แฟ้มกิจการและเอกสารที่ส่งอย่างปลอดภัย'],['secure-documents','คลังเอกสารและการตรวจความครบถ้วน'],['one-stop','ระบบกลางส่งคำขอถึงหน่วยงานที่รับผิดชอบ'],['one-stop','การนัดตรวจและพิจารณาของหน่วยงาน'],['hotel-campus','โรงแรมที่ติดตามเงื่อนไขและการต่ออายุ']][topicIndex];
+    const art = [['hotel-campus',L('โครงการโรงแรม 60 ห้องที่มีห้องอาหารและสปา', 'A 60-room hotel project with a restaurant and a spa')],['secure-documents',L('แฟ้มกิจการและเอกสารที่ส่งอย่างปลอดภัย', 'A business file and documents sent securely')],['secure-documents',L('คลังเอกสารและการตรวจความครบถ้วน', 'A document store and completeness checks')],['one-stop',L('ระบบกลางส่งคำขอถึงหน่วยงานที่รับผิดชอบ', 'The central hub sends applications to the responsible agencies')],['one-stop',L('การนัดตรวจและพิจารณาของหน่วยงาน', 'Agency inspections and decisions')],['hotel-campus',L('โรงแรมที่ติดตามเงื่อนไขและการต่ออายุ', 'A hotel tracking its conditions and renewals')]][topicIndex];
     visual.src = '/assets/hotel/illustrations/' + art[0] + '.svg';
     visual.alt = art[1];
     ui['lesson-eng'].textContent = topic.eng;
-    if (ui['topic-position']) ui['topic-position'].textContent = 'หัวข้อที่ ' + (topicIndex + 1) + ' จาก ' + topics.length;
+    ui['lesson-eng'].hidden = isEn;
+    if (ui['topic-position']) ui['topic-position'].textContent = L('หัวข้อที่ ', 'Topic ') + (topicIndex + 1) + L(' จาก ', ' of ') + topics.length;
     if (ui['topic-picker']) ui['topic-picker'].value = String(topicIndex);
     markCurrent(ui.curriculum, topicIndex);
     ui['beat-list'].replaceChildren(...topic.beats.map((item, k) =>
-      jumpButton(String(k + 1), 'beat-jump', firstSteps[topicIndex] + k, 'เหตุการณ์ที่ ' + (k + 1) + ' · ' + item.title)
+      jumpButton(String(k + 1), 'beat-jump', firstSteps[topicIndex] + k, L('เหตุการณ์ที่ ', 'Event ') + (k + 1) + ' · ' + item.title)
     ));
     labelBeatButtons();
     ui['workflow-link'].href = './order.html#stage-' + (topicIndex + 1);
@@ -130,14 +132,14 @@ function renderStep() {
     drawnTopic = topicIndex;
   }
   markCurrent(ui['beat-list'], localIndex);
-  ui['beat-count'].textContent = 'เหตุการณ์ ' + (localIndex + 1) + ' / ' + topic.beats.length;
+  ui['beat-count'].textContent = L('เหตุการณ์ ', 'Event ') + (localIndex + 1) + ' / ' + topic.beats.length;
   renderReading();
-  ui.elapsed.textContent = 'เหตุการณ์ที่ ' + (index + 1) + ' จาก ' + steps.length;
+  ui.elapsed.textContent = L('เหตุการณ์ที่ ', 'Event ') + (index + 1) + L(' จาก ', ' of ') + steps.length;
   ui.prev.disabled = index === 0;
   ui.next.disabled = index === steps.length - 1;
   diagram?.destroy?.();
   diagram = drawDiagram(ui.diagram, topic, localIndex);
-  document.title = topic.short + ' · ข้อกำหนดและสถานะ (กรณีศึกษา)';
+  document.title = topic.short + L(' · ข้อกำหนดและสถานะ (กรณีศึกษา)', ' · Requirements and statuses (case study)');
   rememberStep(index + 1);
   const hash = '#step-' + (index + 1);
   if (location.hash !== hash) history.replaceState(null, '', hash);
@@ -150,7 +152,7 @@ function renderPosition() {
   const position = index + progress;
   ui.scrub.value = String(position);
   ui.scrub.style.setProperty('--scrub-progress', (position / steps.length * 100) + '%');
-  const description = 'เหตุการณ์ ' + (index + 1) + ' จาก ' + steps.length + ' · ' + Math.round(progress * 100) + '%';
+  const description = L('เหตุการณ์ ', 'Event ') + (index + 1) + L(' จาก ', ' of ') + steps.length + ' · ' + Math.round(progress * 100) + '%';
   if (lastProgressLabel !== description) {
     ui.scrub.setAttribute('aria-valuetext', description);
     lastProgressLabel = description;
@@ -159,11 +161,11 @@ function renderPosition() {
 
 function renderControls() {
   const atEnd = index === steps.length - 1 && progress >= 1;
-  let label = ui.mode.value === 'step' ? 'เล่นทีละเหตุการณ์' : 'เล่นต่อเนื่อง';
-  if (playing) label = 'หยุดชั่วคราว';
-  else if (atEnd) label = 'เล่นตั้งแต่ต้น';
-  else if (progress >= 1) label = 'เล่นเหตุการณ์ถัดไป';
-  else if (progress > 0) label = 'เล่นต่อ';
+  let label = ui.mode.value === 'step' ? L('เล่นทีละเหตุการณ์', 'Play one') : L('เล่นต่อเนื่อง', 'Play all');
+  if (playing) label = L('หยุดชั่วคราว', 'Pause');
+  else if (atEnd) label = L('เล่นตั้งแต่ต้น', 'Replay');
+  else if (progress >= 1) label = L('เล่นเหตุการณ์ถัดไป', 'Play next');
+  else if (progress > 0) label = L('เล่นต่อ', 'Continue');
   ui['play-label'].textContent = label;
   ui['play-icon'].innerHTML = playing ? icons.pause : icons.play;
   ui.play.setAttribute('aria-label', label);

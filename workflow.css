@@ -157,4 +157,7 @@
   .pain-row span:nth-child(2)::before{content:'สาเหตุ: ';font-weight:600}
   .pain-row span:nth-child(3)::before{content:'ระบบช่วย: ';font-weight:600}
   .pain-row span:nth-child(4)::before{content:'ตัวชี้วัด: ';font-weight:600}
+  html[lang=en] .pain-row span:nth-child(2)::before{content:'Cause: '}
+  html[lang=en] .pain-row span:nth-child(3)::before{content:'System help: '}
+  html[lang=en] .pain-row span:nth-child(4)::before{content:'Metric: '}
 }

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { get, first } from '../data/workflow'
+import { L } from '../lib/i18n'
 type Run = {
   path: string[]
   times: string[]
@@ -8,7 +9,7 @@ type Run = {
   target: string | null
 }
 const stamp = () =>
-  new Date().toLocaleTimeString('th-TH', {
+  new Date().toLocaleTimeString(L('th-TH', 'en-GB'), {
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit'
